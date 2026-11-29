@@ -39,10 +39,7 @@ public final class EMEnchantmentHelper {
     }
 
     public static Set<Holder<Enchantment>> getAvailableEnchantmentsForItem(RegistryAccess access,ItemStack stack){
-        var registry = access.registry(Registries.ENCHANTMENT).orElse(null);
-        if (registry == null) {
-            return Set.of();
-        }
-        return registry.holders().filter(stack::supportsEnchantment).collect(Collectors.toSet());
+        var registry = access.lookupOrThrow(Registries.ENCHANTMENT);
+        return registry.listElements().map(holder -> (Holder<Enchantment>) holder).filter(stack::supportsEnchantment).collect(Collectors.toSet());
     }
 }

@@ -1,7 +1,19 @@
 package fr.iglee42.evolvedmekanism.world;
 
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.BitSet;
+import java.util.List;
 import java.util.function.Function;
+import java.util.function.IntSupplier;
+import fr.iglee42.evolvedmekanism.config.EMConfig;
+import fr.iglee42.evolvedmekanism.config.EMWorldConfig.OreVeinConfig;
+import fr.iglee42.evolvedmekanism.registries.EMOreType.OreVeinType;
+import mekanism.api.SerializationConstants;
+import mekanism.api.functions.FloatSupplier;
+import mekanism.common.config.value.CachedFloatValue;
+import mekanism.common.config.value.CachedIntValue;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.SectionPos;
 import net.minecraft.util.Mth;
@@ -9,18 +21,32 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.BulkSectionAccess;
+import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.chunk.LevelChunkSection;
 import net.minecraft.world.level.levelgen.Heightmap;
-import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
-import net.minecraft.world.level.levelgen.feature.configurations.OreConfiguration.TargetBlockState;
-import org.jetbrains.annotations.NotNull;
+import net.minecraft.world.level.levelgen.feature.AbstractOreFeature;
+import net.minecraft.world.level.levelgen.feature.BlockReplacement;
 
-//Modified copy of mekanism's ResizableOreFeature but to support EMResizableOreFeatureConfig
-public class EMResizableOreFeature extends Feature<EMResizableOreFeatureConfig> {
+//Modified copy of mekanism's ResizableOreFeature (self-configured feature in MC 26.3)
+public class EMResizableOreFeature extends AbstractOreFeature {
 
-    public EMResizableOreFeature() {
-        super(EMResizableOreFeatureConfig.CODEC);
+    public static final MapCodec<EMResizableOreFeature> CODEC = RecordCodecBuilder.mapCodec(builder -> builder.group(
+          Codec.list(BlockReplacement.CODEC).fieldOf(SerializationConstants.TARGETS).forGetter(feature -> feature.targetStates),
+          OreVeinType.CODEC.fieldOf(SerializationConstants.ORE_TYPE).forGetter(feature -> feature.oreVeinType)
+    ).apply(builder, (targetStates, oreVeinType) -> {
+        OreVeinConfig veinConfig = EMConfig.world.getVeinConfig(oreVeinType);
+        return new EMResizableOreFeature(targetStates, oreVeinType, veinConfig.maxVeinSize(), veinConfig.discardChanceOnAirExposure());
+    }));
+
+    private final OreVeinType oreVeinType;
+    private final IntSupplier size;
+    private final FloatSupplier discardChanceOnAirExposure;
+
+    public EMResizableOreFeature(List<BlockReplacement> targetStates, OreVeinType oreVeinType, CachedIntValue size, CachedFloatValue discardChanceOnAirExposure) {
+        super(targetStates, size.getOrDefault(), discardChanceOnAirExposure.getOrDefault());
+        this.oreVeinType = oreVeinType;
+        this.size = size;
+        this.discardChanceOnAirExposure = discardChanceOnAirExposure;
     }
 
     protected Heightmap.Types getHeightmapType() {
@@ -28,13 +54,33 @@ public class EMResizableOreFeature extends Feature<EMResizableOreFeatureConfig> 
     }
 
     @Override
-    public boolean place(@NotNull FeaturePlaceContext<EMResizableOreFeatureConfig> context) {
-        RandomSource random = context.random();
-        BlockPos pos = context.origin();
-        WorldGenLevel world = context.level();
-        EMResizableOreFeatureConfig config = context.config();
+    public MapCodec<EMResizableOreFeature> codec() {
+        //TODO(port): EMFeatures must register this CODEC as a Feature MapCodec (see MekanismFeatureTypes.ORE)
+        return CODEC;
+    }
+
+    @Override
+    public final int size() {
+        return this.size.getAsInt();
+    }
+
+    @Override
+    public final float discardChanceOnAirExposure() {
+        return this.discardChanceOnAirExposure.getAsFloat();
+    }
+
+    @Override
+    public boolean canPlaceOre(BlockState state, Function<BlockPos, BlockState> blockGetter, RandomSource random, BlockReplacement targetState, BlockPos.MutableBlockPos orePos) {
+        if (!targetState.target().test(state, orePos, random)) {
+            return false;
+        }
+        return shouldSkipAirCheck(random, discardChanceOnAirExposure()) || !isAdjacentToAir(blockGetter, orePos);
+    }
+
+    @Override
+    public boolean place(WorldGenLevel world, ChunkGenerator chunkGenerator, RandomSource random, BlockPos pos) {
         float angle = random.nextFloat() * Mth.PI;
-        float adjustedSize = config.size().getAsInt() / 8.0F;
+        float adjustedSize = size() / 8.0F;
         int i = Mth.ceil((adjustedSize + 1.0F) / 2.0F);
         double sin = Math.sin(angle) * adjustedSize;
         double cos = Math.cos(angle) * adjustedSize;
@@ -52,18 +98,18 @@ public class EMResizableOreFeature extends Feature<EMResizableOreFeatureConfig> 
         for (int x = minXStart; x <= minXStart + width; ++x) {
             for (int z = minZStart; z <= minZStart + width; ++z) {
                 if (minYStart <= world.getHeight(getHeightmapType(), x, z)) {
-                    return doPlace(world, random, config, xMin, xMax, zMin, zMax, yMin, yMax, minXStart, minYStart, minZStart, width, height);
+                    return doPlace(world, random, xMin, xMax, zMin, zMax, yMin, yMax, minXStart, minYStart, minZStart, width, height);
                 }
             }
         }
         return false;
     }
 
-    protected boolean doPlace(WorldGenLevel world, RandomSource random, EMResizableOreFeatureConfig config, double xMin, double xMax, double zMin, double zMax, double yMin,
+    protected boolean doPlace(WorldGenLevel world, RandomSource random, double xMin, double xMax, double zMin, double zMax, double yMin,
                               double yMax, int minXStart, int minYStart, int minZStart, int width, int height) {
         BitSet bitset = new BitSet(width * height * width);
         BlockPos.MutableBlockPos mutablePos = new BlockPos.MutableBlockPos();
-        int size = config.size().getAsInt();
+        int size = size();
         double[] adouble = new double[size * 4];
         for (int k = 0; k < size; ++k) {
             float f = k / (float) size;
@@ -97,7 +143,7 @@ public class EMResizableOreFeature extends Feature<EMResizableOreFeatureConfig> 
         }
         int i = 0;
         try (BulkSectionAccess bulkSectionAccess = new BulkSectionAccess(world)) {
-            float discardChanceOnAirExposure = config.discardChanceOnAirExposure().getAsFloat();
+            float discardChanceOnAirExposure = discardChanceOnAirExposure();
             for (int j = 0; j < size; ++j) {
                 int j4 = j * 4;
                 double d1 = adouble[j4 + 3];
@@ -133,9 +179,9 @@ public class EMResizableOreFeature extends Feature<EMResizableOreFeatureConfig> 
                                                         int sectionY = SectionPos.sectionRelative(y);
                                                         int sectionZ = SectionPos.sectionRelative(z);
                                                         BlockState state = section.getBlockState(sectionX, sectionY, sectionZ);
-                                                        for (TargetBlockState targetState : config.targetStates()) {
-                                                            if (canPlaceOre(state, bulkSectionAccess::getBlockState, random, discardChanceOnAirExposure, targetState, mutablePos)) {
-                                                                section.setBlockState(sectionX, sectionY, sectionZ, targetState.state, false);
+                                                        for (BlockReplacement targetState : this.targetStates) {
+                                                            if (canPlaceOre(state, bulkSectionAccess::getBlockState, random, targetState, mutablePos)) {
+                                                                section.setBlockState(sectionX, sectionY, sectionZ, targetState.state(), false);
                                                                 ++i;
                                                                 break;
                                                             }
@@ -153,25 +199,5 @@ public class EMResizableOreFeature extends Feature<EMResizableOreFeatureConfig> 
             }
         }
         return i > 0;
-    }
-
-    private static boolean canPlaceOre(BlockState state, Function<BlockPos, BlockState> adjacentStateAccessor, RandomSource random, float discardChanceOnAirExposure,
-          TargetBlockState targetState, BlockPos.MutableBlockPos mutablePos) {
-        if (!targetState.target.test(state, random)) {
-            return false;
-        } else if (shouldSkipAirCheck(random, discardChanceOnAirExposure)) {
-            return true;
-        } else {
-            return !isAdjacentToAir(adjacentStateAccessor, mutablePos);
-        }
-    }
-
-    private static boolean shouldSkipAirCheck(RandomSource random, float discardChanceOnAirExposure) {
-        if (discardChanceOnAirExposure <= 0.0F) {
-            return true;
-        } else if (discardChanceOnAirExposure >= 1.0F) {
-            return false;
-        }
-        return random.nextFloat() >= discardChanceOnAirExposure;
     }
 }

@@ -4,43 +4,41 @@ import java.util.ArrayList;
 import java.util.List;
 
 import mekanism.api.RelativeSide;
-import mekanism.api.fluid.IExtendedFluidTank;
-import mekanism.common.capabilities.holder.fluid.IFluidTankHolder;
+import mekanism.api.fluid.IFluidTank;
+import mekanism.common.capabilities.holder.container.IContainerHolder;
 import mekanism.common.lib.transmitter.TransmissionType;
 import mekanism.common.tile.component.config.ConfigInfo;
 import mekanism.common.tile.component.config.slot.ISlotInfo;
 import mekanism.common.tile.interfaces.ISideConfiguration;
 import net.minecraft.core.Direction;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Every face except a pure output face can insert. The fluid lands in the input tank whose recipe accepts it.
  */
-public class RoutedFluidTankHolder implements IFluidTankHolder {
+public class RoutedFluidTankHolder implements IContainerHolder<IFluidTank> {
 
     private final ISideConfiguration tile;
-    private final List<IExtendedFluidTank> tanks = new ArrayList<>();
-    private final List<IExtendedFluidTank> inputTanks = new ArrayList<>();
-    private final List<IExtendedFluidTank> outputTanks = new ArrayList<>();
+    private final List<IFluidTank> tanks = new ArrayList<>();
+    private final List<IFluidTank> inputTanks = new ArrayList<>();
+    private final List<IFluidTank> outputTanks = new ArrayList<>();
 
     public RoutedFluidTankHolder(ISideConfiguration tile) {
         this.tile = tile;
     }
 
-    public void addInput(IExtendedFluidTank tank) {
+    public void addInput(IFluidTank tank) {
         tanks.add(tank);
         inputTanks.add(tank);
     }
 
-    public void addOutput(IExtendedFluidTank tank) {
+    public void addOutput(IFluidTank tank) {
         tanks.add(tank);
         outputTanks.add(tank);
     }
 
-    @NotNull
     @Override
-    public List<IExtendedFluidTank> getTanks(@Nullable Direction side) {
+    public List<IFluidTank> getContainers(@Nullable Direction side) {
         if (side == null || !isOutputOnly(side)) {
             return side == null ? tanks : inputTanks;
         }

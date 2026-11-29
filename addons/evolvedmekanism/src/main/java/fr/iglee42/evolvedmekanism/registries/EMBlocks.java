@@ -64,7 +64,6 @@ import mekanism.common.content.blocktype.*;
 import mekanism.common.item.block.*;
 import mekanism.common.item.block.machine.ItemBlockFluidTank;
 import mekanism.common.item.block.machine.ItemBlockLaserTractorBeam;
-import mekanism.common.item.block.transmitter.*;
 import mekanism.common.lib.transmitter.TransmissionType;
 import mekanism.common.recipe.MekanismRecipeType;
 import mekanism.common.recipe.lookup.cache.InputRecipeCache;
@@ -235,10 +234,7 @@ public class EMBlocks {
                     .addAttachmentOnlyContainers(ContainerType.FLUID, () -> FluidTanksBuilder.builder()
                             .addBasic(TileEntityMelter.MAX_FLUID)
                             .build()
-                    ).addAttachmentOnlyContainers(ContainerType.HEAT, () -> HeatCapacitorBuilder.builder()
-                            .addBasic(10,5,100)
-                            .build()
-                    ).addAttachmentOnlyContainers(ContainerType.ITEM, () -> ItemSlotsBuilder.builder()
+                    ).addAttachmentOnlyContainers(ContainerType.HEAT, () -> HeatCapacitorBuilder.basicCreator(10, 5, 100)).addAttachmentOnlyContainers(ContainerType.ITEM, () -> ItemSlotsBuilder.builder()
                             .addInput(EMRecipeType.MELTING, InputRecipeCache.SingleItem::containsInput)
                             .addFluidDrainSlot(0)
                             .addOutput()
@@ -300,7 +296,7 @@ public class EMBlocks {
                     .forItemHolder(holder ->
                             holder.addAttachmentOnlyContainers(ContainerType.ITEM,
                                     () -> ItemSlotsBuilder.builder()
-                            .addInput(stack -> stack.getItem().isEnchantable(stack))
+                            .addInput(stack -> stack.toStack(1).isEnchantable())
                                             .addChemicalFillSlot(0)
                                             .addEnergy()
                             .build()
@@ -448,10 +444,10 @@ public class EMBlocks {
 
 
     private static BlockRegistryObject<BlockTieredPersonnalChest, ItemBlockTieredPersonalStorage> registerPersonalChest(BlockTypeTile<TileEntityTieredPersonalChest> type,PersonalStorageTier tier) {
-        return registerTieredBlock(tier, "_personal_chest", () -> new BlockTieredPersonnalChest(type,tier), (block,props) -> new ItemBlockTieredPersonalStorage(block, props, Stats.OPEN_CHEST, block.getTier()));
+        return registerTieredBlock(tier, "_personal_chest", properties -> new BlockTieredPersonnalChest(type,tier,properties), (block,props) -> new ItemBlockTieredPersonalStorage(block, props, Stats.OPEN_CHEST, block.getTier()));
     }
     private static BlockRegistryObject<BlockTieredPersonnalBarrel, ItemBlockTieredPersonalStorage> registerPersonalBarrel(BlockTypeTile<TileEntityTieredPersonalBarrel> type, PersonalStorageTier tier) {
-        return registerTieredBlock(tier, "_personal_barrel", () -> new BlockTieredPersonnalBarrel(type,tier), (block,props) -> new ItemBlockTieredPersonalStorage(block, props, Stats.OPEN_CHEST, block.getTier()));
+        return registerTieredBlock(tier, "_personal_barrel", properties -> new BlockTieredPersonnalBarrel(type,tier,properties), (block,props) -> new ItemBlockTieredPersonalStorage(block, props, Stats.OPEN_CHEST, block.getTier()));
     }
 
     private static BlockRegistryObject<BlockBin, ItemBlockBin> registerBin(BlockTypeTile<TileEntityBin> type) {
@@ -658,7 +654,7 @@ public class EMBlocks {
 
     private static BlockRegistryObject<Block, BlockItem> registerAlloyBlock(AlloyTier tier) {
         ((InitializableEnum) (Object)tier).evolvedmekanism$initNewValues();
-        return BLOCKS.register("block_alloy_"+tier.getName(), properties -> new Block(properties.strength(5,9)), BlockItem::new);
+        return BLOCKS.register("block_alloy_"+tier.getSerializedName(), properties -> new Block(properties.strength(5,9)), BlockItem::new);
     }
 
 

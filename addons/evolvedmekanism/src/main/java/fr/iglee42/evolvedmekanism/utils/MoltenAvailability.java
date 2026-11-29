@@ -1,8 +1,7 @@
 package fr.iglee42.evolvedmekanism.utils;
 
 import fr.iglee42.evolvedmekanism.EvolvedMekanism;
-import fr.iglee42.evolvedmekanism.datagen.EMDatagenTags;
-import fr.iglee42.evolvedmekanism.datagen.recipe.MoltenRecipes;
+import java.util.List;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -15,7 +14,14 @@ import net.minecraft.world.level.material.Fluid;
 
 public final class MoltenAvailability {
 
+    //Mirrors the material forms of the (excluded) datagen MoltenRecipes.FORMS
+    private static final List<String> FORM_TAG_PREFIXES = List.of("ingots", "nuggets", "storage_blocks", "dusts", "plates", "gears", "rods", "wires", "coins", "gems");
+
     private MoltenAvailability() {
+    }
+
+    private static TagKey<Item> cItem(String path) {
+        return TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("c", path));
     }
 
     public static boolean isObtainable(HolderLookup.Provider registries, Fluid fluid) {
@@ -28,8 +34,8 @@ public final class MoltenAvailability {
         }
         String material = id.getPath().substring("molten_".length());
         HolderLookup.RegistryLookup<Item> items = registries.lookupOrThrow(Registries.ITEM);
-        for (MoltenRecipes.MaterialForm form : MoltenRecipes.FORMS) {
-            if (tagHasItems(items, form.itemTag(material))) {
+        for (String prefix : FORM_TAG_PREFIXES) {
+            if (tagHasItems(items, cItem(prefix + "/" + material))) {
                 return true;
             }
         }
@@ -37,7 +43,7 @@ public final class MoltenAvailability {
     }
 
     public static boolean bucketObtainable(Holder<Item> bucket, HolderLookup.Provider registries) {
-        Identifier id = bucket.unwrapKey().map(ResourceKey::location).orElse(null);
+        Identifier id = bucket.unwrapKey().map(ResourceKey::identifier).orElse(null);
         if (id == null || !id.getPath().endsWith("_bucket")) {
             return true;
         }
@@ -54,7 +60,7 @@ public final class MoltenAvailability {
     private static boolean extraSourcePresent(HolderLookup.RegistryLookup<Item> items, String material) {
         return switch (material) {
             case "clay", "slime", "nether_star" -> true;
-            case "ender" -> tagHasItems(items, EMDatagenTags.cItem("ender_pearls"));
+            case "ender" -> tagHasItems(items, cItem("ender_pearls"));
             case "pink_slime" -> itemExists(items, Identifier.fromNamespaceAndPath("industrialforegoing", "pink_slime"));
             default -> false;
         };

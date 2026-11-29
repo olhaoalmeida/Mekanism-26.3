@@ -24,7 +24,6 @@ import mekanism.common.tile.interfaces.ITileDirectional;
 import mekanism.common.upgrade.IUpgradeData;
 import mekanism.common.util.WorldUtils;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionResult;
@@ -32,6 +31,10 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.component.TooltipDisplay;
+import java.util.function.Consumer;
+import mekanism.common.lib.transaction.TransactionHelper;
+import net.neoforged.neoforge.transfer.transaction.Transaction;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -135,7 +138,7 @@ public class ItemMaxTierInstaller extends Item {
         } else if (world.isClientSide()) {
             return InteractionResult.PASS;
         }
-        Holder<Block> block = state.getBlockHolder();
+        Block block = state.getBlock();
         AttributeUpgradeable upgradeableBlock = Attribute.get(block, AttributeUpgradeable.class);
         if (upgradeableBlock != null) {
             BaseTier baseTier = Attribute.getBaseTier(block);
@@ -153,7 +156,7 @@ public class ItemMaxTierInstaller extends Item {
             BlockState upgradeState = state;
             BaseTier toTier = baseTier;
             while (compareInstallerTiers(toTier, maxTier) < 0) {
-                AttributeUpgradeable nextUpgradeable = Attribute.get(upgradeState.getBlockHolder(), AttributeUpgradeable.class);
+                AttributeUpgradeable nextUpgradeable = Attribute.get(upgradeState.getBlock(), AttributeUpgradeable.class);
                 if (nextUpgradeable == null) {
                     break;
                 }
@@ -161,7 +164,7 @@ public class ItemMaxTierInstaller extends Item {
                 if (candidate == null || candidate == upgradeState) {
                     break;
                 }
-                BaseTier candidateTier = Attribute.getBaseTier(candidate.getBlockHolder());
+                BaseTier candidateTier = Attribute.getBaseTier(candidate.getBlock());
                 if (candidateTier == null || compareInstallerTiers(candidateTier, maxTier) > 0) {
                     break;
                 }
@@ -180,7 +183,7 @@ public class ItemMaxTierInstaller extends Item {
                 IUpgradeData upgradeData = tierUpgradable.getUpgradeData(world.registryAccess());
                 if (upgradeData == null) {
                     if (tierUpgradable.canBeUpgraded()) {
-                        Mekanism.logger.warn("Got no upgrade data for block {} at position: {} in {} but it said it would be able to provide some.", block, pos, world.dimension().location());
+                        Mekanism.logger.warn("Got no upgrade data for block {} at position: {} in {} but it said it would be able to provide some.", block, pos, world.dimension().identifier());
                         return InteractionResult.FAIL;
                     }
                 } else {
@@ -206,7 +209,7 @@ public class ItemMaxTierInstaller extends Item {
                     //Update the block
                     if (!world.setBlockAndUpdate(pos, upgradeState)) {
                         //Something went wrong, bail rather than trying to
-                        Mekanism.logger.warn("Error upgrading block at position: {} in {}.", pos, world.dimension().location());
+                        Mekanism.logger.warn("Error upgrading block at position: {} in {}.", pos, world.dimension().identifier());
                         return InteractionResult.FAIL;
                     }
                     //Place any bounding blocks the new state may have
@@ -215,14 +218,17 @@ public class ItemMaxTierInstaller extends Item {
                     }
                     TileEntityMekanism upgradedTile = WorldUtils.getTileEntity(TileEntityMekanism.class, world, pos);
                     if (upgradedTile == null) {
-                        Mekanism.logger.warn("Error upgrading block at position: {} in {}. Expected a mekanism block as the result.", pos, world.dimension().location());
+                        Mekanism.logger.warn("Error upgrading block at position: {} in {}. Expected a mekanism block as the result.", pos, world.dimension().identifier());
                         return InteractionResult.FAIL;
                     }
                     //TODO: Make it so it doesn't have to be a TileEntityMekanism in order to do these things?
                     if (tile instanceof ITileDirectional directional && directional.isDirectional()) {
                         upgradedTile.setFacing(directional.getDirection(), false);
                     }
-                    upgradedTile.parseUpgradeData(world.registryAccess(), upgradeData);
+                    try (Transaction transaction = TransactionHelper.openTransactionSafe()) {
+                        upgradedTile.parseUpgradeData(upgradeData, world.registryAccess(), transaction);
+                        transaction.commit();
+                    }
                     upgradedTile.resyncMasterToBounding();
                     upgradedTile.sendUpdatePacket();
                     upgradedTile.setChanged();
@@ -244,13 +250,12 @@ public class ItemMaxTierInstaller extends Item {
     }
 
     @Override
-    public void appendHoverText(ItemStack p_41421_, TooltipContext p_339594_, List<Component> tooltip, TooltipFlag p_41424_) {
-        super.appendHoverText(p_41421_, p_339594_, tooltip, p_41424_);
+    public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> tooltip, TooltipFlag flag) {
+        super.appendHoverText(stack, context, display, tooltip, flag);
         if (!FMLEnvironment.getDist().isClient()) return;
         if (MekKeyHandler.isKeyPressed(MekanismKeyHandler.descriptionKey))
-            tooltip.add(EvolvedMekanismLang.DESCRIPTION_MAX_TIER_INSTALLER.translate(EMConfig.general.getMaxInstallerTier().getSerializedName()));
+            tooltip.accept(EvolvedMekanismLang.DESCRIPTION_MAX_TIER_INSTALLER.translate(EMConfig.general.getMaxInstallerTier().getSerializedName()));
         else
-            tooltip.add(MekanismLang.HOLD_FOR_DESCRIPTION.translateColored(EnumColor.GRAY, EnumColor.AQUA, MekanismKeyHandler.descriptionKey.getTranslatedKeyMessage()));
-
+            tooltip.accept(MekanismLang.HOLD_FOR_DESCRIPTION.translateColored(EnumColor.GRAY, EnumColor.AQUA, MekanismKeyHandler.descriptionKey.getTranslatedKeyMessage()));
     }
 }
