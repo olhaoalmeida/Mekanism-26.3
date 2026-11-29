@@ -15,8 +15,7 @@ public class ItemBlockTieredWindGenerator extends ItemBlockTooltip {
     }
 
     @NotNull
-    @Override
     public AdvancedWindGeneratorTier getTier() {
-        return Attribute.getTier(getBlock(), AdvancedWindGeneratorTier.class);
+        return Attribute.getTierNN(getBlock(), AdvancedWindGeneratorTier.class);
     }
 }

@@ -8,6 +8,7 @@ import mekanism.api.gear.IModuleHelper;
 import mekanism.client.MekanismClient;
 import mekanism.client.render.MekanismRenderer;
 import mekanism.common.config.MekanismConfig;
+import mekanism.common.util.ItemAccessUtils;
 import net.minecraft.SharedConstants;
 import net.minecraft.client.Minecraft;
 import net.minecraft.util.RandomSource;
@@ -15,12 +16,13 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.material.FogType;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.ViewportEvent;
+import net.neoforged.neoforge.transfer.access.ItemAccess;
+import net.neoforged.neoforge.transfer.item.ItemResource;
 
 public class EMClientTickHandler {
 
@@ -35,12 +37,13 @@ public class EMClientTickHandler {
 
 
     public static boolean isAdvancedVisionEnhancementOn(Player player) {
-        ItemStack head = player.getItemBySlot(EquipmentSlot.HEAD);
-        if (!player.getCooldowns().isOnCooldown(head.getItem())) {
-            IModuleContainer container = IModuleHelper.INSTANCE.getModuleContainer(head);
+        ItemAccess head = ItemAccessUtils.forEntitySlot(player, EquipmentSlot.HEAD);
+        ItemResource headResource = head.getResource();
+        if (!player.getCooldowns().isOnCooldown(headResource.toStack())) {
+            IModuleContainer container = IModuleHelper.INSTANCE.getModuleContainer(headResource);
             if (container != null) {
                 IModule<ModuleAdvancedVisionEnhancementUnit> module = container.getIfEnabled(EMModules.ADVANCED_VISION_ENHANCEMENT);
-                return module != null && module.hasEnoughEnergy(head, MekanismConfig.gear.mekaSuitEnergyUsageVisionEnhancement);
+                return module != null && module.hasEnoughEnergy(player, head, MekanismConfig.gear.mekaSuitEnergyUsageVisionEnhancement.get(), null);
             }
         }
         return false;
@@ -87,7 +90,7 @@ public class EMClientTickHandler {
 
     @SubscribeEvent
     public void onFogLighting(ViewportEvent.ComputeFogColor event) {
-        if (advancedVisionEnhancement && event.getCamera().getEntity() instanceof Player player) {
+        if (advancedVisionEnhancement && event.getCamera().entity() instanceof Player player) {
             IModule<ModuleAdvancedVisionEnhancementUnit> module = IModuleHelper.INSTANCE.getIfEnabled(player, EquipmentSlot.HEAD, EMModules.ADVANCED_VISION_ENHANCEMENT);
             if (module == null) return;
             if (!module.getCustomInstance().fogEnabled()) return;
@@ -109,7 +112,7 @@ public class EMClientTickHandler {
 
     @SubscribeEvent
     public void onFog(ViewportEvent.RenderFog event) {
-        if (advancedVisionEnhancement && event.getCamera().getEntity() instanceof Player player) {
+        if (advancedVisionEnhancement && event.getCamera().entity() instanceof Player player) {
             IModule<ModuleAdvancedVisionEnhancementUnit> module = IModuleHelper.INSTANCE.getIfEnabled(player, EquipmentSlot.HEAD, EMModules.ADVANCED_VISION_ENHANCEMENT);
             if (module == null) return;
             if (!module.getCustomInstance().fogEnabled()) return;
@@ -130,8 +133,6 @@ public class EMClientTickHandler {
             }
             //Scale the distance based on the number of installed modules
             event.scaleFarPlaneDistance(((float) Math.pow(module.getInstalledCount(), 1.25)) / module.getUntypedData().getMaxStackSize());
-            //Cancel the event to ensure our changes are applied
-            event.setCanceled(true);
         }
 
     }

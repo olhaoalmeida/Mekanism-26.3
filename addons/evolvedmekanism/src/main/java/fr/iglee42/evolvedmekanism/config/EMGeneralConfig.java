@@ -73,17 +73,17 @@ public class EMGeneralConfig extends BaseMekanismConfig {
 
         builder.comment("Machine Settings").push(MACHINES_CATEGORY);
         alloyerEnergyUsage = energyValue(builder, "alloyerEnergyUsage", MekanismConfig.usage.combiner.getOrDefault(), "Alloyer energy use per tick.");
-        alloyerEnergyStorage = energyValue(builder, "alloyerEnergyStorage", MekanismConfig.storage.combiner.getOrDefault(), "Alloyer energy capacity.");
+        alloyerEnergyStorage = energyValue(builder, "alloyerEnergyStorage", 40_000L, "Alloyer energy capacity.");
         fluidCombinerEnergyUsage = energyValue(builder, "fluidCombinerEnergyUsage", MekanismConfig.usage.combiner.getOrDefault(), "Fluid combiner energy use per tick.");
-        fluidCombinerEnergyStorage = energyValue(builder, "fluidCombinerEnergyStorage", MekanismConfig.storage.combiner.getOrDefault(), "Fluid combiner energy capacity.");
+        fluidCombinerEnergyStorage = energyValue(builder, "fluidCombinerEnergyStorage", 40_000L, "Fluid combiner energy capacity.");
         fluidAlloyerEnergyUsage = energyValue(builder, "fluidAlloyerEnergyUsage", MekanismConfig.usage.combiner.getOrDefault(), "Fluid alloyer energy use per tick.");
-        fluidAlloyerEnergyStorage = energyValue(builder, "fluidAlloyerEnergyStorage", MekanismConfig.storage.combiner.getOrDefault(), "Fluid alloyer energy capacity.");
+        fluidAlloyerEnergyStorage = energyValue(builder, "fluidAlloyerEnergyStorage", 40_000L, "Fluid alloyer energy capacity.");
         chemixerEnergyUsage = energyValue(builder, "chemixerEnergyUsage", MekanismConfig.usage.combiner.getOrDefault(), "Chemixer energy use per tick.");
-        chemixerEnergyStorage = energyValue(builder, "chemixerEnergyStorage", MekanismConfig.storage.combiner.getOrDefault(), "Chemixer energy capacity.");
+        chemixerEnergyStorage = energyValue(builder, "chemixerEnergyStorage", 40_000L, "Chemixer energy capacity.");
         melterEnergyUsage = energyValue(builder, "melterEnergyUsage", MekanismConfig.usage.chemicalOxidizer.getOrDefault(), "Melter energy use per tick.");
-        melterEnergyStorage = energyValue(builder, "melterEnergyStorage", MekanismConfig.storage.chemicalOxidizer.getOrDefault(), "Melter energy capacity.");
+        melterEnergyStorage = energyValue(builder, "melterEnergyStorage", 80_000L, "Melter energy capacity.");
         solidifierEnergyUsage = energyValue(builder, "solidifierEnergyUsage", MekanismConfig.usage.pressurizedReactionBase.getOrDefault(), "Solidifier energy use per tick.");
-        solidifierEnergyStorage = energyValue(builder, "solidifierEnergyStorage", MekanismConfig.storage.pressurizedReactionBase.getOrDefault(), "Solidifier energy capacity.");
+        solidifierEnergyStorage = energyValue(builder, "solidifierEnergyStorage", 2_000L, "Solidifier energy capacity.");
         laserDisenchanterEnergyStorage = energyValue(builder, "laserDisenchanterEnergyStorage", MekanismConfig.storage.laserTractorBeam.getOrDefault(), "Laser disenchanter energy capacity.");
         enchantingStationEnergyUsage = energyValue(builder, "enchantingStationEnergyUsage", MekanismConfig.usage.modificationStation.getOrDefault(), "Enchanting station energy use per tick.");
         enchantingStationEnergyStorage = energyValue(builder, "enchantingStationEnergyStorage", 500_000, "Enchanting station energy capacity.");
@@ -95,7 +95,7 @@ public class EMGeneralConfig extends BaseMekanismConfig {
 
         builder.comment("Integration Settings").push(INTEGRATIONS_CATEGORY);
         enableDecayTimers = CachedBooleanValue.wrap(this, builder.comment("Enable radiation decay timer integration with curios.")
-              .define("enableDecayTimers", MekanismConfig.common.enableDecayTimers.getOrDefault()));
+              .define("enableDecayTimers", true));
         builder.pop();
 
         builder.pop();
@@ -123,7 +123,7 @@ public class EMGeneralConfig extends BaseMekanismConfig {
 
     @Override
     public ModConfig.Type getConfigType() {
-        return ModConfig.Type.SERVER;
+        return ModConfig.Type.SYNCED;
     }
 
     public BaseTier getMaxInstallerTier() {

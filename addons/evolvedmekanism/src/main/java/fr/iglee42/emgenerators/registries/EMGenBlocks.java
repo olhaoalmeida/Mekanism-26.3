@@ -12,6 +12,7 @@ import fr.iglee42.evolvedmekanism.registries.EMBlocks;
 import fr.iglee42.evolvedmekanism.registries.EMContainerTypes;
 import mekanism.common.component.containers.type.ContainerType;
 import mekanism.common.component.containers.item.ItemSlotsBuilder;
+import mekanism.common.block.prefab.BlockTile;
 import mekanism.common.block.prefab.BlockTile.BlockTileModel;
 import mekanism.common.inventory.container.tile.MekanismTileContainer;
 import mekanism.common.item.block.ItemBlockTooltip;
@@ -42,7 +43,7 @@ public class EMGenBlocks {
 
 
     public static final BlockRegistryObject<BlockTileModel<TileEntityLunarGenerator, Generator<TileEntityLunarGenerator>>, ItemBlockTooltip> LUNAR_GENERATOR =
-            BLOCKS.registerDetails("lunar_generator", () -> new BlockTileModel<>(EMGenBlockTypes.LUNAR_GENERATOR, properties -> properties.mapColor(MapColor.COLOR_PINK)))
+            BLOCKS.registerDetails("lunar_generator", properties -> new BlockTileModel<>(EMGenBlockTypes.LUNAR_GENERATOR, BlockTile.defaultProperties(properties).mapColor(MapColor.COLOR_PINK)))
                     .forItemHolder(holder -> holder.addAttachmentOnlyContainers(ContainerType.ITEM, () -> ItemSlotsBuilder.builder().addEnergy().build()));
 
     public static final BlockRegistryObject<BlockTileModel<TileEntityTieredAdvancedLunarGenerator, Generator<TileEntityTieredAdvancedLunarGenerator>>, ItemBlockTieredLunarGenerator>
@@ -68,23 +69,23 @@ public class EMGenBlocks {
 
     private static BlockRegistryObject<BlockTileModel<TileEntityTieredAdvancedSolarGenerator, Generator<TileEntityTieredAdvancedSolarGenerator>>, ItemBlockTieredSolarGenerator> registerTieredSolarGenerator(String name, Generator<TileEntityTieredAdvancedSolarGenerator> type) {
         return BLOCKS.register(name,
-                () -> new BlockTileModel<>(type, props -> props.mapColor(MapColor.COLOR_BLUE)),
+                properties -> new BlockTileModel<>(type, BlockTile.defaultProperties(properties).mapColor(MapColor.COLOR_BLUE)),
                 ItemBlockTieredSolarGenerator::new
-        );
+        ).forItemHolder(holder -> holder.addAttachmentOnlyContainers(ContainerType.ITEM, () -> ItemSlotsBuilder.builder().addEnergy().build()));
     }
 
     private static BlockRegistryObject<BlockTileModel<TileEntityTieredAdvancedLunarGenerator, Generator<TileEntityTieredAdvancedLunarGenerator>>, ItemBlockTieredLunarGenerator> registerTieredLunarGenerator(String name, Generator<TileEntityTieredAdvancedLunarGenerator> type) {
         return BLOCKS.register(name,
-                () -> new BlockTileModel<>(type, props -> props.mapColor(MapColor.COLOR_PINK)),
+                properties -> new BlockTileModel<>(type, BlockTile.defaultProperties(properties).mapColor(MapColor.COLOR_PINK)),
                 ItemBlockTieredLunarGenerator::new
-        );
+        ).forItemHolder(holder -> holder.addAttachmentOnlyContainers(ContainerType.ITEM, () -> ItemSlotsBuilder.builder().addEnergy().build()));
     }
 
     private static BlockRegistryObject<BlockTileModel<TileEntityTieredWindGenerator, Generator<TileEntityTieredWindGenerator>>, ItemBlockTieredWindGenerator> registerTieredWindGenerator(String name, Generator<TileEntityTieredWindGenerator> type) {
         return BLOCKS.register(name,
-                () -> new BlockTileModel<>(type, props -> props.mapColor(MapColor.QUARTZ)),
+                properties -> new BlockTileModel<>(type, BlockTile.defaultProperties(properties).mapColor(MapColor.QUARTZ)),
                 ItemBlockTieredWindGenerator::new
-        );
+        ).forItemHolder(holder -> holder.addAttachmentOnlyContainers(ContainerType.ITEM, () -> ItemSlotsBuilder.builder().addEnergy().build()));
     }
 
     

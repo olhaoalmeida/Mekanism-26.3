@@ -13,9 +13,9 @@ import fr.iglee42.emgenerators.tile.TileEntityTieredWindGenerator;
 import fr.iglee42.evolvedmekanism.EvolvedMekanismLang;
 import fr.iglee42.evolvedmekanism.registries.EMTileEntityTypes;
 import fr.iglee42.evolvedmekanism.registries.EMUpgrades;
-import mekanism.api.upgrade.Upgrade;
 import mekanism.api.text.ILangEntry;
 import mekanism.common.block.attribute.*;
+import org.jspecify.annotations.Nullable;
 import mekanism.common.block.attribute.AttributeCustomSelectionBox;
 import mekanism.common.block.prefab.BlockBase;
 import mekanism.common.content.blocktype.BlockTypeTile;
@@ -31,7 +31,7 @@ import mekanism.generators.common.registries.GeneratorsSounds;
 import mekanism.generators.common.registries.GeneratorsTileEntityTypes;
 import mekanism.generators.common.tile.TileEntitySolarGenerator;
 import net.minecraft.core.BlockPos;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class EMGenBlockTypes {
@@ -62,10 +62,10 @@ public class EMGenBlockTypes {
     public static final Generator<TileEntityLunarGenerator> LUNAR_GENERATOR = GeneratorBuilder
             .createGenerator(() -> EMGenTileEntityTypes.LUNAR_GENERATOR, EvolvedMekanismLang.DESCRIPTION_LUNAR_GENERATOR)
             .withGui(() -> EMGenContainerTypes.LUNAR_GENERATOR)
-            .withEnergyConfig(MekanismGeneratorsConfig.storageConfig.solarGenerator)
+            .withEnergyStorage(MekanismGeneratorsConfig.storageConfig.solarGenerator)
             .withCustomShape(BlockShapes.SOLAR_GENERATOR)
             .withSound(GeneratorsSounds.SOLAR_GENERATOR)
-            .withSupportedUpgrades(Upgrade.MUFFLING, Upgrade.ANCHOR, EMUpgrades.LUNAR_UPGRADE)
+            .with(new AttributeUpgradeSupport(EMUpgrades.Tags.LUNAR_GENERATOR))
             .withComputerSupport("lunarGenerator")
             .replace(Attributes.ACTIVE)
             .build();
@@ -129,13 +129,13 @@ public class EMGenBlockTypes {
         return GeneratorBuilder
                 .createGenerator(tileEntityRegistrar, description)
                 .withGui(() -> EMGenContainerTypes.TIERED_ADVANCED_SOLAR_GENERATOR)
-                .withEnergyConfig(() -> MekanismGeneratorsConfig.storageConfig.advancedSolarGenerator.get() * tier.getMultiplier())
+                .withEnergyStorage(() -> MekanismGeneratorsConfig.storageConfig.advancedSolarGenerator.get() * tier.getMultiplier())
                 .withCustomShape(BlockShapes.ADVANCED_SOLAR_GENERATOR)
                 .withSound(GeneratorsSounds.SOLAR_GENERATOR)
-                .withSupportedUpgrades(Upgrade.MUFFLING, Upgrade.ANCHOR, EMUpgrades.SOLAR_UPGRADE)
+                .with(new AttributeUpgradeSupport(EMUpgrades.Tags.SOLAR_GENERATOR))
                 .withBounding(new AttributeHasBounding.HandleBoundingBlock() {
                     @Override
-                    public <DATA> boolean handle(Level level, BlockPos pos, BlockState state, DATA data, AttributeHasBounding.TriBooleanFunction<Level, BlockPos, DATA> consumer) {
+                    public <LEVEL extends LevelReader, DATA extends @Nullable Object> boolean handle(LEVEL level, BlockPos pos, BlockState state, DATA data, AttributeHasBounding.TriBooleanFunction<LEVEL, BlockPos, DATA> consumer) {
                         BlockPos.MutableBlockPos mutable = new BlockPos.MutableBlockPos(pos.getX(), pos.getY() + 1, pos.getZ());
                         if (!consumer.accept(level, mutable, data)) {
                             return false;
@@ -167,13 +167,13 @@ public class EMGenBlockTypes {
         return GeneratorBuilder
                 .createGenerator(tileEntityRegistrar, description)
                 .withGui(() -> EMGenContainerTypes.TIERED_ADVANCED_LUNAR_GENERATOR)
-                .withEnergyConfig(() -> MekanismGeneratorsConfig.storageConfig.advancedSolarGenerator.get() * tier.getMultiplier())
+                .withEnergyStorage(() -> MekanismGeneratorsConfig.storageConfig.advancedSolarGenerator.get() * tier.getMultiplier())
                 .withCustomShape(BlockShapes.ADVANCED_SOLAR_GENERATOR)
                 .withSound(GeneratorsSounds.SOLAR_GENERATOR)
-                .withSupportedUpgrades(Upgrade.MUFFLING, Upgrade.ANCHOR, EMUpgrades.LUNAR_UPGRADE)
+                .with(new AttributeUpgradeSupport(EMUpgrades.Tags.LUNAR_GENERATOR))
                 .withBounding(new AttributeHasBounding.HandleBoundingBlock() {
                     @Override
-                    public <DATA> boolean handle(Level level, BlockPos pos, BlockState state, DATA data, AttributeHasBounding.TriBooleanFunction<Level, BlockPos, DATA> consumer) {
+                    public <LEVEL extends LevelReader, DATA extends @Nullable Object> boolean handle(LEVEL level, BlockPos pos, BlockState state, DATA data, AttributeHasBounding.TriBooleanFunction<LEVEL, BlockPos, DATA> consumer) {
                         BlockPos.MutableBlockPos mutable = new BlockPos.MutableBlockPos(pos.getX(), pos.getY() + 1, pos.getZ());
                         if (!consumer.accept(level, mutable, data)) {
                             return false;
@@ -205,14 +205,14 @@ public class EMGenBlockTypes {
         return GeneratorBuilder
                 .createGenerator(tileEntityRegistrar, description)
                 .withGui(() -> EMGenContainerTypes.TIERED_WIND_GENERATOR)
-                .withEnergyConfig(() -> MekanismGeneratorsConfig.storageConfig.windGenerator.get() * tier.getMultiplier())
+                .withEnergyStorage(() -> MekanismGeneratorsConfig.storageConfig.windGenerator.get() * tier.getMultiplier())
                 .withCustomShape(BlockShapes.WIND_GENERATOR)
                 .with(AttributeCustomSelectionBox.JAVA)
                 .withSound(GeneratorsSounds.WIND_GENERATOR)
-                .withSupportedUpgrades(Upgrade.MUFFLING, Upgrade.ANCHOR)
+                .with(AttributeUpgradeSupport.MUFFLING_ONLY)
                 .withBounding(new AttributeHasBounding.HandleBoundingBlock() {
                     @Override
-                    public <DATA> boolean handle(Level level, BlockPos pos, BlockState state, DATA data, AttributeHasBounding.TriBooleanFunction<Level, BlockPos, DATA> consumer) {
+                    public <LEVEL extends LevelReader, DATA extends @Nullable Object> boolean handle(LEVEL level, BlockPos pos, BlockState state, DATA data, AttributeHasBounding.TriBooleanFunction<LEVEL, BlockPos, DATA> consumer) {
                         BlockPos.MutableBlockPos mutable = new BlockPos.MutableBlockPos();
                         for (int i = 0; i < 4; i++) {
                             mutable.setWithOffset(pos, 0, i + 1, 0);

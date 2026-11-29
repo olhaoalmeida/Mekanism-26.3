@@ -16,8 +16,8 @@ import org.jetbrains.annotations.NotNull;
 public class GuiTieredPersonalStorageItem extends GuiMekanism<TieredPersonalStorageItemContainer> {
 
     public GuiTieredPersonalStorageItem(TieredPersonalStorageItemContainer container, Inventory inv, Component title) {
-        super(container, inv, title.copy().setStyle(Style.EMPTY), DEFAULT_IMAGE_WIDTH + (((ItemBlockTieredPersonalStorage<?>) container.getStack().getItem()).getTier().columns - 9) * 18,
-              DEFAULT_IMAGE_HEIGHT + 56 + (((ItemBlockTieredPersonalStorage<?>) container.getStack().getItem()).getTier().rows - 6) * 18);
+        super(container, inv, title.copy().setStyle(Style.EMPTY), DEFAULT_IMAGE_WIDTH + (((ItemBlockTieredPersonalStorage) container.getStack().getItem()).getTier().columns - 9) * 18,
+              DEFAULT_IMAGE_HEIGHT + 56 + (((ItemBlockTieredPersonalStorage) container.getStack().getItem()).getTier().rows - 6) * 18);
         inventoryLabelY = imageHeight - 94;
         inventoryLabelX = imageWidth / 2 - Minecraft.getInstance().font.width(playerInventoryTitle) / 2;
         dynamicSlots = true;

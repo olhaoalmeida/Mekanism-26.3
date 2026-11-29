@@ -19,7 +19,7 @@ public class RisingBubbleParticle extends SingleQuadParticle {
         this.xd = vx;
         this.yd = vy;
         this.zd = vz;
-        this.scale(0.2F + level.random.nextFloat());
+        this.scale(0.2F + this.random.nextFloat());
         this.setColor(lighten(r, 0.05f), lighten(g, 0.05f), lighten(b, 0.05f));
     }
 

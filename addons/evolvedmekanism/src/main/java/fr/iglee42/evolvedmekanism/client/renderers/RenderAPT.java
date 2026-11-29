@@ -1,56 +1,65 @@
 package fr.iglee42.evolvedmekanism.client.renderers;
 
-import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
-import com.mojang.blaze3d.vertex.VertexFormat;
 import fr.iglee42.evolvedmekanism.client.EMRenderTypes;
-import fr.iglee42.evolvedmekanism.client.renderers.datas.CustomRenderData;
 import fr.iglee42.evolvedmekanism.client.renderers.datas.MultipleCustomRenderData;
 import fr.iglee42.evolvedmekanism.multiblock.apt.APTMultiblockData;
 import fr.iglee42.evolvedmekanism.multiblock.apt.TileEntityAPTCasing;
-import mekanism.api.annotations.NothingNullByDefault;
-import mekanism.client.render.data.FluidRenderData;
-import mekanism.client.render.data.RenderData;
+import mekanism.client.render.MekanismRenderer;
+import mekanism.client.render.ModelRenderer;
+import mekanism.client.render.MultiblockContentsRenderState;
+import mekanism.client.render.RenderResizableCuboid;
 import mekanism.client.render.tileentity.MultiblockTileEntityRenderer;
-import mekanism.common.registries.MekanismFluids;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
-import net.minecraft.client.renderer.Sheets;
-import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
-import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
-import net.minecraft.util.profiling.ProfilerFiller;
-import net.neoforged.neoforge.common.util.Lazy;
+import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
+import net.minecraft.client.renderer.state.level.CameraRenderState;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
+import org.jspecify.annotations.Nullable;
 
-import java.util.Objects;
+public class RenderAPT extends MultiblockTileEntityRenderer<APTMultiblockData, TileEntityAPTCasing, RenderAPT.APTRenderState> {
 
-@NothingNullByDefault
-public class RenderAPT extends MultiblockTileEntityRenderer<APTMultiblockData, TileEntityAPTCasing> {
-
-    public RenderAPT(BlockEntityRendererProvider.Context context) {
-        super(context);
+    @Override
+    public APTRenderState createRenderState() {
+        return new APTRenderState();
     }
 
     @Override
-    protected void render(TileEntityAPTCasing tile, APTMultiblockData multiblock, float partialTick, PoseStack matrix, MultiBufferSource renderer,
-          int light, int overlayLight, ProfilerFiller profiler) {
-        BlockPos pos = tile.getBlockPos();
-        Lazy<VertexConsumer> buffer = Lazy.of(() -> renderer.getBuffer(EMRenderTypes.TRANSLUCENT_NO_DEPTH));
-        if (!multiblock.inputTank.isEmpty()) {
-            MultipleCustomRenderData renderData = new MultipleCustomRenderData();
+    public void extractRenderState(TileEntityAPTCasing tile, APTMultiblockData multiblock, APTRenderState state, float partialTick, Vec3 cameraPosition,
+          ModelFeatureRenderer.@Nullable CrumblingOverlay breakProgress) {
+        state.renderData = null;
+        if (multiblock.inputTank.isEmpty()) {
+            return;
+        }
+        //The chemical glows, so skip looking up the light of the level
+        state.calculateLightCoords(tile.getLevel(), multiblock, Level.MAX_BRIGHTNESS);
+        float scale = multiblock.prevGasScale;
+        float maxY = ModelRenderer.getMaxY(state.height, scale, false);
+        RenderResizableCuboid.TexturePicker texture = MekanismRenderer.getSinglePicker(MekanismRenderer.getChemicalTexture(multiblock.inputTank.resource()));
+        int color = MekanismRenderer.getColorARGB(multiblock.inputTank.resource(), 0.75F);
+        MultipleCustomRenderData data = new MultipleCustomRenderData();
+        //Note: the minZ/maxZ are shifted by 0.001 like the original renderer to avoid z-fighting with the casing
+        data.add("middle", MultipleCustomRenderData.Cuboid.of(texture, color, 0.01F, 0.01F, 0.011F, state.length - 0.02F, maxY, state.width - 0.019F));
+        state.renderData = data;
+    }
 
-            float scaleY = (multiblock.height() - 2) * multiblock.prevGasScale;
-            String middleData = renderData.add("middle",CustomRenderData.Builder.create(multiblock.inputTank.getStack())
-                    .location(Objects.requireNonNull(multiblock.renderLocation).offset(1,0,1)).dimensions(5,scaleY,5).build()
-            );
-            renderData.setCustomFunc(middleData, model->model.bounds(model.minX,model.minY,model.minZ+0.001f,model.maxX,model.maxY,model.maxZ+0.001f));
-            renderData.renderAllDatas(getCamera(),pos,matrix,buffer.get(),overlayLight,0.75f,multiblock);
+    @Override
+    public void submit(APTRenderState state, PoseStack poseStack, SubmitNodeCollector nodeCollector, CameraRenderState camera) {
+        if (state.renderData != null) {
+            //TODO(port): the original used a translucent render type without depth writes (EMRenderTypes), now this uses the vanilla translucent block sheet
+            state.renderData.submitAll(camera.pos, poseStack, EMRenderTypes.translucentNoDepth(), nodeCollector, state.blockPos, state.renderLocation, state.length,
+                  state.width, state.lightCoords);
         }
     }
 
     @Override
-    protected String getProfilerSection() {
-        return "APT";
+    protected boolean shouldRender(TileEntityAPTCasing tile, APTMultiblockData multiblock, Vec3 camera) {
+        return super.shouldRender(tile, multiblock, camera) && !multiblock.inputTank.isEmpty();
+    }
+
+    public static class APTRenderState extends MultiblockContentsRenderState {
+
+        @Nullable
+        public MultipleCustomRenderData renderData;
     }
 }

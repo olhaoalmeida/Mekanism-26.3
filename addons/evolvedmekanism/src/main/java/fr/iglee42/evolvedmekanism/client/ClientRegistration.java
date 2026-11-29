@@ -172,7 +172,6 @@ public class ClientRegistration {
         if (!event.getAtlas().location().equals(TextureAtlas.LOCATION_BLOCKS)) {
             return;
         }
-        CustomModelRenderer.resetCachedModels();
         MultipleCustomRenderData.clearCaches();
     }
 

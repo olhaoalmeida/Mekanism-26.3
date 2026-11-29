@@ -28,7 +28,7 @@ public final class ClientNameAnimation {
 
     public static Component animateTierInstaller(ItemStack stack, Component name){
         String baseName = name.getString();
-        int[] tierColors = new int[]{BaseTier.BASIC.getColor().getValue(), BaseTier.ADVANCED.getColor().getValue(), BaseTier.ELITE.getColor().getValue(), BaseTier.ULTIMATE.getColor().getValue(), EMBaseTier.OVERCLOCKED.getColor().getValue(), EMBaseTier.QUANTUM.getColor().getValue(), EMBaseTier.DENSE.getColor().getValue(), EMBaseTier.MULTIVERSAL.getColor().getValue()};
+        int[] tierColors = new int[]{BaseTier.BASIC.getPackedColor(), BaseTier.ADVANCED.getPackedColor(), BaseTier.ELITE.getPackedColor(), BaseTier.ULTIMATE.getPackedColor(), EMBaseTier.OVERCLOCKED.getPackedColor(), EMBaseTier.QUANTUM.getPackedColor(), EMBaseTier.DENSE.getPackedColor(), EMBaseTier.MULTIVERSAL.getPackedColor()};
         long time = Minecraft.getInstance().level != null ? Minecraft.getInstance().level.getGameTime() : System.currentTimeMillis() / 50;
 
         MutableComponent animatedName = Component.literal("");

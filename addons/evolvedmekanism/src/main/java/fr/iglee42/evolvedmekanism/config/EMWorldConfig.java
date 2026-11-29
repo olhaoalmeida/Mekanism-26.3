@@ -52,7 +52,7 @@ public class EMWorldConfig extends BaseMekanismConfig {
     }
 
     public ModConfig.Type getConfigType() {
-        return Type.SERVER;
+        return Type.SYNCED;
     }
 
     public OreVeinConfig getVeinConfig(EMOreType.OreVeinType oreVeinType) {

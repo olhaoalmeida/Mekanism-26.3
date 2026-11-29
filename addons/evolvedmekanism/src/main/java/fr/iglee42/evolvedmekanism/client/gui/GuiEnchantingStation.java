@@ -53,14 +53,16 @@ public class GuiEnchantingStation extends GuiMekanismTile<TileEntityEnchantingSt
     @Override
     protected void addGuiElements() {
         super.addGuiElements();
-        addRenderableWidget(new GuiVerticalPowerBar(this, tile.energyContainer(), 156, 40))
+        @SuppressWarnings("unchecked")
+        MachineEnergyContainer<TileEntityEnchantingStation> machineEnergy = (MachineEnergyContainer<TileEntityEnchantingStation>) tile.getEnergyContainer();
+        addRenderableWidget(new GuiVerticalPowerBar(this, machineEnergy, 156, 40))
               .warning(WarningType.NOT_ENOUGH_ENERGY, () -> {
-                  MachineEnergyContainer<TileEntityEnchantingStation> energyContainer = tile.energyContainer();
+                  MachineEnergyContainer<TileEntityEnchantingStation> energyContainer = machineEnergy;
                   return energyContainer.getEnergyPerTick() > energyContainer.getEnergy();
               });
-        addRenderableWidget(new GuiEnergyTab(this, tile.energyContainer(), tile::usedEnergy));
-        addRenderableWidget(new GuiProgress(tile::getScaledProgress, ProgressType.LARGE_RIGHT, this, 65, 123));
-        enchantmentList = addRenderableWidget(new GuiEnchantmentsScrollList(this, 28, 20, 74, () -> tile.containerSlot.getStack().copy()));
+        addRenderableWidget(new GuiEnergyTab(this, machineEnergy, tile::usedEnergy));
+        addRenderableWidget(new GuiProgress(() -> (float) tile.getScaledProgress(), ProgressType.LARGE_RIGHT, this, 65, 123));
+        enchantmentList = addRenderableWidget(new GuiEnchantmentsScrollList(this, 28, 20, 74, () -> tile.containerSlot.asItemStack().copy()));
 
         setButton = addRenderableWidget(new TranslationButton(this, 28, 96, 86, 17, EvolvedMekanismLang.BUTTON_APPLY_ENCHANTMENTS, (element, event, isDoubleClick) -> {
             GuiEnchantingStation gui = (GuiEnchantingStation) element.gui();
@@ -86,10 +88,10 @@ public class GuiEnchantingStation extends GuiMekanismTile<TileEntityEnchantingSt
     @Override
     protected void drawForegroundText(@NotNull GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
         long chemicalCost = tile.calculateChemicalCost(enchantmentList.getPendingLevels());
-        setButton.active = enchantmentList.hasChanges() && tile.operatingTicks == 0 && chemicalCost <= tile.getChemicalTank().getStored();
+        setButton.active = enchantmentList.hasChanges() && tile.operatingTicks == 0 && chemicalCost <= tile.getChemicalTank().getAmountAsLong();
         if (setButton.active) {
             setButton.setMessage(EvolvedMekanismLang.BUTTON_APPLY_ENCHANTMENTS.translate());
-        } else if (enchantmentList.hasChanges() && chemicalCost > tile.getChemicalTank().getStored()) {
+        } else if (enchantmentList.hasChanges() && chemicalCost > tile.getChemicalTank().getAmountAsLong()) {
             setButton.setMessage(EvolvedMekanismLang.BUTTON_NOT_ENOUGH_GAS.translate(chemicalCost));
         } else {
             setButton.setMessage(EvolvedMekanismLang.BUTTON_NO_CHANGES.translate());

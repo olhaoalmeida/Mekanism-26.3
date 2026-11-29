@@ -1,32 +1,30 @@
 package fr.iglee42.emgenerators.tile;
 
 import fr.iglee42.emgenerators.tiers.AdvancedLunarPanelTier;
-import fr.iglee42.evolvedmekanism.registries.EMUpgrades;
+import fr.iglee42.evolvedmekanism.interfaces.EMUpgradeIds;
 import fr.iglee42.evolvedmekanism.utils.EMNight;
 import mekanism.api.IEvaporationSolar;
 import mekanism.api.RelativeSide;
 import mekanism.common.tile.interfaces.IBoundingBlock;
-import mekanism.common.upgrade.IUpgradeData;
+import java.util.Set;
+import mekanism.api.math.MathUtils;
 import mekanism.generators.common.config.MekanismGeneratorsConfig;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 
 public class TileEntityTieredAdvancedLunarGenerator extends TileEntityLunarGenerator
         implements IBoundingBlock, IEvaporationSolar {
 
+    private static final Set<RelativeSide> ENERGY_SIDES = Set.of(RelativeSide.FRONT, RelativeSide.BOTTOM);
     private final AdvancedLunarPanelTier tier;
     private final LunarCheck[] lunarChecks = new LunarCheck[8];
 
     public TileEntityTieredAdvancedLunarGenerator(Holder<Block> blockProvider, BlockPos pos, BlockState state, AdvancedLunarPanelTier tier) {
-        super(blockProvider, pos, state,
-                ()->MekanismGeneratorsConfig.generators.advancedSolarGeneration.get() * tier.getMultiplier());
+        super(blockProvider, pos, state);
         this.tier = tier;
     }
 
@@ -37,14 +35,14 @@ public class TileEntityTieredAdvancedLunarGenerator extends TileEntityLunarGener
 
 
     @Override
-    protected RelativeSide[] getEnergySides() {
-        return new RelativeSide[] { RelativeSide.FRONT, RelativeSide.BOTTOM };
+    protected Set<RelativeSide> getEnergySides() {
+        return ENERGY_SIDES;
     }
 
     @Override
-    protected long getConfiguredMax() {
-        int modifier = 1 + (upgradeComponent != null ? upgradeComponent.getUpgrades(EMUpgrades.LUNAR_UPGRADE) : 0);
-        return MekanismGeneratorsConfig.generators.advancedSolarGeneration.get() * tier.getMultiplier() * modifier;
+    protected int getConfiguredMax() {
+        int modifier = 1 + EMUpgradeIds.getUpgrades(this, EMUpgradeIds.LUNAR);
+        return MathUtils.clampToInt((long) MekanismGeneratorsConfig.generators.advancedSolarGeneration.get() * tier.getMultiplier() * modifier);
     }
 
     @Override
@@ -67,7 +65,6 @@ public class TileEntityTieredAdvancedLunarGenerator extends TileEntityLunarGener
             }
             totalPeak += lunarChecks[i].getPeakMultiplier();
         }
-        updateMaxOutputRaw((long) (getConfiguredMax() *(totalPeak / 9) * (1 + (upgradeComponent != null ? upgradeComponent.getUpgrades(EMUpgrades.LUNAR_UPGRADE) : 0))));
     }
 
 
@@ -96,7 +93,7 @@ public class TileEntityTieredAdvancedLunarGenerator extends TileEntityLunarGener
     }
 
     @Override
-    public long getProduction() {
+    public int getProduction() {
         if (level == null || lunarCheck == null) {
             // Note: We assume if lunarCheck is null then solarChecks will be filled with
             // null, and if it isn't
@@ -114,7 +111,7 @@ public class TileEntityTieredAdvancedLunarGenerator extends TileEntityLunarGener
         generationMultiplier /= lunarChecks.length + 1;
         // Production is a function of the peak possible output in this biome and sun's
         // current brightness
-        return (long) (getConfiguredMax() * (brightness * generationMultiplier));
+        return MathUtils.clampToInt(getConfiguredMax() * (brightness * generationMultiplier));
     }
 
     private static class AdvancedLunarCheck extends LunarCheck {
@@ -126,7 +123,7 @@ public class TileEntityTieredAdvancedLunarGenerator extends TileEntityLunarGener
             super(world, pos);
             // Recheck between every 10-30 ticks, to not end up checking each position each
             // tick
-            recheckFrequency = Mth.nextInt(world.random, 10, 30);
+            recheckFrequency = Mth.nextInt(world.getRandom(), 10, 30);
         }
 
         @Override
@@ -159,25 +156,11 @@ public class TileEntityTieredAdvancedLunarGenerator extends TileEntityLunarGener
                     // If the spot above can see the sun, check to make sure we can see through the
                     // block there
                     BlockState state = world.getBlockState(above);
-                    canSeeMoon = !state.liquid() && state.getLightBlock(world, above) <= 0;
+                    canSeeMoon = !state.liquid() && state.getLightDampening() <= 0;
                 } else {
                     canSeeMoon = false;
                 }
             }
         }
-    }
-
-    @Override
-    public @Nullable IUpgradeData getUpgradeData(HolderLookup.Provider provider) {
-        return new IUpgradeData() {
-            @Override
-            public int hashCode() {
-                return super.hashCode();
-            }
-        };
-    }
-
-    @Override
-    public void parseUpgradeData(HolderLookup.Provider provider, @NotNull IUpgradeData data) {
     }
 }

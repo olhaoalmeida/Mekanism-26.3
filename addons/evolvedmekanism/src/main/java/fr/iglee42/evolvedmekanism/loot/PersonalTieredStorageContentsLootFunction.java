@@ -1,70 +1,74 @@
 package fr.iglee42.evolvedmekanism.loot;
 
+import com.mojang.serialization.MapCodec;
 import fr.iglee42.evolvedmekanism.inventory.personalstorage.AbstractTieredPersonalStorageItemInventory;
 import fr.iglee42.evolvedmekanism.inventory.personalstorage.ClientSideTieredPersonalStorageInventory;
-import fr.iglee42.evolvedmekanism.inventory.personalstorage.TieredPersonalStorageItemInventory;
 import fr.iglee42.evolvedmekanism.inventory.personalstorage.TieredPersonalStorageManager;
 import fr.iglee42.evolvedmekanism.items.ItemBlockTieredPersonalStorage;
-import fr.iglee42.evolvedmekanism.registries.EMLootFunctions;
+import java.util.List;
+import java.util.Set;
 import mekanism.api.inventory.IInventorySlot;
-import mekanism.common.lib.inventory.personalstorage.ClientSidePersonalStorageInventory;
-import mekanism.common.lib.inventory.personalstorage.PersonalStorageManager;
+import mekanism.common.component.containers.type.ContainerType;
+import mekanism.common.item.loot.MekanismLootFunctions;
+import mekanism.common.lib.transaction.TransactionHelper;
 import mekanism.common.tile.TileEntityPersonalStorage;
-import net.minecraft.MethodsReturnNonnullByDefault;
+import net.minecraft.util.context.ContextKey;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.functions.LootItemFunction;
-import net.minecraft.world.level.storage.loot.functions.LootItemFunctionType;
-import net.minecraft.world.level.storage.loot.parameters.LootContextParam;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.neoforged.fml.util.thread.EffectiveSide;
+import net.neoforged.neoforge.transfer.transaction.Transaction;
 
-import java.util.List;
-import java.util.Set;
-
-/**
- * Loot function which copies the Personal Storage inventory to the saved data and adds an inv id to the stack
- */
-@MethodsReturnNonnullByDefault
+/// Loot function which copies the Personal Storage inventory to the saved data and adds an inv id to the stack
 public class PersonalTieredStorageContentsLootFunction implements LootItemFunction {
 
     public static final PersonalTieredStorageContentsLootFunction INSTANCE = new PersonalTieredStorageContentsLootFunction();
-    private static final Set<LootContextParam<?>> REFERENCED_PARAMS = Set.of(LootContextParams.BLOCK_ENTITY);
+    public static final MapCodec<PersonalTieredStorageContentsLootFunction> MAP_CODEC = MapCodec.unit(INSTANCE);
 
     private PersonalTieredStorageContentsLootFunction() {
     }
 
     public static LootItemFunction.Builder builder() {
-        return ()->INSTANCE;
+        return () -> INSTANCE;
     }
 
     @Override
-    public LootItemFunctionType<?> getType() {
-        return EMLootFunctions.TIERED_PERSONAL_STORAGE_LOOT_FUNC.get();
+    public MapCodec<? extends LootItemFunction> codec() {
+        return MAP_CODEC;
     }
 
     @Override
     public ItemStack apply(ItemStack itemStack, LootContext lootContext) {
-        BlockEntity blockEntity = lootContext.getParam(LootContextParams.BLOCK_ENTITY);
-        if (blockEntity instanceof TileEntityPersonalStorage personalStorage && !personalStorage.isInventoryEmpty()) {
-            List<IInventorySlot> tileSlots = personalStorage.getInventorySlots(null);
-            if (!(itemStack.getItem() instanceof ItemBlockTieredPersonalStorage item)) throw new IllegalStateException("Item isn't ItemBlockTieredPersonalStorage");
-
-            AbstractTieredPersonalStorageItemInventory destInv;
-            if (EffectiveSide.get().isClient()) {
-                destInv = new ClientSideTieredPersonalStorageInventory(item.getTier());
-            } else {
-                destInv = TieredPersonalStorageManager.getInventoryFor(itemStack).orElseThrow(() -> new IllegalStateException("Inventory not available?!"));
-            }
-            // Second loot pass (lag / bounding double-harvest) must not copy the tile into a new inventory again.
-            if (destInv.getInventorySlots(null).stream().anyMatch(slot -> !slot.isEmpty())) {
-                return itemStack;
-            }
-            for (int i = 0; i < tileSlots.size(); i++) {
-                IInventorySlot tileSlot = tileSlots.get(i);
-                if (!tileSlot.isEmpty()) {
-                    destInv.setStackInSlot(i, tileSlot.getStack().copy());
+        BlockEntity blockEntity = lootContext.getOptional(LootContextParams.BLOCK_ENTITY);
+        if (blockEntity instanceof TileEntityPersonalStorage personalStorage) {
+            List<IInventorySlot> tileSlots = personalStorage.getInventorySlots();
+            if (!ContainerType.ITEM.areContainersEmpty(tileSlots)) {
+                if (!(itemStack.getItem() instanceof ItemBlockTieredPersonalStorage item)) {
+                    throw new IllegalStateException("Item isn't ItemBlockTieredPersonalStorage");
+                }
+                AbstractTieredPersonalStorageItemInventory destInv;
+                if (EffectiveSide.get().isClient()) {
+                    destInv = new ClientSideTieredPersonalStorageInventory(item.getTier());
+                } else {
+                    destInv = TieredPersonalStorageManager.getInventoryFor(itemStack).orElseThrow(() -> new IllegalStateException("Inventory not available?!"));
+                }
+                // Second loot pass (lag / bounding double-harvest) must not copy the tile into a new inventory again.
+                if (!destInv.isInventoryEmpty()) {
+                    return itemStack;
+                }
+                try (Transaction transaction = TransactionHelper.openTransactionSafe()) {
+                    List<IInventorySlot> containers = destInv.getContainers();
+                    //Best effort at copying if for some unknown reason the list sizes don't match
+                    int size = Math.min(tileSlots.size(), containers.size());
+                    for (int i = 0; i < size; i++) {
+                        IInventorySlot tileSlot = tileSlots.get(i);
+                        if (!tileSlot.isEmpty()) {
+                            containers.get(i).copyContents(tileSlot, transaction);
+                        }
+                    }
+                    transaction.commit();
                 }
             }
         }
@@ -72,8 +76,7 @@ public class PersonalTieredStorageContentsLootFunction implements LootItemFuncti
     }
 
     @Override
-    public Set<LootContextParam<?>> getReferencedContextParams() {
-        return REFERENCED_PARAMS;
+    public Set<ContextKey<?>> getReferencedContextParams() {
+        return MekanismLootFunctions.BLOCK_ENTITY_LOOT_CONTEXT;
     }
-
 }

@@ -17,9 +17,8 @@ public class ItemBlockTieredLunarGenerator extends ItemBlockTooltip {
     }
 
     @NotNull
-    @Override
     public AdvancedLunarPanelTier getTier() {
-        return Attribute.getTier(getBlock(), AdvancedLunarPanelTier.class);
+        return Attribute.getTierNN(getBlock(), AdvancedLunarPanelTier.class);
     }
 
 }

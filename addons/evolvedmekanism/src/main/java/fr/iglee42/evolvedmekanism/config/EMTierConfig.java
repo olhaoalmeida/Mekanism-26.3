@@ -31,8 +31,8 @@ public class EMTierConfig extends BaseMekanismConfig {
         builder.comment("Evolved Mekanism energy cube settings").push("energy_cubes");
         for (EnergyCubeTier tier : new EnergyCubeTier[]{EMEnergyCubeTier.OVERCLOCKED, EMEnergyCubeTier.QUANTUM, EMEnergyCubeTier.DENSE, EMEnergyCubeTier.MULTIVERSAL}) {
             String tierName = tierName(tier);
-            CachedLongValue capacity = longValue(builder, tierName + "Capacity", tier.getBaseMaxEnergy(), "Maximum energy stored by this tier.");
-            CachedLongValue output = longValue(builder, tierName + "Output", tier.getBaseOutput(), "Maximum energy output per tick for this tier.");
+            CachedLongValue capacity = longValue(builder, tierName + "Capacity", tier.getBaseCapacity(), "Maximum energy stored by this tier.");
+            CachedIntValue output = intValue(builder, tierName + "Output", tier.getBaseTransferRate(), "Maximum energy output per tick for this tier.");
             tier.setConfigReference(capacity, output);
         }
         builder.pop();
@@ -42,8 +42,8 @@ public class EMTierConfig extends BaseMekanismConfig {
         builder.comment("Evolved Mekanism fluid tank settings").push("fluid_tanks");
         for (FluidTankTier tier : new FluidTankTier[]{EMFluidTankTier.OVERCLOCKED, EMFluidTankTier.QUANTUM, EMFluidTankTier.DENSE, EMFluidTankTier.MULTIVERSAL}) {
             String tierName = tierName(tier);
-            CachedIntValue capacity = intValue(builder, tierName + "Capacity", tier.getBaseStorage(), "Maximum fluid stored by this tier.");
-            CachedIntValue output = intValue(builder, tierName + "Output", tier.getBaseOutput(), "Maximum fluid output per tick for this tier.");
+            CachedLongValue capacity = longValue(builder, tierName + "Capacity", tier.getBaseCapacity(), "Maximum fluid stored by this tier.");
+            CachedIntValue output = intValue(builder, tierName + "Output", tier.getBaseTransferRate(), "Maximum fluid output per tick for this tier.");
             tier.setConfigReference(capacity, output);
         }
         builder.pop();
@@ -53,8 +53,8 @@ public class EMTierConfig extends BaseMekanismConfig {
         builder.comment("Evolved Mekanism chemical tank settings").push("chemical_tanks");
         for (ChemicalTankTier tier : new ChemicalTankTier[]{EMChemicalTankTier.OVERCLOCKED, EMChemicalTankTier.QUANTUM, EMChemicalTankTier.DENSE, EMChemicalTankTier.MULTIVERSAL}) {
             String tierName = tierName(tier);
-            CachedLongValue capacity = longValue(builder, tierName + "Capacity", tier.getBaseStorage(), "Maximum chemical stored by this tier.");
-            CachedLongValue output = longValue(builder, tierName + "Output", tier.getBaseOutput(), "Maximum chemical output per tick for this tier.");
+            CachedLongValue capacity = longValue(builder, tierName + "Capacity", tier.getBaseCapacity(), "Maximum chemical stored by this tier.");
+            CachedIntValue output = intValue(builder, tierName + "Output", tier.getBaseTransferRate(), "Maximum chemical output per tick for this tier.");
             tier.setConfigReference(capacity, output);
         }
         builder.pop();
@@ -63,7 +63,7 @@ public class EMTierConfig extends BaseMekanismConfig {
     private void addBinCategory(ModConfigSpec.Builder builder) {
         builder.comment("Evolved Mekanism bin settings").push("bins");
         for (BinTier tier : new BinTier[]{EMBinTier.OVERCLOCKED, EMBinTier.QUANTUM, EMBinTier.DENSE, EMBinTier.MULTIVERSAL}) {
-            tier.setConfigReference(intValue(builder, tierName(tier) + "Capacity", tier.getBaseStorage(), "Maximum item count stored by this tier."));
+            tier.setConfigReference(longValue(builder, tierName(tier) + "Capacity", tier.getBaseCapacity(), "Maximum item count stored by this tier."));
         }
         builder.pop();
     }
@@ -90,8 +90,8 @@ public class EMTierConfig extends BaseMekanismConfig {
         builder.comment("Fluid pipe settings").push("fluid");
         for (PipeTier tier : new PipeTier[]{EMPipeTier.OVERCLOCKED, EMPipeTier.QUANTUM, EMPipeTier.DENSE, EMPipeTier.MULTIVERSAL, EMPipeTier.CREATIVE}) {
             String tierName = tierName(tier);
-            CachedIntValue capacity = intValue(builder, tierName + "Capacity", tier.getBaseCapacity(), "Maximum fluid stored by this pipe tier.");
-            CachedIntValue pull = intValue(builder, tierName + "PullAmount", tier.getBasePull(), "Maximum fluid pulled per operation by this pipe tier.");
+            CachedLongValue capacity = longValue(builder, tierName + "Capacity", tier.getBaseCapacity(), "Maximum fluid stored by this pipe tier.");
+            CachedIntValue pull = intValue(builder, tierName + "PullAmount", tier.getBaseTransferRate(), "Maximum fluid pulled per operation by this pipe tier.");
             tier.setConfigReference(capacity, pull);
         }
         builder.pop();
@@ -100,7 +100,7 @@ public class EMTierConfig extends BaseMekanismConfig {
         for (TubeTier tier : new TubeTier[]{EMTubeTier.OVERCLOCKED, EMTubeTier.QUANTUM, EMTubeTier.DENSE, EMTubeTier.MULTIVERSAL, EMTubeTier.CREATIVE}) {
             String tierName = tierName(tier);
             CachedLongValue capacity = longValue(builder, tierName + "Capacity", tier.getBaseCapacity(), "Maximum chemical stored by this tube tier.");
-            CachedLongValue pull = longValue(builder, tierName + "PullAmount", tier.getBasePull(), "Maximum chemical pulled per operation by this tube tier.");
+            CachedIntValue pull = intValue(builder, tierName + "PullAmount", tier.getBaseTransferRate(), "Maximum chemical pulled per operation by this tube tier.");
             tier.setConfigReference(capacity, pull);
         }
         builder.pop();
@@ -139,7 +139,7 @@ public class EMTierConfig extends BaseMekanismConfig {
     }
 
     private static String tierName(Object tier) {
-        return tier.toString().toLowerCase(Locale.ROOT);
+        return ((Enum<?>) tier).name().toLowerCase(Locale.ROOT);
     }
 
     private static String capitalize(String value) {
@@ -163,6 +163,6 @@ public class EMTierConfig extends BaseMekanismConfig {
 
     @Override
     public ModConfig.Type getConfigType() {
-        return ModConfig.Type.SERVER;
+        return ModConfig.Type.SYNCED;
     }
 }

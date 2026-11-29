@@ -15,9 +15,8 @@ public class ItemBlockTieredSolarGenerator extends ItemBlockTooltip {
     }
 
     @NotNull
-    @Override
     public AdvancedSolarPanelTier getTier() {
-        return Attribute.getTier(getBlock(), AdvancedSolarPanelTier.class);
+        return Attribute.getTierNN(getBlock(), AdvancedSolarPanelTier.class);
     }
 
 }
