@@ -30,7 +30,7 @@ public class EMFactoryBuilder <FACTORY extends Factory<TILE>, TILE extends TileE
             // assign the value here, and then return the builder itself as it is the same object
             builder.withComputerSupport(tier, type.getRegistryNameComponentCapitalized() + "Factory");
             builder.withCustomShape(BlockShapes.getShape(tier, type));
-            if (type.getRegistryNameComponent().startsWith("fluid_")) {
+            if (type.getSerializedName().startsWith("fluid_")) {
                 builder.with(AttributeSideConfig.create(TransmissionType.ITEM, TransmissionType.FLUID, TransmissionType.ENERGY));
             } else if (!type.getTranslationKey().contains("evolvedmekanism"))
                 builder.with(switch (type) {

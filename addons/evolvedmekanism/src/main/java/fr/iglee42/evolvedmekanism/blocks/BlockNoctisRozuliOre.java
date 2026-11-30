@@ -37,11 +37,7 @@ public class BlockNoctisRozuliOre extends EMBlockOre{
         return isDeepslate ? EMBlocks.ORES.get(EMOreType.NOCTIS_ROZULI).deepslate().asItem().getDefaultInstance() : EMBlocks.ORES.get(EMOreType.NOCTIS_ROZULI).stone().asItem().getDefaultInstance();
     }
 
-    @Override
-    public String getDescriptionId() {
-        boolean isDeepslate = BuiltInRegistries.BLOCK.getKey(this).getPath().contains("deepslate");
-        return Identifier.withDefaultNamespace((isDeepslate ? "deepslate_":"")+"lapis_ore").toLanguageKey("block");
-    }
+    // TODO(port): getDescriptionId is final; use Properties.overrideDescription("block.minecraft.lapis_ore") when constructing
 
     public BlockNoctisRozuliOre(EMOreType ore, Properties properties) {
         super(ore, properties);

@@ -29,8 +29,9 @@ public class ModuleCapturing implements ICustomModule<ModuleCapturing> {
         if ( ModuleHelper.INSTANCE.isEnabled(killer.getItemBySlot(EquipmentSlot.MAINHAND), EMModules.CAPTURING)) {
             IModule<?> module = ModuleHelper.INSTANCE.getModule(killer.getItemBySlot(EquipmentSlot.MAINHAND), EMModules.CAPTURING);
             if (module != null && module.isEnabled()){
-                SpawnEggItem item = SpawnEggItem.byId(entity.getType());
-                if (item == null) return;
+                var eggOpt = SpawnEggItem.byId(entity.getType());
+                if (eggOpt.isEmpty()) return;
+                net.minecraft.world.item.Item item = eggOpt.get().value();
                 int level = module.getInstalledCount();
                 int valueToReach = switch (level){
                   case 1 -> 5;
