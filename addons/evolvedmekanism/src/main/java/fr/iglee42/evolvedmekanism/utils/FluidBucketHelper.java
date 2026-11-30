@@ -20,7 +20,7 @@ public final class FluidBucketHelper {
      * Moves the contents of the container in the slot into the slot's tank (the container is left in the slot, now emptied).
      */
     public static void fillInPlace(FluidInventorySlot slot) {
-        if (slot.isEmpty() || slot.getCount() != 1) {
+        if (slot.isEmpty() || slot.asItemStack().getCount() != 1) {
             return;
         }
         slot.fillTankFromSlot(null);
@@ -31,10 +31,10 @@ public final class FluidBucketHelper {
      */
     public static void drainInPlace(FluidInventorySlot slot) {
         IFluidTank tank = slot.getFluidTank();
-        if (slot.isEmpty() || slot.getCount() != 1 || tank.isEmpty()) {
+        if (slot.isEmpty() || slot.asItemStack().getCount() != 1 || tank.isEmpty()) {
             return;
         }
-        ResourceHandler<FluidResource> handler = Capabilities.FLUID.item().getCapability(slot.asItemAccess());
+        ResourceHandler<FluidResource> handler = Capabilities.FLUID.item().getCapability(slot.asItemStack(), slot.asItemAccess());
         if (handler == null) {
             return;
         }

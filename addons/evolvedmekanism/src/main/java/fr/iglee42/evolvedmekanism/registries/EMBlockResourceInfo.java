@@ -11,7 +11,7 @@ import org.jetbrains.annotations.Nullable;
 
 public enum EMBlockResourceInfo implements IResource {
     BETTER_GOLD("better_gold", 5, 9, MapColor.COLOR_YELLOW),
-    PLASLITHERITE("plaslitherite", 25, 2_400, MapColor.SNOW, NoteBlockInstrument.BASEDRUM, 0, 0, false,false,PushReaction.NORMAL),
+    PLASLITHERITE("plaslitherite", 25, 2_400, MapColor.SNOW, NoteBlockInstrument.BASEDRUM, 0, 0, false,false,PushReaction.PUSH_PULL),
     REFINED_REDSTONE("refined_redstone", 5, 6, MapColor.COLOR_RED, NoteBlockInstrument.BASEDRUM, 0, 15),
     NOCTIS_ROZULI("noctis_rozuli", 2, 5, MapColor.COLOR_PINK, NoteBlockInstrument.BASEDRUM, 0, 0);
 
@@ -41,7 +41,7 @@ public enum EMBlockResourceInfo implements IResource {
     }
 
     EMBlockResourceInfo(String registrySuffix, float hardness, float resistance, MapColor mapColor, @Nullable NoteBlockInstrument instrument, int burnTime, int lightValue) {
-        this(registrySuffix, hardness, resistance, mapColor, instrument, burnTime, lightValue, true, false, PushReaction.NORMAL);
+        this(registrySuffix, hardness, resistance, mapColor, instrument, burnTime, lightValue, true, false, PushReaction.PUSH_PULL);
     }
 
     EMBlockResourceInfo(String registrySuffix, float hardness, float resistance, MapColor mapColor, @Nullable NoteBlockInstrument instrument, int burnTime, int lightValue,

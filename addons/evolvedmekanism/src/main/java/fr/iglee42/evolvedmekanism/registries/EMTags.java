@@ -155,7 +155,7 @@ public class EMTags {
 
 
         private static TagKey<Chemical> tag(String name) {
-            return TagKey.create(MekanismAPI.CHEMICAL_REGISTRY_NAME,EvolvedMekanism.rl(name));
+            return TagKey.create(mekanism.api.MekanismRegistries.Keys.CHEMICAL,EvolvedMekanism.rl(name));
         }
     }
 }

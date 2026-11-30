@@ -58,7 +58,7 @@ public class GuiEnchantingStation extends GuiMekanismTile<TileEntityEnchantingSt
         addRenderableWidget(new GuiVerticalPowerBar(this, machineEnergy, 156, 40))
               .warning(WarningType.NOT_ENOUGH_ENERGY, () -> {
                   MachineEnergyContainer<TileEntityEnchantingStation> energyContainer = machineEnergy;
-                  return energyContainer.getEnergyPerTick() > energyContainer.getEnergy();
+                  return energyContainer.getEnergyPerTick() > energyContainer.getAmountAsLong();
               });
         addRenderableWidget(new GuiEnergyTab(this, machineEnergy, tile::usedEnergy));
         addRenderableWidget(new GuiProgress(() -> (float) tile.getScaledProgress(), ProgressType.LARGE_RIGHT, this, 65, 123));
@@ -88,10 +88,10 @@ public class GuiEnchantingStation extends GuiMekanismTile<TileEntityEnchantingSt
     @Override
     protected void drawForegroundText(@NotNull GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
         long chemicalCost = tile.calculateChemicalCost(enchantmentList.getPendingLevels());
-        setButton.active = enchantmentList.hasChanges() && tile.operatingTicks == 0 && chemicalCost <= tile.getChemicalTank().getAmountAsLong();
+        setButton.active = enchantmentList.hasChanges() && tile.operatingTicks == 0 && chemicalCost <= tile.getChemicalTank().amountAsLong();
         if (setButton.active) {
             setButton.setMessage(EvolvedMekanismLang.BUTTON_APPLY_ENCHANTMENTS.translate());
-        } else if (enchantmentList.hasChanges() && chemicalCost > tile.getChemicalTank().getAmountAsLong()) {
+        } else if (enchantmentList.hasChanges() && chemicalCost > tile.getChemicalTank().amountAsLong()) {
             setButton.setMessage(EvolvedMekanismLang.BUTTON_NOT_ENOUGH_GAS.translate(chemicalCost));
         } else {
             setButton.setMessage(EvolvedMekanismLang.BUTTON_NO_CHANGES.translate());

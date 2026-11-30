@@ -22,7 +22,7 @@ public class TestCommand {
 
     @SubscribeEvent
     public static void registerCommand(RegisterCommandsEvent event){
-        if (!FMLEnvironment.production)new TestCommand(event.getDispatcher());
+        if (!FMLEnvironment.isProduction())new TestCommand(event.getDispatcher());
     }
 
 

@@ -35,15 +35,15 @@ public class ItemPortableHazmatSuit extends Item implements ICapabilityAware, IM
     }
 
     @Override
-    public void appendHoverText(@NotNull ItemStack stack, @NotNull Item.TooltipContext context, @NotNull List<Component> tooltip, @NotNull TooltipFlag flag) {
+    public void appendHoverText(@NotNull ItemStack stack, @NotNull Item.TooltipContext context, @NotNull net.minecraft.world.item.component.TooltipDisplay display, @NotNull java.util.function.Consumer<Component> tooltip, @NotNull TooltipFlag flag) {
         if (MekKeyHandler.isKeyPressed(MekanismKeyHandler.descriptionKey)) {
-            tooltip.add(EvolvedMekanismLang.PORTABLE_HAZMAT_SUIT_TOOLTIP.translate());
+            tooltip.accept(EvolvedMekanismLang.PORTABLE_HAZMAT_SUIT_TOOLTIP.translate());
         } else {
-            tooltip.add(MekanismLang.HOLD_FOR_DESCRIPTION.translateColored(EnumColor.GRAY, EnumColor.AQUA, MekanismKeyHandler.descriptionKey.getTranslatedKeyMessage()));
+            tooltip.accept(MekanismLang.HOLD_FOR_DESCRIPTION.translateColored(EnumColor.GRAY, EnumColor.AQUA, MekanismKeyHandler.descriptionKey.getTranslatedKeyMessage()));
         }
-        tooltip.add((isActive(stack) ? EvolvedMekanismLang.CURIO_ENABLED : EvolvedMekanismLang.CURIO_DISABLED)
+        tooltip.accept((isActive(stack) ? EvolvedMekanismLang.CURIO_ENABLED : EvolvedMekanismLang.CURIO_DISABLED)
                 .translateColored(isActive(stack) ? EnumColor.BRIGHT_GREEN : EnumColor.DARK_RED));
-        super.appendHoverText(stack, context, tooltip, flag);
+        super.appendHoverText(stack, context, display, tooltip, flag);
 
     }
 
@@ -53,8 +53,7 @@ public class ItemPortableHazmatSuit extends Item implements ICapabilityAware, IM
     }
 
     @Override
-    public void changeMode(@NotNull Player player, @NotNull ItemStack stack, int shift, DisplayChange displayChange) {
-        boolean enabled = EMDataComponents.toggle(stack);
-        displayChange.sendMessage(player, enabled, mode->mode ? EvolvedMekanismLang.CURIO_ENABLED.translate() : EvolvedMekanismLang.CURIO_DISABLED.translate());
+    public void changeMode(@NotNull Player player, @NotNull net.neoforged.neoforge.transfer.access.ItemAccess itemAccess, int shift, DisplayChange displayChange, @NotNull net.neoforged.neoforge.transfer.transaction.TransactionContext transaction) {
+        // TODO(port): toggle the active component through ItemAccess (Curios integration disabled)
     }
 }

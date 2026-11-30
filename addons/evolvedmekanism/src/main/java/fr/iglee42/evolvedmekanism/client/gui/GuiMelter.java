@@ -36,12 +36,12 @@ public class GuiMelter extends GuiConfigurableTile<TileEntityMelter, MekanismTil
         addRenderableWidget(new GuiVerticalRateBar(this, new GuiBar.IBarInfoHandler() {
             @Override
             public Component getTooltip() {
-                return MekanismUtils.getTemperatureDisplay(tile.getTemperature(0), UnitDisplayUtils.TemperatureUnit.KELVIN, true);
+                return MekanismUtils.getTemperatureDisplay(tile.getHeatCapacitor().getTemperature(), UnitDisplayUtils.TemperatureUnit.KELVIN, true);
             }
 
             @Override
             public double getLevel() {
-                return Math.min(1, tile.getTemperature(0) / TileEntityMelter.MAX_MULTIPLIER_TEMP);
+                return Math.min(1, tile.getHeatCapacitor().getTemperature() / TileEntityMelter.MAX_MULTIPLIER_TEMP);
             }
         }, 10, 13));
         addRenderableWidget(new GuiHeatTab(this,() -> {
