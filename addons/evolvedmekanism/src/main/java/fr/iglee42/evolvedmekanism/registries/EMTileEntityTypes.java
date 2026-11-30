@@ -27,9 +27,7 @@ import mekanism.common.block.prefab.BlockFactoryMachine;
 import mekanism.common.capabilities.Capabilities;
 import mekanism.common.content.blocktype.FactoryType;
 import mekanism.common.integration.computer.ComputerCapabilityHelper;
-import mekanism.common.integration.energy.EnergyCompatUtils;
 import mekanism.common.item.block.ItemBlockChemicalTank;
-import mekanism.common.item.block.machine.ItemBlockFactory;
 import mekanism.common.registration.impl.BlockRegistryObject;
 import mekanism.common.registration.impl.TileEntityTypeDeferredRegister;
 import mekanism.common.registration.impl.TileEntityTypeRegistryObject;
@@ -86,7 +84,7 @@ public class EMTileEntityTypes {
     }
 
     private static void registerFactory(FactoryTier tier, FactoryType type, BlockEntityFactory<? extends TileEntityFactory<?>> factoryConstructor) {
-        BlockRegistryObject<BlockFactoryMachine.BlockFactory<?>, ItemBlockFactory> block = EMBlocks.getFactory(tier, type);
+        BlockRegistryObject<BlockFactoryMachine.BlockFactory<?>, ?> block = EMBlocks.getFactory(tier, type);
         TileEntityTypeRegistryObject<? extends TileEntityFactory<?>> tileRO = TILE_ENTITY_TYPES.mekBuilder(block, (pos, state) -> factoryConstructor.create(block, pos, state))
                 .clientTicker(TileEntityMekanism::tickClient)
                 .serverTicker(TileEntityMekanism::tickServer)
@@ -312,7 +310,7 @@ public class EMTileEntityTypes {
 
     private static TileEntityTypeRegistryObject<TileEntityUniversalCable> registerCable(DeferredHolder<Block, ?> block) {
         TileEntityTypeDeferredRegister.BlockEntityTypeBuilder<TileEntityUniversalCable> builder = transmitterBuilder(block, TileEntityUniversalCable::new);
-        EnergyCompatUtils.addBlockCapabilities(builder);
+        builder.with(Capabilities.ENERGY.block(), CapabilityTileEntity.ENERGY_HANDLER_PROVIDER);
         if (Mekanism.hooks.computerCompatEnabled()) {
             ComputerCapabilityHelper.addComputerCapabilities(builder, ConstantPredicates.ALWAYS_TRUE);
         }

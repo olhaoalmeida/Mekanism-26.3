@@ -64,7 +64,7 @@ public class BlockNoctisRozuliOre extends EMBlockOre{
     @SubscribeEvent
     public static void playerTick(PlayerTickEvent.Post event){
         Level level = event.getEntity().level();
-        if (level.isClientSide) return;
+        if (level.isClientSide()) return;
         if (level.getGameTime() % 20 != 0) return;
         BlockPos origin = event.getEntity().blockPosition();
         BlockPos.betweenClosedStream(origin.offset(-15, -15, -15),

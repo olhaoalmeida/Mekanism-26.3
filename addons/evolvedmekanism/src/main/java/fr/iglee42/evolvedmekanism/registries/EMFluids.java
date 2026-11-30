@@ -12,8 +12,8 @@ import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.pathfinder.PathType;
 import net.neoforged.neoforge.common.SoundActions;
-import net.neoforged.neoforge.fluids.BaseFlowingFluid.Flowing;
-import net.neoforged.neoforge.fluids.BaseFlowingFluid.Source;
+import mekanism.common.fluid.MekanismFluid.Flowing;
+import mekanism.common.fluid.MekanismFluid.Source;
 import net.neoforged.neoforge.fluids.FluidType;
 
 public class EMFluids {

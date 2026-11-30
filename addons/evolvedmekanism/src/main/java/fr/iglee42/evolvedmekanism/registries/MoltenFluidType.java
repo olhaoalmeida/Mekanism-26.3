@@ -7,7 +7,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.level.material.FluidState;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -27,7 +27,7 @@ public class MoltenFluidType extends FluidDeferredRegister.MekanismFluidType {
 
     @Override
     public double motionScale(Entity entity) {
-        return entity.level().dimensionType().ultraWarm() ? 0.007D : 0.0023333333333333335D;
+        return entity.level().dimension() == Level.NETHER /* TODO(port): DimensionType#ultraWarm was removed */ ? 0.007D : 0.0023333333333333335D;
     }
 
     @Override
@@ -37,12 +37,12 @@ public class MoltenFluidType extends FluidDeferredRegister.MekanismFluidType {
     }
 
     @Override
-    public boolean move(FluidState state, LivingEntity entity, Vec3 movementVector, double gravity) {
+    public boolean move(LivingEntity entity, Vec3 movementVector, double gravity) {
         boolean falling = entity.getDeltaMovement().y <= 0.0D;
         double y = entity.getY();
         entity.moveRelative(0.02F, movementVector);
         entity.move(MoverType.SELF, entity.getDeltaMovement());
-        if (entity.getFluidTypeHeight(this) <= entity.getFluidJumpThreshold()) {
+        if (entity.getFluidHeight(this) <= entity.getFluidJumpThreshold()) {
             entity.setDeltaMovement(entity.getDeltaMovement().multiply(0.5D, 0.8D, 0.5D));
             entity.setDeltaMovement(entity.getFluidFallingAdjustedMovement(gravity, falling, entity.getDeltaMovement()));
         } else {
@@ -64,7 +64,14 @@ public class MoltenFluidType extends FluidDeferredRegister.MekanismFluidType {
         if (!entity.isAlive() || entity.fireImmune() || entity.isSpectator()) {
             return;
         }
-        if (!entity.isInFluidType((type, height) -> height > 0.0D && type instanceof MoltenFluidType)) {
+        boolean inMolten = false;
+        for (var holder : EMFluids.FLUIDS.getFluidTypeEntries()) {
+            if (holder.get() instanceof MoltenFluidType type && entity.getFluidHeight(type) > 0.0D) {
+                inMolten = true;
+                break;
+            }
+        }
+        if (!inMolten) {
             return;
         }
         // Creative caps fire ticks at 1 and vanilla clears the flame flag before this event.

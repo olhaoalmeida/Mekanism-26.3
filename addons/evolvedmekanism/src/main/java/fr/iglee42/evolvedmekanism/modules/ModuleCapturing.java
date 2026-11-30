@@ -38,7 +38,7 @@ public class ModuleCapturing implements ICustomModule<ModuleCapturing> {
                   case 3 -> 25;
                     default -> 0;
                 };
-                if (entity.level().random.nextInt(1000) >= valueToReach) return;
+                if (entity.level().getRandom().nextInt(1000) >= valueToReach) return;
                 event.getDrops().add(new ItemEntity(entity.level(), entity.getX(), entity.getY(), entity.getZ(), new ItemStack(item)));
             }
         }

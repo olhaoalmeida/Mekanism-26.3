@@ -21,14 +21,16 @@ public class EMCreativeTabs {
                   .backgroundTexture(EvolvedMekanism.rl("textures/gui/creative_tab.png"))
                   .withTabsBefore(MekanismCreativeTabs.MEKANISM.getKey())
                 .displayItems((displayParameters, output) -> {
-                    CreativeTabDeferredRegister.addToDisplay(output, EMItems.ITEMS.getEntries(),
-                            item -> item.value() == EMItems.PORTABLE_HAZMAT_SUIT.get() && !ModsCompats.CURIOS.isLoaded());
-                    if (ModsCompats.MEKANISMGENERATORS.isLoaded())CreativeTabDeferredRegister.addToDisplay(EMGenItems.ITEMS, output);
-                    if (ModsCompats.MEKANISMTOOLS.isLoaded())CreativeTabDeferredRegister.addToDisplay(EMToolsItems.ITEMS, output);
-                    CreativeTabDeferredRegister.addToDisplay(EMBlocks.BLOCKS, output);
-                    if (ModsCompats.MEKANISMGENERATORS.isLoaded())CreativeTabDeferredRegister.addToDisplay(EMGenBlocks.BLOCKS, output);
-                    CreativeTabDeferredRegister.addToDisplay(output, EMFluids.FLUIDS.getBucketEntries(),
-                            bucket -> !MoltenAvailability.bucketObtainable(bucket, displayParameters.holders()));
+                    CreativeTabDeferredRegister.addToDisplay(displayParameters, output, EMItems.ITEMS.getEntries().stream()
+                            .filter(item -> !(item.value() == EMItems.PORTABLE_HAZMAT_SUIT.get() && !ModsCompats.CURIOS.isLoaded()))
+                            .toList());
+                    if (ModsCompats.MEKANISMGENERATORS.isLoaded())CreativeTabDeferredRegister.addToDisplay(EMGenItems.ITEMS, displayParameters, output);
+                    if (ModsCompats.MEKANISMTOOLS.isLoaded())CreativeTabDeferredRegister.addToDisplay(EMToolsItems.ITEMS, displayParameters, output);
+                    CreativeTabDeferredRegister.addToDisplay(EMBlocks.BLOCKS, displayParameters, output);
+                    if (ModsCompats.MEKANISMGENERATORS.isLoaded())CreativeTabDeferredRegister.addToDisplay(EMGenBlocks.BLOCKS, displayParameters, output);
+                    CreativeTabDeferredRegister.addToDisplay(displayParameters, output, EMFluids.FLUIDS.getBucketEntries().stream()
+                            .filter(bucket -> MoltenAvailability.bucketObtainable(bucket, displayParameters.holders()))
+                            .toList());
                     //addFilledTanks(output, true);
                 })
     );

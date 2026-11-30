@@ -42,8 +42,9 @@ public class EMResizableOreFeature extends AbstractOreFeature {
     private final IntSupplier size;
     private final FloatSupplier discardChanceOnAirExposure;
 
-    public EMResizableOreFeature(List<BlockReplacement> targetStates, OreVeinType oreVeinType, CachedIntValue size, CachedFloatValue discardChanceOnAirExposure) {
-        super(targetStates, size.getOrDefault(), discardChanceOnAirExposure.getOrDefault());
+    public EMResizableOreFeature(List<BlockReplacement> targetStates, OreVeinType oreVeinType, IntSupplier size, FloatSupplier discardChanceOnAirExposure) {
+        super(targetStates, size instanceof CachedIntValue cached ? cached.getOrDefault() : size.getAsInt(),
+              discardChanceOnAirExposure instanceof CachedFloatValue cachedFloat ? cachedFloat.getOrDefault() : discardChanceOnAirExposure.getAsFloat());
         this.oreVeinType = oreVeinType;
         this.size = size;
         this.discardChanceOnAirExposure = discardChanceOnAirExposure;
