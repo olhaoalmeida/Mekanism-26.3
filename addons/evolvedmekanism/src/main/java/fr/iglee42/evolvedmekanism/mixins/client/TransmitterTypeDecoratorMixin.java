@@ -2,7 +2,6 @@ package fr.iglee42.evolvedmekanism.mixins.client;
 
 import fr.iglee42.evolvedmekanism.EvolvedMekanism;
 import mekanism.client.render.item.TransmitterTypeDecorator;
-import mekanism.common.util.MekanismUtils;
 import net.minecraft.resources.Identifier;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
@@ -21,7 +20,7 @@ public class TransmitterTypeDecoratorMixin {
     @Inject(method = "<init>",at =@At("TAIL"))
     private void evolvedmekanism$changeRlToEM(Identifier blockId, CallbackInfo ci){
          if (blockId.getNamespace().equals(EvolvedMekanism.MODID)){
-             this.texture = EvolvedMekanism.rl(MekanismUtils.ResourceType.GUI_ICONS.getPrefix() +blockId.getPath() + ".png");
+             this.texture = EvolvedMekanism.rl("transmitter_icon/" + blockId.getPath());
          }
      }
 

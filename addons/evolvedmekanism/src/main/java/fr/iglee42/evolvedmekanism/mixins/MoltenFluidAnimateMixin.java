@@ -28,7 +28,7 @@ public class MoltenFluidAnimateMixin {
         }
         BlockPos above = pos.above();
         BlockState aboveState = level.getBlockState(above);
-        if (!aboveState.isAir() || aboveState.isSolidRender(level, above)) {
+        if (!aboveState.isAir() || aboveState.isSolidRender()) {
             return;
         }
         if (random.nextInt(100) == 0) {

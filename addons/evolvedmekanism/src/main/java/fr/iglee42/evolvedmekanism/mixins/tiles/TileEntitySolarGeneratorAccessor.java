@@ -19,6 +19,6 @@ import org.spongepowered.asm.mixin.injection.callback.LocalCapture;
 public interface TileEntitySolarGeneratorAccessor {
 
     @Accessor("lastProductionAmount")
-    void setLastProductionAmount(long lastProductionAmount);
+    void setLastProductionAmount(int lastProductionAmount);
 
 }

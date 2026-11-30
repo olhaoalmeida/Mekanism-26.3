@@ -1,6 +1,8 @@
 package fr.iglee42.evolvedmekanism.mixins.tiles;
 
+import fr.iglee42.evolvedmekanism.interfaces.EMUpgradeIds;
 import fr.iglee42.evolvedmekanism.registries.EMUpgrades;
+import mekanism.api.math.MathUtils;
 import mekanism.common.tile.base.TileEntityMekanism;
 import mekanism.generators.common.tile.TileEntityAdvancedSolarGenerator;
 import net.minecraft.core.BlockPos;
@@ -21,9 +23,9 @@ public class TileEntityAdvancedSolarGeneratorMixin extends TileEntityMekanism {
     }
 
     @Inject(method = "getConfiguredMax",at = @At("RETURN"),cancellable = true)
-    private void evolvedmekanism$upgrade(CallbackInfoReturnable<Long> cir){
-        int modifier = 1 + (upgradeComponent != null ? upgradeComponent.getUpgrades(EMUpgrades.SOLAR_UPGRADE) : 0);
-        cir.setReturnValue(cir.getReturnValue() * modifier);
+    private void evolvedmekanism$upgrade(CallbackInfoReturnable<Integer> cir){
+        int modifier = 1 + EMUpgradeIds.getUpgrades(this, EMUpgrades.SOLAR_UPGRADE);
+        cir.setReturnValue(MathUtils.clampToInt((long) cir.getReturnValue() * modifier));
     }
 
 }

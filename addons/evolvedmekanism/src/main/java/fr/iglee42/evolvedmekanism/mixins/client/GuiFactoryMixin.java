@@ -4,6 +4,7 @@ import fr.iglee42.evolvedmekanism.client.buttons.GuiSmallerDumpButton;
 import fr.iglee42.evolvedmekanism.tiers.EMFactoryTier;
 import mekanism.client.gui.element.GuiElement;
 import mekanism.client.gui.element.bar.GuiChemicalBar;
+import mekanism.client.gui.element.bar.GuiTankBar;
 import mekanism.client.gui.element.bar.GuiVerticalPowerBar;
 import mekanism.client.gui.element.progress.GuiProgress;
 import mekanism.client.gui.element.progress.ProgressType;
@@ -20,6 +21,7 @@ import mekanism.common.tile.factory.TileEntityItemStackChemicalToItemStackFactor
 import mekanism.common.tile.factory.TileEntitySawingFactory;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.events.GuiEventListener;
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import org.spongepowered.asm.mixin.Mixin;
@@ -28,6 +30,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
+import java.lang.reflect.Field;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
 
@@ -44,15 +47,40 @@ public abstract class GuiFactoryMixin {
         Object obj = this;
         GuiFactory gui = (GuiFactory) obj;
         evolvedMekanism$be = (TileEntityFactory<?>) container.getTileEntity();
-        if (((TileEntityFactory<?>)container.getTileEntity()).tier.ordinal() >= EMFactoryTier.OVERCLOCKED.ordinal()) {
+        if (evolvedMekanism$be.tier.ordinal() >= EMFactoryTier.OVERCLOCKED.ordinal()) {
             if (evolvedMekanism$be.hasSecondaryResourceBar() && !(evolvedMekanism$be instanceof TileEntitySawingFactory)) {
-                gui.imageHeight -= 11;
+                evolvedmekanism$setScreenSize("imageHeight", evolvedmekanism$getScreenSize("imageHeight") - 11);
                 gui.inventoryLabelY = 75;
             }
+            evolvedmekanism$setScreenSize("imageWidth", evolvedmekanism$getScreenSize("imageWidth") + (38 * (evolvedMekanism$be.tier.ordinal() - EMFactoryTier.OVERCLOCKED.ordinal() + 1)) + 9);
+            gui.inventoryLabelX = evolvedmekanism$getScreenSize("imageWidth") / 2 - Minecraft.getInstance().font.width(gui.playerInventoryTitle) / 2;
+        }
+    }
 
-            gui.imageWidth +=(38 *( ((TileEntityFactory<?>) container.getTileEntity()).tier.ordinal() - EMFactoryTier.OVERCLOCKED.ordinal() + 1)) + 9;
-            gui.inventoryLabelX = gui.imageWidth / 2 - Minecraft.getInstance().font.width(gui.playerInventoryTitle) / 2;
+    //Note: imageWidth and imageHeight are final in the (retained mode) container screens, but they have to depend on the tier. As they are instance fields
+    // (and the screen classes are not hidden classes or records) they can still be changed through reflection
+    @Unique
+    private static Field evolvedmekanism$screenField(String name) throws ReflectiveOperationException {
+        Field field = AbstractContainerScreen.class.getDeclaredField(name);
+        field.setAccessible(true);
+        return field;
+    }
 
+    @Unique
+    private int evolvedmekanism$getScreenSize(String name) {
+        try {
+            return evolvedmekanism$screenField(name).getInt(this);
+        } catch (ReflectiveOperationException e) {
+            throw new IllegalStateException("Unable to read " + name + " of the factory screen", e);
+        }
+    }
+
+    @Unique
+    private void evolvedmekanism$setScreenSize(String name, int value) {
+        try {
+            evolvedmekanism$screenField(name).setInt(this, value);
+        } catch (ReflectiveOperationException e) {
+            throw new IllegalStateException("Unable to change " + name + " of the factory screen", e);
         }
     }
 
@@ -66,10 +94,10 @@ public abstract class GuiFactoryMixin {
         AtomicInteger energySlotX = new AtomicInteger();
             gui.getMenu().getInventoryContainerSlots().stream().filter(slot->slot.getSlotType().equals(ContainerSlotType.POWER)).findFirst().ifPresent(s-> energySlotX.set(s.x));
             int energyBarOffset = 5;
-            evolvedMekanism$addElement(gui,new GuiVerticalPowerBar(gui, evolvedMekanism$be.getEnergyContainer(), energySlotX.get() + energyBarOffset, gui.inventoryLabelY + 9, 52))
+            evolvedMekanism$addElement(gui,new GuiVerticalPowerBar(gui, evolvedMekanism$be.energyContainer(), energySlotX.get() + energyBarOffset, gui.inventoryLabelY + 9, evolvedMekanism$be instanceof TileEntitySawingFactory ? 73 : 52))
                     .warning(WarningTracker.WarningType.NOT_ENOUGH_ENERGY, evolvedMekanism$be.getWarningCheck(RecipeError.NOT_ENOUGH_ENERGY, 0));
             evolvedMekanism$addElement(gui,new GuiSortingTab(gui, evolvedMekanism$be));
-            evolvedMekanism$addElement(gui,new GuiEnergyTab(gui, evolvedMekanism$be.getEnergyContainer(), evolvedMekanism$be::getLastUsage));
+            evolvedMekanism$addElement(gui,new GuiEnergyTab(gui, evolvedMekanism$be.energyContainer(), evolvedMekanism$be::getLastUsage));
             if (evolvedMekanism$be.hasSecondaryResourceBar()) {
                 ISupportsWarning<?> secondaryBar = null;
                 AtomicInteger extraSlotX = new AtomicInteger();
@@ -79,7 +107,7 @@ public abstract class GuiFactoryMixin {
                 extraSlotX.set(endInventory + 4);
                 int extraBarOffset = 5;
              if (evolvedMekanism$be instanceof TileEntityItemStackChemicalToItemStackFactory factory) {
-                    secondaryBar = evolvedMekanism$addElement(gui,new GuiChemicalBar(gui, GuiChemicalBar.getProvider(factory.getChemicalTank(), evolvedMekanism$be.getChemicalTanks(null)),
+                    secondaryBar = evolvedMekanism$addElement(gui,new GuiChemicalBar(gui, GuiTankBar.getProvider(factory.getChemicalTank(), evolvedMekanism$be.getChemicalTanks()),
                             extraSlotX.get() + extraBarOffset, gui.inventoryLabelY + 9, 4, 52, false));
                     evolvedMekanism$addElement(gui,new GuiSmallerDumpButton<>(gui, factory, extraSlotX.get() - 2, gui.inventoryLabelY));
                 }

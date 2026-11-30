@@ -20,14 +20,20 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 public abstract class GuiGaugeMixin {
 
     @Unique
-    private static final Identifier EVOLVEDMEKANISM$EXTRA_GAUGE = EvolvedMekanism.rl("gui/gauge/extra.png");
+    private static final Identifier EVOLVEDMEKANISM$EXTRA_GAUGE = EvolvedMekanism.rl("gauge/extra");
 
     @Redirect(method = "drawBackground", at = @At(value = "INVOKE", target = "Lmekanism/client/gui/element/gauge/GaugeInfo;getResourceLocation()Lnet/minecraft/resources/Identifier;"))
     private Identifier evolvedmekanism$extraGaugeTexture(GaugeInfo info) {
-        if (evolvedmekanism$isExtraGauge(info) && Minecraft.getInstance().getResourceManager().getResource(EVOLVEDMEKANISM$EXTRA_GAUGE).isPresent()) {
+        if (evolvedmekanism$isExtraGauge(info) && evolvedmekanism$hasExtraGaugeSprite()) {
             return EVOLVEDMEKANISM$EXTRA_GAUGE;
         }
         return info.getResourceLocation();
+    }
+
+    @Unique
+    private static boolean evolvedmekanism$hasExtraGaugeSprite() {
+        //Gauges are GUI sprites: assets/<namespace>/textures/gui/sprites/gauge/extra.png
+        return Minecraft.getInstance().getResourceManager().getResource(EVOLVEDMEKANISM$EXTRA_GAUGE.withPrefix("textures/gui/sprites/").withSuffix(".png")).isPresent();
     }
 
     @Unique
@@ -39,7 +45,7 @@ public abstract class GuiGaugeMixin {
             return false;
         }
         try {
-            Object tank = gauge.getTank();
+            Object tank = gauge.getContainer();
             if (tank == null || !(((GuiElement) (Object) this).gui() instanceof GuiMekanismTile<?, ?> gui)) {
                 return false;
             }

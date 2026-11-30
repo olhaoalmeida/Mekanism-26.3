@@ -4,6 +4,7 @@ import fr.iglee42.evolvedmekanism.registries.EMBlocks;
 import fr.iglee42.evolvedmekanism.registries.EMFactoryType;
 import fr.iglee42.evolvedmekanism.tiers.EMFactoryTier;
 import mekanism.api.text.ILangEntry;
+import mekanism.common.block.attribute.AttributeFactoryType;
 import mekanism.common.block.attribute.AttributeUpgradeable;
 import mekanism.common.content.blocktype.Factory;
 import mekanism.common.content.blocktype.FactoryType;
@@ -30,21 +31,22 @@ public class FactoryMixin<TILE extends TileEntityFactory<?>>  extends Machine.Fa
 
     @Inject(method = "<init>",at = @At("TAIL"))
     private void em$newTiers(Supplier tileEntityRegistrar, Supplier containerRegistrar, Machine.FactoryMachine origMachine, FactoryTier tier, CallbackInfo ci){
+        FactoryType factoryType = origMachine.getOrThrow(AttributeFactoryType.class).getFactoryType();
         if (tier.ordinal() == FactoryTier.ULTIMATE.ordinal()) {
-            add(new AttributeUpgradeable(() -> EMBlocks.getFactory(EMFactoryTier.OVERCLOCKED, origMachine.getFactoryType())));
+            add(new AttributeUpgradeable(() -> EMBlocks.getFactory(EMFactoryTier.OVERCLOCKED, factoryType)));
         }
         if (tier.ordinal() > FactoryTier.ULTIMATE.ordinal()) {
             if (tier.ordinal() == EMFactoryTier.OVERCLOCKED.ordinal()) {
-                add(new AttributeUpgradeable(() -> EMBlocks.getFactory(EMFactoryTier.QUANTUM, origMachine.getFactoryType())));
+                add(new AttributeUpgradeable(() -> EMBlocks.getFactory(EMFactoryTier.QUANTUM, factoryType)));
             }
             if (tier.ordinal() == EMFactoryTier.QUANTUM.ordinal()) {
-                add(new AttributeUpgradeable(() -> EMBlocks.getFactory(EMFactoryTier.DENSE, origMachine.getFactoryType())));
+                add(new AttributeUpgradeable(() -> EMBlocks.getFactory(EMFactoryTier.DENSE, factoryType)));
             }
             if (tier.ordinal() == EMFactoryTier.DENSE.ordinal()) {
-                add(new AttributeUpgradeable(() -> EMBlocks.getFactory(EMFactoryTier.MULTIVERSAL, origMachine.getFactoryType())));
+                add(new AttributeUpgradeable(() -> EMBlocks.getFactory(EMFactoryTier.MULTIVERSAL, factoryType)));
             }
             if (tier.ordinal() == EMFactoryTier.MULTIVERSAL.ordinal()) {
-                add(new AttributeUpgradeable(() -> EMBlocks.getFactory(EMFactoryTier.CREATIVE, origMachine.getFactoryType())));
+                add(new AttributeUpgradeable(() -> EMBlocks.getFactory(EMFactoryTier.CREATIVE, factoryType)));
             }
         }
     }

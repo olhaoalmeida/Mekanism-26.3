@@ -58,6 +58,6 @@ public class EMAnchorMixin implements IChunkLoader {
 
     @Override
     public Set<ChunkPos> getChunkSet() {
-        return Collections.singleton(new ChunkPos(((TileEntityMekanism) (Object) this).getBlockPos()));
+        return Collections.singleton(ChunkPos.containing(((TileEntityMekanism) (Object) this).getBlockPos()));
     }
 }
