@@ -6,8 +6,6 @@ import mekanism.api.tier.ITier;
 import java.util.function.Supplier;
 
 public enum PersonalStorageTier implements ITier {
-    @Override
-    public String getSerializedName() { return name().toLowerCase(java.util.Locale.ROOT); }
 
     BASIC(()->BaseTier.BASIC, 6),
     ADVANCED(()->BaseTier.ADVANCED, 7),
@@ -41,4 +39,7 @@ public enum PersonalStorageTier implements ITier {
     public int getSlotCount(){
         return columns * rows;
     }
+
+    @Override
+    public String getSerializedName() { return name().toLowerCase(java.util.Locale.ROOT); }
 }
