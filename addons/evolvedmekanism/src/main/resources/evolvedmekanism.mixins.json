@@ -69,14 +69,7 @@
   ],
   "client": [
     "client.GuiFactoryMixin",
-    "client.GuiGaugeMixin",
-    "client.ShieldTexturesMixin",
-    "client.ModelWindGeneratorMixin",
-    "client.ToolsRenderMekanismShieldItemMixin",
-    "items.ItemBlockLogisticalTransporterMixin",
-    "items.ItemBlockMechanicalPipeMixin",
-    "items.ItemBlockPressurizedTubeMixin",
-    "items.ItemBlockUniversalCableMixin"
+    "client.GuiGaugeMixin"
   ],
   "injectors": {
     "defaultRequire": 1
