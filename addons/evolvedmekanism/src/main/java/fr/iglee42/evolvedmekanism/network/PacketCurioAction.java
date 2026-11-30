@@ -1,7 +1,6 @@
 package fr.iglee42.evolvedmekanism.network;
 
 import fr.iglee42.evolvedmekanism.EvolvedMekanism;
-import fr.iglee42.evolvedmekanism.curios.CuriosGameplay;
 import fr.iglee42.evolvedmekanism.utils.ModsCompats;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
@@ -34,7 +33,7 @@ public record PacketCurioAction(Action action, String slot) implements CustomPac
             }
             Player player = context.player();
             if (player instanceof ServerPlayer serverPlayer) {
-                CuriosGameplay.handleAction(serverPlayer, packet.action(), packet.slot());
+                // TODO(port): curios integration disabled
             }
         });
     }

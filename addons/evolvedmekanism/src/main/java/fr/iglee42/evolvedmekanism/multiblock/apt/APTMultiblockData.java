@@ -1,5 +1,6 @@
 package fr.iglee42.evolvedmekanism.multiblock.apt;
 
+import java.util.List;
 import fr.iglee42.evolvedmekanism.config.EMConfig;
 import fr.iglee42.evolvedmekanism.registries.EMRecipeType;
 import mekanism.api.AutomationType;

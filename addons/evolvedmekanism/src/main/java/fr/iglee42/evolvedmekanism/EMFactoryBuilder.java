@@ -4,7 +4,7 @@ import mekanism.common.block.attribute.AttributeParticleFX;
 import mekanism.common.block.attribute.AttributeSideConfig;
 import mekanism.common.lib.transmitter.TransmissionType;
 import mekanism.common.content.blocktype.*;
-import mekanism.common.lib.math.Pos3D;
+import net.minecraft.world.phys.Vec3;
 import mekanism.common.registration.impl.TileEntityTypeRegistryObject;
 import mekanism.common.registries.MekanismContainerTypes;
 import mekanism.common.tier.FactoryTier;
@@ -40,7 +40,7 @@ public class EMFactoryBuilder <FACTORY extends Factory<TILE>, TILE extends TileE
             else {
                 builder.with(AttributeSideConfig.ELECTRIC_MACHINE);
             }
-            builder.replace(new AttributeParticleFX().addDense(ParticleTypes.SMOKE, 5, rand -> new Pos3D(
+            builder.replace(new AttributeParticleFX().addDense(ParticleTypes.SMOKE, 5, rand -> new Vec3(
                     rand.nextFloat() * 0.7F - 0.3F,
                     rand.nextFloat() * 0.1F + 0.7F,
                     rand.nextFloat() * 0.7F - 0.3F

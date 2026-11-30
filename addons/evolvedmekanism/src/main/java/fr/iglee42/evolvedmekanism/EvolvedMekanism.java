@@ -190,10 +190,6 @@ public class EvolvedMekanism {
         return Identifier.fromNamespaceAndPath(MODID, path);
     }
 
-    public static Identifier getResource(MekanismUtils.ResourceType type, String name) {
-        return rl(type.getPrefix() + name);
-    }
-
     public static boolean isEvolvedMekanismTier(BaseTier tier) {
         return tier.equals(EMBaseTier.OVERCLOCKED) || tier.equals(EMBaseTier.QUANTUM) || tier.equals(EMBaseTier.DENSE)
                 || tier.equals(EMBaseTier.MULTIVERSAL) || tier.equals(BaseTier.CREATIVE);

@@ -17,7 +17,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 
-@EventBusSubscriber(bus = EventBusSubscriber.Bus.GAME,modid = EvolvedMekanism.MODID)
+@EventBusSubscriber(modid = EvolvedMekanism.MODID)
 public class TestCommand {
 
     @SubscribeEvent

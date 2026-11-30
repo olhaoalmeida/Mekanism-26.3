@@ -3,7 +3,7 @@ package fr.iglee42.evolvedmekanism;
 import mekanism.api.text.APILang;
 import mekanism.api.text.ILangEntry;
 import mekanism.common.MekanismLang;
-import net.minecraft.Util;
+import net.minecraft.util.Util;
 
 public enum EvolvedMekanismLang implements ILangEntry {
 
