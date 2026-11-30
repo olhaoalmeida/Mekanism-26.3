@@ -19,6 +19,24 @@ public class CableTierMixin implements InitializableEnum {
     @Mutable
     private static CableTier[] $VALUES;
 
+    @Shadow @Final @Mutable
+    public static java.util.List<CableTier> VALUES;
+    @Shadow @Final @Mutable
+    public static java.util.function.IntFunction<CableTier> BY_ID;
+    @Shadow @Final @Mutable
+    public static net.minecraft.network.codec.StreamCodec<io.netty.buffer.ByteBuf, CableTier> STREAM_CODEC;
+    @Shadow @Final @Mutable
+    public static com.mojang.serialization.Codec<CableTier> CODEC;
+
+    /** The cached lookups were built from the vanilla constants in the enum clinit, rebuild them once we added ours. */
+    @Unique
+    private static void evolvedmekanism$refreshLookups() {
+        VALUES = java.util.List.of($VALUES);
+        BY_ID = net.minecraft.util.ByIdMap.continuous(CableTier::ordinal, $VALUES, net.minecraft.util.ByIdMap.OutOfBoundsStrategy.ZERO);
+        STREAM_CODEC = net.minecraft.network.codec.ByteBufCodecs.idMapper(BY_ID, CableTier::ordinal);
+        CODEC = net.minecraft.util.StringRepresentable.fromEnum(CableTier::values);
+    }
+
     @Invoker("<init>")
     public static CableTier evolvedmekanism$initInvoker(String internalName, int internalId,BaseTier tier, long out){
         throw new AssertionError();
@@ -32,6 +50,7 @@ public class CableTierMixin implements InitializableEnum {
                 tier,storage);
         variants.add(casing);
         CableTierMixin.$VALUES = variants.toArray(new CableTier[0]);
+        evolvedmekanism$refreshLookups();
         return casing;
     }
 

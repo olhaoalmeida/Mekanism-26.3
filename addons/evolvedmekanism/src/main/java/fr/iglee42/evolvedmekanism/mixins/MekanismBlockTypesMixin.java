@@ -41,7 +41,7 @@ public class MekanismBlockTypesMixin {
         if (tier.equals(EnergyCubeTier.ULTIMATE)){
             cir.setReturnValue(Machine.MachineBuilder.createMachine(tile, MekanismLang.DESCRIPTION_ENERGY_CUBE)
                     .withGui(() -> MekanismContainerTypes.ENERGY_CUBE)
-                    .withEnergyConfig(tier::getMaxEnergy)
+                    .withEnergyStorage(tier::getCapacity)
                     .with(new AttributeTier<>(tier), new AttributeUpgradeable(()->EMBlocks.OVERCLOCKED_ENERGY_CUBE), new AttributeStateFacing(BlockStateProperties.FACING))
                     .withSideConfig(TransmissionType.ENERGY, TransmissionType.ITEM)
                     .without(AttributeParticleFX.class, AttributeStateActive.class, AttributeUpgradeSupport.class)

@@ -24,6 +24,24 @@ public class ConductorTierMixin implements InitializableEnum {
     @Mutable
     private static ConductorTier[] $VALUES;
 
+    @Shadow @Final @Mutable
+    public static java.util.List<ConductorTier> VALUES;
+    @Shadow @Final @Mutable
+    public static java.util.function.IntFunction<ConductorTier> BY_ID;
+    @Shadow @Final @Mutable
+    public static net.minecraft.network.codec.StreamCodec<io.netty.buffer.ByteBuf, ConductorTier> STREAM_CODEC;
+    @Shadow @Final @Mutable
+    public static com.mojang.serialization.Codec<ConductorTier> CODEC;
+
+    /** The cached lookups were built from the vanilla constants in the enum clinit, rebuild them once we added ours. */
+    @Unique
+    private static void evolvedmekanism$refreshLookups() {
+        VALUES = java.util.List.of($VALUES);
+        BY_ID = net.minecraft.util.ByIdMap.continuous(ConductorTier::ordinal, $VALUES, net.minecraft.util.ByIdMap.OutOfBoundsStrategy.ZERO);
+        STREAM_CODEC = net.minecraft.network.codec.ByteBufCodecs.idMapper(BY_ID, ConductorTier::ordinal);
+        CODEC = net.minecraft.util.StringRepresentable.fromEnum(ConductorTier::values);
+    }
+
     @Invoker("<init>")
     public static ConductorTier evolvedmekanism$initInvoker(String internalName, int internalId,BaseTier tier, double conduction, double heatCapacity, double conductionInsulation, Color color){
         throw new AssertionError();
@@ -37,6 +55,7 @@ public class ConductorTierMixin implements InitializableEnum {
                 tier,5, HeatAPI.DEFAULT_HEAT_CAPACITY,conduction,Color.rgbad(0.2, 0.2, 0.2, 1));
         variants.add(casing);
         ConductorTierMixin.$VALUES = variants.toArray(new ConductorTier[0]);
+        evolvedmekanism$refreshLookups();
         return casing;
     }
 

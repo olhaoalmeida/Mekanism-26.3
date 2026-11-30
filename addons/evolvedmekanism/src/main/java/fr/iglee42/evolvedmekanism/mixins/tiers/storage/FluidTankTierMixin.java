@@ -22,19 +22,38 @@ public class FluidTankTierMixin implements InitializableEnum {
     @Mutable
     private static FluidTankTier[] $VALUES;
 
+    @Shadow @Final @Mutable
+    public static java.util.List<FluidTankTier> VALUES;
+    @Shadow @Final @Mutable
+    public static java.util.function.IntFunction<FluidTankTier> BY_ID;
+    @Shadow @Final @Mutable
+    public static net.minecraft.network.codec.StreamCodec<io.netty.buffer.ByteBuf, FluidTankTier> STREAM_CODEC;
+    @Shadow @Final @Mutable
+    public static com.mojang.serialization.Codec<FluidTankTier> CODEC;
+
+    /** The cached lookups were built from the vanilla constants in the enum clinit, rebuild them once we added ours. */
+    @Unique
+    private static void evolvedmekanism$refreshLookups() {
+        VALUES = java.util.List.of($VALUES);
+        BY_ID = net.minecraft.util.ByIdMap.continuous(FluidTankTier::ordinal, $VALUES, net.minecraft.util.ByIdMap.OutOfBoundsStrategy.ZERO);
+        STREAM_CODEC = net.minecraft.network.codec.ByteBufCodecs.idMapper(BY_ID, FluidTankTier::ordinal);
+        CODEC = net.minecraft.util.StringRepresentable.fromEnum(FluidTankTier::values);
+    }
+
     @Invoker("<init>")
-    public static FluidTankTier evolvedmekanism$initInvoker(String internalName, int internalId,BaseTier tier, int max, int out){
+    public static FluidTankTier evolvedmekanism$initInvoker(String internalName, int internalId,BaseTier tier, long max, int out){
         throw new AssertionError();
     }
 
     @Unique
-    private static FluidTankTier evolvedmekanism$addVariant(String internalName, BaseTier tier, int max,int out) {
+    private static FluidTankTier evolvedmekanism$addVariant(String internalName, BaseTier tier, long max,int out) {
         ArrayList<FluidTankTier> variants = new ArrayList<>(Arrays.asList($VALUES));
         FluidTankTier casing = evolvedmekanism$initInvoker(internalName,
                 variants.get(variants.size() - 1).ordinal() + 1,
                 tier,max,out);
         variants.add(casing);
         FluidTankTierMixin.$VALUES = variants.toArray(new FluidTankTier[0]);
+        evolvedmekanism$refreshLookups();
         return casing;
     }
 

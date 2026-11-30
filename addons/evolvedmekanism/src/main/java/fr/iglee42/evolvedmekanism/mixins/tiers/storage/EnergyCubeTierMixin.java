@@ -19,19 +19,38 @@ public class EnergyCubeTierMixin implements InitializableEnum {
     @Mutable
     private static EnergyCubeTier[] $VALUES;
 
+    @Shadow @Final @Mutable
+    public static java.util.List<EnergyCubeTier> VALUES;
+    @Shadow @Final @Mutable
+    public static java.util.function.IntFunction<EnergyCubeTier> BY_ID;
+    @Shadow @Final @Mutable
+    public static net.minecraft.network.codec.StreamCodec<io.netty.buffer.ByteBuf, EnergyCubeTier> STREAM_CODEC;
+    @Shadow @Final @Mutable
+    public static com.mojang.serialization.Codec<EnergyCubeTier> CODEC;
+
+    /** The cached lookups were built from the vanilla constants in the enum clinit, rebuild them once we added ours. */
+    @Unique
+    private static void evolvedmekanism$refreshLookups() {
+        VALUES = java.util.List.of($VALUES);
+        BY_ID = net.minecraft.util.ByIdMap.continuous(EnergyCubeTier::ordinal, $VALUES, net.minecraft.util.ByIdMap.OutOfBoundsStrategy.ZERO);
+        STREAM_CODEC = net.minecraft.network.codec.ByteBufCodecs.idMapper(BY_ID, EnergyCubeTier::ordinal);
+        CODEC = net.minecraft.util.StringRepresentable.fromEnum(EnergyCubeTier::values);
+    }
+
     @Invoker("<init>")
-    public static EnergyCubeTier evolvedmekanism$initInvoker(String internalName, int internalId,BaseTier tier, long max, long out){
+    public static EnergyCubeTier evolvedmekanism$initInvoker(String internalName, int internalId,BaseTier tier, long max, int out){
         throw new AssertionError();
     }
 
     @Unique
-    private static EnergyCubeTier evolvedmekanism$addVariant(String internalName, BaseTier tier, long max,long out) {
+    private static EnergyCubeTier evolvedmekanism$addVariant(String internalName, BaseTier tier, long max,int out) {
         ArrayList<EnergyCubeTier> variants = new ArrayList<>(Arrays.asList($VALUES));
         EnergyCubeTier casing = evolvedmekanism$initInvoker(internalName,
                 variants.get(variants.size() - 1).ordinal() + 1,
                 tier,max,out);
         variants.add(casing);
         EnergyCubeTierMixin.$VALUES = variants.toArray(new EnergyCubeTier[0]);
+        evolvedmekanism$refreshLookups();
         return casing;
     }
 

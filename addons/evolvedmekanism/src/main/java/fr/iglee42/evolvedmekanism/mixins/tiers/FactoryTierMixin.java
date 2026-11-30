@@ -25,6 +25,24 @@ public class FactoryTierMixin implements InitializableEnum {
     private static FactoryTier[] $VALUES;
 
 
+    @Shadow @Final @Mutable
+    public static java.util.List<FactoryTier> VALUES;
+    @Shadow @Final @Mutable
+    public static java.util.function.IntFunction<FactoryTier> BY_ID;
+    @Shadow @Final @Mutable
+    public static net.minecraft.network.codec.StreamCodec<io.netty.buffer.ByteBuf, FactoryTier> STREAM_CODEC;
+    @Shadow @Final @Mutable
+    public static com.mojang.serialization.Codec<FactoryTier> CODEC;
+
+    /** The cached lookups were built from the vanilla constants in the enum clinit, rebuild them once we added ours. */
+    @Unique
+    private static void evolvedmekanism$refreshLookups() {
+        VALUES = java.util.List.of($VALUES);
+        BY_ID = net.minecraft.util.ByIdMap.continuous(FactoryTier::ordinal, $VALUES, net.minecraft.util.ByIdMap.OutOfBoundsStrategy.ZERO);
+        STREAM_CODEC = net.minecraft.network.codec.ByteBufCodecs.idMapper(BY_ID, FactoryTier::ordinal);
+        CODEC = net.minecraft.util.StringRepresentable.fromEnum(FactoryTier::values);
+    }
+
     @Invoker("<init>")
     public static FactoryTier evolvedmekanism$initInvoker(String internalName, int internalId,BaseTier tier, int process){
         throw new AssertionError();
@@ -38,6 +56,7 @@ public class FactoryTierMixin implements InitializableEnum {
                 tier,process);
         variants.add(casing);
         FactoryTierMixin.$VALUES = variants.toArray(new FactoryTier[0]);
+        evolvedmekanism$refreshLookups();
         return casing;
     }
 

@@ -23,8 +23,26 @@ public class BaseTierMixin implements InitializableEnum {
     @Mutable
     private static BaseTier[] $VALUES;
 
+    @Shadow @Final @Mutable
+    public static java.util.List<BaseTier> VALUES;
+    @Shadow @Final @Mutable
+    public static java.util.function.IntFunction<BaseTier> BY_ID;
+    @Shadow @Final @Mutable
+    public static net.minecraft.network.codec.StreamCodec<io.netty.buffer.ByteBuf, BaseTier> STREAM_CODEC;
+    @Shadow @Final @Mutable
+    public static com.mojang.serialization.Codec<BaseTier> CODEC;
+
+    /** The cached lookups were built from the vanilla constants in the enum clinit, rebuild them once we added ours. */
+    @Unique
+    private static void evolvedmekanism$refreshLookups() {
+        VALUES = java.util.List.of($VALUES);
+        BY_ID = net.minecraft.util.ByIdMap.continuous(BaseTier::ordinal, $VALUES, net.minecraft.util.ByIdMap.OutOfBoundsStrategy.ZERO);
+        STREAM_CODEC = net.minecraft.network.codec.ByteBufCodecs.idMapper(BY_ID, BaseTier::ordinal);
+        CODEC = net.minecraft.util.StringRepresentable.fromEnum(BaseTier::values);
+    }
+
     @Invoker("<init>")
-    public static BaseTier evolvedmekanism$initInvoker(String internalName, int internalId,String name, int[] rgbCode, MapColor mapColor){
+    public static BaseTier evolvedmekanism$initInvoker(String internalName, int internalId,String name, int rgb, MapColor mapColor){
         throw new AssertionError();
     }
 
@@ -40,7 +58,7 @@ public class BaseTierMixin implements InitializableEnum {
     }
 
     @Unique
-    private static BaseTier evolvedmekanism$addVariant(String internalName, int[] rgb,MapColor mapColor) {
+    private static BaseTier evolvedmekanism$addVariant(String internalName, int rgb,MapColor mapColor) {
         ArrayList<BaseTier> variants = new ArrayList<>(Arrays.asList($VALUES));
         BaseTier casing = evolvedmekanism$initInvoker(internalName,
                 variants.get(variants.size() - 1).ordinal() + 1,
@@ -49,26 +67,26 @@ public class BaseTierMixin implements InitializableEnum {
                 mapColor);
         variants.add(casing);
         BaseTierMixin.$VALUES = variants.toArray(new BaseTier[0]);
+        evolvedmekanism$refreshLookups();
         return casing;
     }
 
     @Override
     public void evolvedmekanism$initNewValues() {
         if (EMBaseTier.OVERCLOCKED != null) return;
-        System.out.println("Init Base Tiers");
-        EMBaseTier.OVERCLOCKED = evolvedmekanism$addVariant("OVERCLOCKED", new int[]{0, 221, 0},MapColor.COLOR_LIGHT_GREEN);
-        EMBaseTier.QUANTUM = evolvedmekanism$addVariant("QUANTUM", new int[]{252, 158, 250},MapColor.COLOR_PURPLE);
-        EMBaseTier.DENSE = evolvedmekanism$addVariant("DENSE", new int[]{253, 245, 95},MapColor.GOLD);
-        EMBaseTier.MULTIVERSAL = evolvedmekanism$addVariant("MULTIVERSAL", new int[]{90, 87, 90},MapColor.COLOR_BLACK);
+        EMBaseTier.OVERCLOCKED = evolvedmekanism$addVariant("OVERCLOCKED", 0x00DD00,MapColor.COLOR_LIGHT_GREEN);
+        EMBaseTier.QUANTUM = evolvedmekanism$addVariant("QUANTUM", 0xFC9EFA,MapColor.COLOR_PURPLE);
+        EMBaseTier.DENSE = evolvedmekanism$addVariant("DENSE", 0xFDF55F,MapColor.GOLD);
+        EMBaseTier.MULTIVERSAL = evolvedmekanism$addVariant("MULTIVERSAL", 0x5A575A,MapColor.COLOR_BLACK);
     }
 
     @Inject(method = "<clinit>", at =@At("TAIL"))
     private static void evolvedmekanism$initNewValues(CallbackInfo ci) {
         if (EMBaseTier.OVERCLOCKED != null) return;
-        EMBaseTier.OVERCLOCKED = evolvedmekanism$addVariant("OVERCLOCKED", new int[]{0, 221, 0},MapColor.COLOR_LIGHT_GREEN);
-        EMBaseTier.QUANTUM = evolvedmekanism$addVariant("QUANTUM", new int[]{252, 158, 250},MapColor.COLOR_PURPLE);
-        EMBaseTier.DENSE = evolvedmekanism$addVariant("DENSE", new int[]{253, 245, 95},MapColor.GOLD);
-        EMBaseTier.MULTIVERSAL = evolvedmekanism$addVariant("MULTIVERSAL", new int[]{90, 87, 90},MapColor.COLOR_BLACK);
+        EMBaseTier.OVERCLOCKED = evolvedmekanism$addVariant("OVERCLOCKED", 0x00DD00,MapColor.COLOR_LIGHT_GREEN);
+        EMBaseTier.QUANTUM = evolvedmekanism$addVariant("QUANTUM", 0xFC9EFA,MapColor.COLOR_PURPLE);
+        EMBaseTier.DENSE = evolvedmekanism$addVariant("DENSE", 0xFDF55F,MapColor.GOLD);
+        EMBaseTier.MULTIVERSAL = evolvedmekanism$addVariant("MULTIVERSAL", 0x5A575A,MapColor.COLOR_BLACK);
     }
 
     @Inject(method = "getTier",at = @At("HEAD"),cancellable = true)

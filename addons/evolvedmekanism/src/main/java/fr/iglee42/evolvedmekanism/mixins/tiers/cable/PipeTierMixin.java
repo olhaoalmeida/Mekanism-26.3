@@ -22,19 +22,38 @@ public class PipeTierMixin implements InitializableEnum {
     @Mutable
     private static PipeTier[] $VALUES;
 
+    @Shadow @Final @Mutable
+    public static java.util.List<PipeTier> VALUES;
+    @Shadow @Final @Mutable
+    public static java.util.function.IntFunction<PipeTier> BY_ID;
+    @Shadow @Final @Mutable
+    public static net.minecraft.network.codec.StreamCodec<io.netty.buffer.ByteBuf, PipeTier> STREAM_CODEC;
+    @Shadow @Final @Mutable
+    public static com.mojang.serialization.Codec<PipeTier> CODEC;
+
+    /** The cached lookups were built from the vanilla constants in the enum clinit, rebuild them once we added ours. */
+    @Unique
+    private static void evolvedmekanism$refreshLookups() {
+        VALUES = java.util.List.of($VALUES);
+        BY_ID = net.minecraft.util.ByIdMap.continuous(PipeTier::ordinal, $VALUES, net.minecraft.util.ByIdMap.OutOfBoundsStrategy.ZERO);
+        STREAM_CODEC = net.minecraft.network.codec.ByteBufCodecs.idMapper(BY_ID, PipeTier::ordinal);
+        CODEC = net.minecraft.util.StringRepresentable.fromEnum(PipeTier::values);
+    }
+
     @Invoker("<init>")
-    public static PipeTier evolvedmekanism$initInvoker(String internalName, int internalId,BaseTier tier, int capacity,int pull){
+    public static PipeTier evolvedmekanism$initInvoker(String internalName, int internalId,BaseTier tier, long capacity,int pull){
         throw new AssertionError();
     }
 
     @Unique
-    private static PipeTier evolvedmekanism$addVariant(String internalName, BaseTier tier, int storage,int pull) {
+    private static PipeTier evolvedmekanism$addVariant(String internalName, BaseTier tier, long storage,int pull) {
         ArrayList<PipeTier> variants = new ArrayList<>(Arrays.asList($VALUES));
         PipeTier casing = evolvedmekanism$initInvoker(internalName,
                 variants.get(variants.size() - 1).ordinal() + 1,
                 tier,storage,pull);
         variants.add(casing);
         PipeTierMixin.$VALUES = variants.toArray(new PipeTier[0]);
+        evolvedmekanism$refreshLookups();
         return casing;
     }
 

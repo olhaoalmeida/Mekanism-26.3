@@ -22,6 +22,21 @@ public class AlloyTierMixin implements InitializableEnum {
     @Mutable
     private static AlloyTier[] $VALUES;
 
+    @Shadow @Final @Mutable
+    public static java.util.function.IntFunction<AlloyTier> BY_ID;
+    @Shadow @Final @Mutable
+    public static net.minecraft.network.codec.StreamCodec<io.netty.buffer.ByteBuf, AlloyTier> STREAM_CODEC;
+    @Shadow @Final @Mutable
+    public static com.mojang.serialization.Codec<AlloyTier> CODEC;
+
+    /** The cached lookups were built from the vanilla constants in the enum clinit, rebuild them once we added ours. */
+    @Unique
+    private static void evolvedmekanism$refreshLookups() {
+        BY_ID = net.minecraft.util.ByIdMap.continuous(AlloyTier::ordinal, $VALUES, net.minecraft.util.ByIdMap.OutOfBoundsStrategy.ZERO);
+        STREAM_CODEC = net.minecraft.network.codec.ByteBufCodecs.idMapper(BY_ID, AlloyTier::ordinal);
+        CODEC = net.minecraft.util.StringRepresentable.fromEnum(AlloyTier::values);
+    }
+
     @Invoker("<init>")
     public static AlloyTier evolvedmekanism$initInvoker(String internalName, int internalId,String name, BaseTier tier){
         throw new AssertionError();
@@ -36,6 +51,7 @@ public class AlloyTierMixin implements InitializableEnum {
                 baseTier);
         variants.add(casing);
         AlloyTierMixin.$VALUES = variants.toArray(new AlloyTier[0]);
+        evolvedmekanism$refreshLookups();
         return casing;
     }
 

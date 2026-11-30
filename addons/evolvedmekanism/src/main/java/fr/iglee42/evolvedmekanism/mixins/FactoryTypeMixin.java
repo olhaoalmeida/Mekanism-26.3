@@ -28,6 +28,24 @@ public class FactoryTypeMixin implements InitializableEnum {
     @Mutable
     private static FactoryType[] $VALUES;
 
+    @Shadow @Final @Mutable
+    public static java.util.List<FactoryType> VALUES;
+    @Shadow @Final @Mutable
+    public static java.util.function.IntFunction<FactoryType> BY_ID;
+    @Shadow @Final @Mutable
+    public static net.minecraft.network.codec.StreamCodec<io.netty.buffer.ByteBuf, FactoryType> STREAM_CODEC;
+    @Shadow @Final @Mutable
+    public static com.mojang.serialization.Codec<FactoryType> CODEC;
+
+    /** The cached lookups were built from the vanilla constants in the enum clinit, rebuild them once we added ours. */
+    @Unique
+    private static void evolvedmekanism$refreshLookups() {
+        VALUES = java.util.List.of($VALUES);
+        BY_ID = net.minecraft.util.ByIdMap.continuous(FactoryType::ordinal, $VALUES, net.minecraft.util.ByIdMap.OutOfBoundsStrategy.WRAP);
+        STREAM_CODEC = net.minecraft.network.codec.ByteBufCodecs.idMapper(BY_ID, FactoryType::ordinal);
+        CODEC = net.minecraft.util.StringRepresentable.fromEnum(FactoryType::values);
+    }
+
     @Invoker("<init>")
     public static FactoryType evolvedmekanism$initInvoker(String internalName, int internalId, String registryNameComponent, ILangEntry langEntry, Supplier<Machine.FactoryMachine<?>> baseMachine, Supplier<BlockRegistryObject<?, ?>> baseBlock){
         throw new AssertionError();
@@ -41,12 +59,12 @@ public class FactoryTypeMixin implements InitializableEnum {
                 registryNameComponent,langEntry,baseMachine,baseBlock);
         variants.add(casing);
         FactoryTypeMixin.$VALUES = variants.toArray(new FactoryType[0]);
+        evolvedmekanism$refreshLookups();
         return casing;
     }
 
     @Override
     public void evolvedmekanism$initNewValues() {
-        System.out.println("Init Factory");
         if (EMFactoryType.ALLOYING != null) return;
         EMFactoryType.ALLOYING = evolvedmekanism$addVariant("ALLOYING", "alloying", EvolvedMekanismLang.ALLOYING,()-> EMBlockTypes.ALLOYER,()-> EMBlocks.ALLOYER);
         EMFactoryType.FLUID_ALLOYING = evolvedmekanism$addVariant("FLUID_ALLOYING", "fluid_alloying", EvolvedMekanismLang.FLUID_ALLOYING, () -> EMBlockTypes.FLUID_ALLOYER, () -> EMBlocks.FLUID_ALLOYER);

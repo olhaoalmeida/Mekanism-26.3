@@ -1,0 +1,11 @@
+{
+  "entries": [
+    { "enum": "net/minecraft/world/inventory/RecipeBookType", "name": "EVOLVEDMEKANISM_ALLOYING", "constructor": "()V", "parameters": [] },
+    { "enum": "net/minecraft/world/inventory/RecipeBookType", "name": "EVOLVEDMEKANISM_CHEMIXING", "constructor": "()V", "parameters": [] },
+    { "enum": "net/minecraft/world/inventory/RecipeBookType", "name": "EVOLVEDMEKANISM_APT", "constructor": "()V", "parameters": [] },
+    { "enum": "net/minecraft/world/inventory/RecipeBookType", "name": "EVOLVEDMEKANISM_MELTING", "constructor": "()V", "parameters": [] },
+    { "enum": "net/minecraft/world/inventory/RecipeBookType", "name": "EVOLVEDMEKANISM_SOLIDIFICATION", "constructor": "()V", "parameters": [] },
+    { "enum": "net/minecraft/world/inventory/RecipeBookType", "name": "EVOLVEDMEKANISM_FLUID_COMBINING", "constructor": "()V", "parameters": [] },
+    { "enum": "net/minecraft/world/inventory/RecipeBookType", "name": "EVOLVEDMEKANISM_FLUID_ALLOYING", "constructor": "()V", "parameters": [] }
+  ]
+}

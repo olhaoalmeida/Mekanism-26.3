@@ -22,19 +22,38 @@ public class TubeTierMixin implements InitializableEnum {
     @Mutable
     private static TubeTier[] $VALUES;
 
+    @Shadow @Final @Mutable
+    public static java.util.List<TubeTier> VALUES;
+    @Shadow @Final @Mutable
+    public static java.util.function.IntFunction<TubeTier> BY_ID;
+    @Shadow @Final @Mutable
+    public static net.minecraft.network.codec.StreamCodec<io.netty.buffer.ByteBuf, TubeTier> STREAM_CODEC;
+    @Shadow @Final @Mutable
+    public static com.mojang.serialization.Codec<TubeTier> CODEC;
+
+    /** The cached lookups were built from the vanilla constants in the enum clinit, rebuild them once we added ours. */
+    @Unique
+    private static void evolvedmekanism$refreshLookups() {
+        VALUES = java.util.List.of($VALUES);
+        BY_ID = net.minecraft.util.ByIdMap.continuous(TubeTier::ordinal, $VALUES, net.minecraft.util.ByIdMap.OutOfBoundsStrategy.ZERO);
+        STREAM_CODEC = net.minecraft.network.codec.ByteBufCodecs.idMapper(BY_ID, TubeTier::ordinal);
+        CODEC = net.minecraft.util.StringRepresentable.fromEnum(TubeTier::values);
+    }
+
     @Invoker("<init>")
-    public static TubeTier evolvedmekanism$initInvoker(String internalName, int internalId,BaseTier tier, long capacity,long pull){
+    public static TubeTier evolvedmekanism$initInvoker(String internalName, int internalId,BaseTier tier, long capacity,int pull){
         throw new AssertionError();
     }
 
     @Unique
-    private static TubeTier evolvedmekanism$addVariant(String internalName, BaseTier tier, long storage,long pull) {
+    private static TubeTier evolvedmekanism$addVariant(String internalName, BaseTier tier, long storage,int pull) {
         ArrayList<TubeTier> variants = new ArrayList<>(Arrays.asList($VALUES));
         TubeTier casing = evolvedmekanism$initInvoker(internalName,
                 variants.get(variants.size() - 1).ordinal() + 1,
                 tier,storage,pull);
         variants.add(casing);
         TubeTierMixin.$VALUES = variants.toArray(new TubeTier[0]);
+        evolvedmekanism$refreshLookups();
         return casing;
     }
 
@@ -45,6 +64,6 @@ public class TubeTierMixin implements InitializableEnum {
         EMTubeTier.QUANTUM = evolvedmekanism$addVariant("QUANTUM",  EMBaseTier.QUANTUM,65_536_000,16_384_000);
         EMTubeTier.DENSE = evolvedmekanism$addVariant("DENSE", EMBaseTier.DENSE,524_288_000,131_072_000);
         EMTubeTier.MULTIVERSAL = evolvedmekanism$addVariant("MULTIVERSAL", EMBaseTier.MULTIVERSAL,4_194_304_000L,1_048_576_000);
-        EMTubeTier.CREATIVE = evolvedmekanism$addVariant("CREATIVE", BaseTier.CREATIVE,Long.MAX_VALUE,Long.MAX_VALUE);
+        EMTubeTier.CREATIVE = evolvedmekanism$addVariant("CREATIVE", BaseTier.CREATIVE,Long.MAX_VALUE,Integer.MAX_VALUE);
     }
 }

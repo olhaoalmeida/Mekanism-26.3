@@ -22,6 +22,24 @@ public class TransporterTierMixin implements InitializableEnum {
     @Mutable
     private static TransporterTier[] $VALUES;
 
+    @Shadow @Final @Mutable
+    public static java.util.List<TransporterTier> VALUES;
+    @Shadow @Final @Mutable
+    public static java.util.function.IntFunction<TransporterTier> BY_ID;
+    @Shadow @Final @Mutable
+    public static net.minecraft.network.codec.StreamCodec<io.netty.buffer.ByteBuf, TransporterTier> STREAM_CODEC;
+    @Shadow @Final @Mutable
+    public static com.mojang.serialization.Codec<TransporterTier> CODEC;
+
+    /** The cached lookups were built from the vanilla constants in the enum clinit, rebuild them once we added ours. */
+    @Unique
+    private static void evolvedmekanism$refreshLookups() {
+        VALUES = java.util.List.of($VALUES);
+        BY_ID = net.minecraft.util.ByIdMap.continuous(TransporterTier::ordinal, $VALUES, net.minecraft.util.ByIdMap.OutOfBoundsStrategy.ZERO);
+        STREAM_CODEC = net.minecraft.network.codec.ByteBufCodecs.idMapper(BY_ID, TransporterTier::ordinal);
+        CODEC = net.minecraft.util.StringRepresentable.fromEnum(TransporterTier::values);
+    }
+
     @Invoker("<init>")
     public static TransporterTier evolvedmekanism$initInvoker(String internalName, int internalId,BaseTier tier, int pull,int s){
         throw new AssertionError();
@@ -35,6 +53,7 @@ public class TransporterTierMixin implements InitializableEnum {
                 tier,pull,s);
         variants.add(casing);
         TransporterTierMixin.$VALUES = variants.toArray(new TransporterTier[0]);
+        evolvedmekanism$refreshLookups();
         return casing;
     }
 

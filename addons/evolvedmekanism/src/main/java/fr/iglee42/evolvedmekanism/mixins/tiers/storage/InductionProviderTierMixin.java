@@ -19,6 +19,24 @@ public class InductionProviderTierMixin implements InitializableEnum {
     @Mutable
     private static InductionProviderTier[] $VALUES;
 
+    @Shadow @Final @Mutable
+    public static java.util.List<InductionProviderTier> VALUES;
+    @Shadow @Final @Mutable
+    public static java.util.function.IntFunction<InductionProviderTier> BY_ID;
+    @Shadow @Final @Mutable
+    public static net.minecraft.network.codec.StreamCodec<io.netty.buffer.ByteBuf, InductionProviderTier> STREAM_CODEC;
+    @Shadow @Final @Mutable
+    public static com.mojang.serialization.Codec<InductionProviderTier> CODEC;
+
+    /** The cached lookups were built from the vanilla constants in the enum clinit, rebuild them once we added ours. */
+    @Unique
+    private static void evolvedmekanism$refreshLookups() {
+        VALUES = java.util.List.of($VALUES);
+        BY_ID = net.minecraft.util.ByIdMap.continuous(InductionProviderTier::ordinal, $VALUES, net.minecraft.util.ByIdMap.OutOfBoundsStrategy.ZERO);
+        STREAM_CODEC = net.minecraft.network.codec.ByteBufCodecs.idMapper(BY_ID, InductionProviderTier::ordinal);
+        CODEC = net.minecraft.util.StringRepresentable.fromEnum(InductionProviderTier::values);
+    }
+
     @Invoker("<init>")
     public static InductionProviderTier evolvedmekanism$initInvoker(String internalName, int internalId,BaseTier tier, long out){
         throw new AssertionError();
@@ -32,6 +50,7 @@ public class InductionProviderTierMixin implements InitializableEnum {
                 tier,storage);
         variants.add(casing);
         InductionProviderTierMixin.$VALUES = variants.toArray(new InductionProviderTier[0]);
+        evolvedmekanism$refreshLookups();
         return casing;
     }
 

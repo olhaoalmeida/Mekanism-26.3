@@ -22,19 +22,38 @@ public class BinTierMixin implements InitializableEnum {
     @Mutable
     private static BinTier[] $VALUES;
 
+    @Shadow @Final @Mutable
+    public static java.util.List<BinTier> VALUES;
+    @Shadow @Final @Mutable
+    public static java.util.function.IntFunction<BinTier> BY_ID;
+    @Shadow @Final @Mutable
+    public static net.minecraft.network.codec.StreamCodec<io.netty.buffer.ByteBuf, BinTier> STREAM_CODEC;
+    @Shadow @Final @Mutable
+    public static com.mojang.serialization.Codec<BinTier> CODEC;
+
+    /** The cached lookups were built from the vanilla constants in the enum clinit, rebuild them once we added ours. */
+    @Unique
+    private static void evolvedmekanism$refreshLookups() {
+        VALUES = java.util.List.of($VALUES);
+        BY_ID = net.minecraft.util.ByIdMap.continuous(BinTier::ordinal, $VALUES, net.minecraft.util.ByIdMap.OutOfBoundsStrategy.ZERO);
+        STREAM_CODEC = net.minecraft.network.codec.ByteBufCodecs.idMapper(BY_ID, BinTier::ordinal);
+        CODEC = net.minecraft.util.StringRepresentable.fromEnum(BinTier::values);
+    }
+
     @Invoker("<init>")
-    public static BinTier evolvedmekanism$initInvoker(String internalName, int internalId,BaseTier tier, int s){
+    public static BinTier evolvedmekanism$initInvoker(String internalName, int internalId,BaseTier tier, long s){
         throw new AssertionError();
     }
 
     @Unique
-    private static BinTier evolvedmekanism$addVariant(String internalName, BaseTier tier, int storage) {
+    private static BinTier evolvedmekanism$addVariant(String internalName, BaseTier tier, long storage) {
         ArrayList<BinTier> variants = new ArrayList<>(Arrays.asList($VALUES));
         BinTier casing = evolvedmekanism$initInvoker(internalName,
                 variants.get(variants.size() - 1).ordinal() + 1,
                 tier,storage);
         variants.add(casing);
         BinTierMixin.$VALUES = variants.toArray(new BinTier[0]);
+        evolvedmekanism$refreshLookups();
         return casing;
     }
 
