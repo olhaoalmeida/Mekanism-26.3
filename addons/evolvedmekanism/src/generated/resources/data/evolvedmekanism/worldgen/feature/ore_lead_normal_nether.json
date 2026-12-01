@@ -1,0 +1,16 @@
+{
+  "type": "mekanism:ore",
+  "ore_type": {
+    "type": "lead",
+    "index": 0
+  },
+  "targets": [
+    {
+      "state": "evolvedmekanism:netherrack_lead_ore",
+      "target": {
+        "predicate_type": "minecraft:tag_match",
+        "tag": "minecraft:netherrack_ore_replaceables"
+      }
+    }
+  ]
+}

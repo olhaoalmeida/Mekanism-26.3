@@ -1,0 +1,16 @@
+{
+  "type": "mekanism:ore",
+  "ore_type": {
+    "type": "uranium",
+    "index": 0
+  },
+  "targets": [
+    {
+      "state": "evolvedmekanism:holystone_uranium_ore",
+      "target": {
+        "predicate_type": "minecraft:tag_match",
+        "tag": "aether:holystone_ore_replaceables"
+      }
+    }
+  ]
+}

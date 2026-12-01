@@ -1,0 +1,33 @@
+{
+  "type": "evolvedmekanism:ore",
+  "ore_type": {
+    "type": "noctis_rozuli",
+    "index": 1
+  },
+  "targets": [
+    {
+      "state": {
+        "id": "evolvedmekanism:noctis_rozuli_ore_natural",
+        "Properties": {
+          "uncovered": "false"
+        }
+      },
+      "target": {
+        "predicate_type": "minecraft:tag_match",
+        "tag": "minecraft:stone_ore_replaceables"
+      }
+    },
+    {
+      "state": {
+        "id": "evolvedmekanism:deepslate_noctis_rozuli_ore_natural",
+        "Properties": {
+          "uncovered": "false"
+        }
+      },
+      "target": {
+        "predicate_type": "minecraft:tag_match",
+        "tag": "minecraft:deepslate_ore_replaceables"
+      }
+    }
+  ]
+}

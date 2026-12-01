@@ -1,0 +1,23 @@
+{
+  "type": "mekanism:ore",
+  "ore_type": {
+    "type": "uranium",
+    "index": 0
+  },
+  "targets": [
+    {
+      "state": "evolvedmekanism:depthrock_uranium_ore",
+      "target": {
+        "predicate_type": "minecraft:tag_match",
+        "tag": "undergarden:depthrock_ore_replaceables"
+      }
+    },
+    {
+      "state": "evolvedmekanism:shiverstone_uranium_ore",
+      "target": {
+        "predicate_type": "minecraft:tag_match",
+        "tag": "undergarden:shiverstone_ore_replaceables"
+      }
+    }
+  ]
+}
