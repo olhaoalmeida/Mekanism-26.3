@@ -10,7 +10,9 @@ import mekanism.common.content.blocktype.FactoryType;
 import mekanism.common.registration.impl.TileEntityTypeRegistryObject;
 import mekanism.common.tier.FactoryTier;
 import mekanism.common.tile.transmitter.TileEntityThermodynamicConductor;
+import net.minecraft.core.Direction;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import java.util.Map;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -22,10 +24,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public class BlockShapesMixin {
 
 
-    @Shadow @Final public static VoxelShape[] ENRICHING_FACTORY;
+    @Shadow @Final private static Map<Direction, VoxelShape> ENRICHING_FACTORY;
 
     @Inject(method = "getShape",at = @At("HEAD"),cancellable = true)
-    private static void evolvedmekanism$getCustomShape(FactoryTier tier, FactoryType type, CallbackInfoReturnable<VoxelShape[]> cir){
+    private static void evolvedmekanism$getCustomShape(FactoryTier tier, FactoryType type, CallbackInfoReturnable<Map<Direction, VoxelShape>> cir){
         if (type.equals(EMFactoryType.ALLOYING)){
             cir.setReturnValue(ENRICHING_FACTORY);
         }
