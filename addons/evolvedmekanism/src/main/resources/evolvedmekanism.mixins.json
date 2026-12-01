@@ -33,7 +33,6 @@
     "oredictionificator.OredictionificatorFilterMixin",
     "oredictionificator.TileEntityOredictionificatorMixin",
     "recipes.ItemRecipeDataInvoker",
-    "recipes.ItemRecipeDataMixin",
     "recipes.MekanismShapedRecipeMixin",
     "tiers.AlloyTierMixin",
     "tiers.BaseTierMixin",
