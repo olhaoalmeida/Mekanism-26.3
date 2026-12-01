@@ -11,6 +11,7 @@ license = "${mod_license}"
     description = "${mod_description}"
         displayURL = "${mod_url}"
     credits="Original mod by iglee42 and WoXayZ (MIT). 26.3 port."
+    enumExtensions="META-INF/enumextensions.json"
 
 [[mixins]]
     config = "${mod_id}.mixins.json"
