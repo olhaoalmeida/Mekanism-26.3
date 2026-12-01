@@ -107,6 +107,7 @@ import java.util.function.Predicate;
 import java.util.function.Supplier;
 
 public class EMBlocks {
+    static { fr.iglee42.evolvedmekanism.EvolvedMekanism.initEnums(); }
     public static final BlockDeferredRegister BLOCKS = new BlockDeferredRegister(EvolvedMekanism.MODID);
     public static final DeferredRegister.Blocks BLOCKS_NO_ITEMS = DeferredRegister.createBlocks(EvolvedMekanism.MODID);
 

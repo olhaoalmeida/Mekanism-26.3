@@ -36,6 +36,10 @@ public abstract class MekanismBlocksMixin {
     @Inject(method = "getFactory", at = @At("HEAD"), cancellable = true)
     private static void evolvedmekanism$emFactories(FactoryTier tier, FactoryType type, CallbackInfoReturnable<BlockRegistryObject<BlockFactoryMachine.BlockFactory<?>, ItemBlockTooltip>> cir) {
         // Custom factory tiers/types (alloying, and future EM machines) live in our registry, not Mekanism's (whose getFactory now throws when missing).
+        // Vanilla tier + vanilla type: leave to Mekanism (avoids forcing EMBlocks.<clinit> during Mekanism's own construction).
+        if (!EvolvedMekanism.isEvolvedMekanismTier(tier.getBaseTier()) && !(type == fr.iglee42.evolvedmekanism.registries.EMFactoryType.ALLOYING || type == fr.iglee42.evolvedmekanism.registries.EMFactoryType.FLUID_ALLOYING)) {
+            return;
+        }
         BlockRegistryObject<BlockFactoryMachine.BlockFactory<?>, ItemBlockTooltip> factory = EMBlocks.getRegisteredFactory(tier, type);
         if (factory != null) {
             cir.setReturnValue(factory);
