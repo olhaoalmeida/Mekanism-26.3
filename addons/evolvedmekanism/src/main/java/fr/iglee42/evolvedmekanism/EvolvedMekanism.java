@@ -147,9 +147,28 @@ public class EvolvedMekanism {
         return instance.packetHandler;
     }
 
-    private void initEnums() {
-        // TODO(port): enum injection mixins disabled until core compiles
+    private static boolean enumsInitialized;
 
+    /** Idempotent: Mekanism's own constructor can reach our registries before our mod instance exists. */
+    public static synchronized void initEnums() {
+        if (enumsInitialized) return;
+        enumsInitialized = true;
+        logger.info("Initializing Enum Injections");
+        ((InitializableEnum)(Object)mekanism.api.tier.BaseTier.BASIC).evolvedmekanism$initNewValues();
+        ((InitializableEnum)(Object)mekanism.api.tier.AlloyTier.INFUSED).evolvedmekanism$initNewValues();
+        ((InitializableEnum)(Object)mekanism.common.tier.FactoryTier.BASIC).evolvedmekanism$initNewValues();
+        ((InitializableEnum)(Object)mekanism.common.content.blocktype.FactoryType.COMBINING).evolvedmekanism$initNewValues();
+        ((InitializableEnum)(Object)mekanism.common.tier.CableTier.BASIC).evolvedmekanism$initNewValues();
+        ((InitializableEnum)(Object)mekanism.common.tier.ConductorTier.BASIC).evolvedmekanism$initNewValues();
+        ((InitializableEnum)(Object)mekanism.common.tier.PipeTier.BASIC).evolvedmekanism$initNewValues();
+        ((InitializableEnum)(Object)mekanism.common.tier.TubeTier.BASIC).evolvedmekanism$initNewValues();
+        ((InitializableEnum)(Object)mekanism.common.tier.TransporterTier.BASIC).evolvedmekanism$initNewValues();
+        ((InitializableEnum)(Object)mekanism.common.tier.BinTier.BASIC).evolvedmekanism$initNewValues();
+        ((InitializableEnum)(Object)mekanism.common.tier.InductionCellTier.BASIC).evolvedmekanism$initNewValues();
+        ((InitializableEnum)(Object)mekanism.common.tier.InductionProviderTier.BASIC).evolvedmekanism$initNewValues();
+        ((InitializableEnum)(Object)mekanism.common.tier.EnergyCubeTier.BASIC).evolvedmekanism$initNewValues();
+        ((InitializableEnum)(Object)mekanism.common.tier.ChemicalTankTier.BASIC).evolvedmekanism$initNewValues();
+        ((InitializableEnum)(Object)mekanism.common.tier.FluidTankTier.BASIC).evolvedmekanism$initNewValues();
     }
 
     private void hideUnavailableMoltenTanks(BuildCreativeModeTabContentsEvent event) {

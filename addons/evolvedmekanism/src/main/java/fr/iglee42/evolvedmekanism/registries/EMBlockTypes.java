@@ -60,6 +60,8 @@ import java.util.*;
 import java.util.function.Supplier;
 
 public class EMBlockTypes {
+    static { fr.iglee42.evolvedmekanism.EvolvedMekanism.initEnums(); }
+
 
 
     private static final Table<FactoryTier, FactoryType, Factory<?>> FACTORIES = HashBasedTable.create();
