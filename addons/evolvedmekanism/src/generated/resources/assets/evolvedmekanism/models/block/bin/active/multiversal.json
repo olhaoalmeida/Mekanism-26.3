@@ -1,0 +1,9 @@
+{
+  "parent": "mekanism:block/bin/active/base",
+  "textures": {
+    "back": "evolvedmekanism:block/bin/multiversal_back",
+    "led": "evolvedmekanism:block/bin/multiversal_led",
+    "side": "evolvedmekanism:block/bin/multiversal_side",
+    "top": "evolvedmekanism:block/bin/multiversal_top_active"
+  }
+}

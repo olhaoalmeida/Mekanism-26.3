@@ -1,0 +1,19 @@
+{
+  "type": "mekanism:mek_data",
+  "category": "misc",
+  "key": {
+    "A": "#evolvedmekanism:alloys/singular",
+    "C": "#c:circuits/dense",
+    "P": "evolvedmekanism:quantum_bin",
+    "_": "#mekanism:stone_crafting_materials"
+  },
+  "pattern": [
+    "_C_",
+    "APA",
+    "___"
+  ],
+  "result": {
+    "count": 1,
+    "id": "evolvedmekanism:dense_bin"
+  }
+}

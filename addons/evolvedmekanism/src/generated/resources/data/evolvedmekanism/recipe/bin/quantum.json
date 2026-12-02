@@ -1,0 +1,19 @@
+{
+  "type": "mekanism:mek_data",
+  "category": "misc",
+  "key": {
+    "A": "#evolvedmekanism:alloys/subatomic",
+    "C": "#c:circuits/quantum",
+    "P": "evolvedmekanism:overclocked_bin",
+    "_": "#mekanism:stone_crafting_materials"
+  },
+  "pattern": [
+    "_C_",
+    "APA",
+    "___"
+  ],
+  "result": {
+    "count": 1,
+    "id": "evolvedmekanism:quantum_bin"
+  }
+}

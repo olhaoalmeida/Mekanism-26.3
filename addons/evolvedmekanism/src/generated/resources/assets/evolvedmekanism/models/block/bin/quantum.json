@@ -1,0 +1,9 @@
+{
+  "parent": "mekanism:block/bin/base",
+  "textures": {
+    "back": "evolvedmekanism:block/bin/quantum_back",
+    "led": "evolvedmekanism:block/bin/quantum_led",
+    "side": "evolvedmekanism:block/bin/quantum_side",
+    "top": "evolvedmekanism:block/bin/quantum_top"
+  }
+}

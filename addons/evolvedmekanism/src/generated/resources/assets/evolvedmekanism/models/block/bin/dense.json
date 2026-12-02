@@ -1,0 +1,9 @@
+{
+  "parent": "mekanism:block/bin/base",
+  "textures": {
+    "back": "evolvedmekanism:block/bin/dense_back",
+    "led": "evolvedmekanism:block/bin/dense_led",
+    "side": "evolvedmekanism:block/bin/dense_side",
+    "top": "evolvedmekanism:block/bin/dense_top"
+  }
+}

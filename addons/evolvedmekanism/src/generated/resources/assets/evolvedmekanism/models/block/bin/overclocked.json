@@ -1,0 +1,9 @@
+{
+  "parent": "mekanism:block/bin/base",
+  "textures": {
+    "back": "evolvedmekanism:block/bin/overclocked_back",
+    "led": "evolvedmekanism:block/bin/overclocked_led",
+    "side": "evolvedmekanism:block/bin/overclocked_side",
+    "top": "evolvedmekanism:block/bin/overclocked_top"
+  }
+}
