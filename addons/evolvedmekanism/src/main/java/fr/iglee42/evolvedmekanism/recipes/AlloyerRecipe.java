@@ -39,6 +39,7 @@ import org.jspecify.annotations.NullMarked;
  */
 @NullMarked
 public abstract class AlloyerRecipe extends MekanismRecipe<TriItemRecipeInput, CombiningBookCategory, CombiningBookInfo> implements TriPredicate<ItemStack, ItemStack, ItemStack> {
+    private static final PlacementInfo EM_PLACEABLE = PlacementInfo.createFromOptionals(java.util.List.of(java.util.Optional.empty()));
 
     private static final Holder<Item> STATION = DeferredHolder.create(Registries.ITEM, Identifier.fromNamespaceAndPath(EvolvedMekanism.MODID, "alloyer"));
 
@@ -109,7 +110,7 @@ public abstract class AlloyerRecipe extends MekanismRecipe<TriItemRecipeInput, C
 
     @Override
     public PlacementInfo placementInfo() {
-        return PlacementInfo.NOT_PLACEABLE;
+        return isIncomplete() ? PlacementInfo.NOT_PLACEABLE : EM_PLACEABLE;
     }
 
     @Override

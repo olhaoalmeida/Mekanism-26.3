@@ -37,6 +37,7 @@ import org.jspecify.annotations.NullMarked;
  */
 @NullMarked
 public abstract class MeltingRecipe extends MekanismRecipe<SingleRecipeInput, LiquificationBookCategory, LiquificationBookInfo> implements Predicate<ItemStack> {
+    private static final PlacementInfo EM_PLACEABLE = PlacementInfo.createFromOptionals(java.util.List.of(java.util.Optional.empty()));
 
     private static final Holder<Item> STATION = DeferredHolder.create(Registries.ITEM, Identifier.fromNamespaceAndPath(EvolvedMekanism.MODID, "thermalizer"));
 
@@ -102,7 +103,7 @@ public abstract class MeltingRecipe extends MekanismRecipe<SingleRecipeInput, Li
 
     @Override
     public PlacementInfo placementInfo() {
-        return PlacementInfo.NOT_PLACEABLE;
+        return isIncomplete() ? PlacementInfo.NOT_PLACEABLE : EM_PLACEABLE;
     }
 
     @Override

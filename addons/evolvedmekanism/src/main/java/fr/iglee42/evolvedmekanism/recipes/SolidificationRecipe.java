@@ -38,6 +38,7 @@ import org.jspecify.annotations.NullMarked;
  */
 @NullMarked
 public abstract class SolidificationRecipe extends MekanismRecipe<SingleItemBiFluidRecipeInput, CombiningBookCategory, CombiningBookInfo> implements TriPredicate<ItemStack, FluidStack, FluidStack> {
+    private static final PlacementInfo EM_PLACEABLE = PlacementInfo.createFromOptionals(java.util.List.of(java.util.Optional.empty()));
 
     private static final Holder<Item> STATION = DeferredHolder.create(Registries.ITEM, Identifier.fromNamespaceAndPath(EvolvedMekanism.MODID, "solidification_chamber"));
 
@@ -142,7 +143,7 @@ public abstract class SolidificationRecipe extends MekanismRecipe<SingleItemBiFl
 
     @Override
     public PlacementInfo placementInfo() {
-        return PlacementInfo.NOT_PLACEABLE;
+        return isIncomplete() ? PlacementInfo.NOT_PLACEABLE : EM_PLACEABLE;
     }
 
     @Override

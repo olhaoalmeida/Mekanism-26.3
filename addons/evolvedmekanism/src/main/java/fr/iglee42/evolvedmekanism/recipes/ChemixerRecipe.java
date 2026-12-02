@@ -41,6 +41,7 @@ import org.jspecify.annotations.NullMarked;
  */
 @NullMarked
 public abstract class ChemixerRecipe extends MekanismRecipe<BiItemChemicalRecipeInput, InjectingBookCategory, InjectingBookInfo> implements TriPredicate<ItemStack, ItemStack, ChemicalStack> {
+    private static final PlacementInfo EM_PLACEABLE = PlacementInfo.createFromOptionals(java.util.List.of(java.util.Optional.empty()));
 
     private static final Holder<Item> STATION = DeferredHolder.create(Registries.ITEM, Identifier.fromNamespaceAndPath(EvolvedMekanism.MODID, "chemixer"));
 
@@ -92,7 +93,7 @@ public abstract class ChemixerRecipe extends MekanismRecipe<BiItemChemicalRecipe
 
     @Override
     public PlacementInfo placementInfo() {
-        return PlacementInfo.NOT_PLACEABLE;
+        return isIncomplete() ? PlacementInfo.NOT_PLACEABLE : EM_PLACEABLE;
     }
 
     @Override
