@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:coins/tainted_gold"
+    "ingredient": "#c:coins/tainted_gold"
   },
   "output": {
     "amount": 30,

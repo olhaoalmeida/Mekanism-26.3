@@ -22,7 +22,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:molds/gear"
+        "recipes": "evolvedmekanism:molds/gear"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

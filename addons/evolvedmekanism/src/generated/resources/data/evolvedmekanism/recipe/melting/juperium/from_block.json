@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:storage_blocks/juperium"
+    "ingredient": "#c:storage_blocks/juperium"
   },
   "output": {
     "amount": 810,

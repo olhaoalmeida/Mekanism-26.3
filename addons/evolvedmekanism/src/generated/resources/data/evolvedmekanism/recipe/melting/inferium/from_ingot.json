@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:ingots/inferium"
+    "ingredient": "#c:ingots/inferium"
   },
   "output": {
     "amount": 90,

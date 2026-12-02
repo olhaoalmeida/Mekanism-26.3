@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:plates/ender"
+    "ingredient": "#c:plates/ender"
   },
   "output": {
     "amount": 90,

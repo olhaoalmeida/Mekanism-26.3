@@ -2,11 +2,11 @@
   "type": "mekanism:metallurgic_infusing",
   "chemical_input": {
     "amount": 20,
-    "tag": "evolvedmekanism:better_gold"
+    "ingredient": "#evolvedmekanism:better_gold"
   },
   "item_input": {
     "count": 1,
-    "tag": "evolvedmekanism:alloys/subatomic"
+    "ingredient": "#evolvedmekanism:alloys/subatomic"
   },
   "output": {
     "count": 1,

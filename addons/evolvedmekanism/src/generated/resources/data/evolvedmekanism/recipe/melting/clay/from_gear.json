@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:gears/clay"
+    "ingredient": "#c:gears/clay"
   },
   "output": {
     "amount": 360,

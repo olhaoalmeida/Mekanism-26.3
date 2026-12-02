@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:processing/uranium/ingot/from_ore_blasting"
+        "recipes": "evolvedmekanism:processing/uranium/ingot/from_ore_blasting"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

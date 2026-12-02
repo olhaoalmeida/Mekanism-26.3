@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:nuggets/titanium"
+    "ingredient": "#c:nuggets/titanium"
   },
   "output": {
     "amount": 10,

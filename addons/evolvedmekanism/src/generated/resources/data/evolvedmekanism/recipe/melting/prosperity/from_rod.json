@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:rods/prosperity"
+    "ingredient": "#c:rods/prosperity"
   },
   "output": {
     "amount": 45,

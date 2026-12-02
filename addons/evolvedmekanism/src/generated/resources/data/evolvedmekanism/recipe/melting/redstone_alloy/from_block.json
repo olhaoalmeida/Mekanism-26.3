@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:storage_blocks/redstone_alloy"
+    "ingredient": "#c:storage_blocks/redstone_alloy"
   },
   "output": {
     "amount": 810,

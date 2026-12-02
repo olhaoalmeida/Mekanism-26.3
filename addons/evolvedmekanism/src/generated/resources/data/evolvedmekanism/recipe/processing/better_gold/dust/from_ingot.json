@@ -2,7 +2,7 @@
   "type": "mekanism:crushing",
   "input": {
     "count": 1,
-    "tag": "c:ingots/better_gold"
+    "ingredient": "#c:ingots/better_gold"
   },
   "output": {
     "count": 1,

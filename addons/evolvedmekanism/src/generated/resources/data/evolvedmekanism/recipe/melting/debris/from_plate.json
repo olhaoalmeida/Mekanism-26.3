@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:plates/debris"
+    "ingredient": "#c:plates/debris"
   },
   "output": {
     "amount": 90,

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:factory/multiversal/injecting"
+        "recipes": "evolvedmekanism:factory/multiversal/injecting"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

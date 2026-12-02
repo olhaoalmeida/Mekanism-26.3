@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:storage_blocks/infinity"
+    "ingredient": "#c:storage_blocks/infinity"
   },
   "output": {
     "amount": 810,

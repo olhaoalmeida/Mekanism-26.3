@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:fluid_tank/creative"
+        "recipes": "evolvedmekanism:fluid_tank/creative"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

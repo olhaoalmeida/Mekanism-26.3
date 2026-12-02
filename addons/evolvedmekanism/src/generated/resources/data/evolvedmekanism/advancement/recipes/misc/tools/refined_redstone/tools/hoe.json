@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:tools/refined_redstone/tools/hoe"
+        "recipes": "evolvedmekanism:tools/refined_redstone/tools/hoe"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

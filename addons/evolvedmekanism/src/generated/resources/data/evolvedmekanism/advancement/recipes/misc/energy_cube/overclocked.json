@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:energy_cube/overclocked"
+        "recipes": "evolvedmekanism:energy_cube/overclocked"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

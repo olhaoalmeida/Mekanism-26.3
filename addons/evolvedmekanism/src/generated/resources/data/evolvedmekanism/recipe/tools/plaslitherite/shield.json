@@ -8,12 +8,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "I": {
-      "tag": "c:ingots/plaslitherite"
-    },
-    "P": {
-      "item": "minecraft:shield"
-    }
+    "I": "#c:ingots/plaslitherite",
+    "P": "minecraft:shield"
   },
   "pattern": [
     "IPI",

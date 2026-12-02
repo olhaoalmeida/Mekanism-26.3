@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "A": {
-      "tag": "evolvedmekanism:alloys/creative"
-    },
-    "C": {
-      "tag": "c:circuits/multiversal"
-    }
+    "A": "#evolvedmekanism:alloys/creative",
+    "C": "#c:circuits/multiversal"
   },
   "pattern": [
     " A ",

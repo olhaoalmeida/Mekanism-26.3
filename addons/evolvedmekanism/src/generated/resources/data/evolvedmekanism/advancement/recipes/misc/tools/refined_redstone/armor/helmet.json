@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:tools/refined_redstone/armor/helmet"
+        "recipes": "evolvedmekanism:tools/refined_redstone/armor/helmet"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

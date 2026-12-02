@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:transmitter/mechanical_pipe/quantum"
+        "recipes": "evolvedmekanism:transmitter/mechanical_pipe/quantum"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -2,7 +2,7 @@
   "type": "mekanism:chemical_conversion",
   "input": {
     "count": 1,
-    "tag": "c:dusts/uranium"
+    "ingredient": "#c:dusts/uranium"
   },
   "output": {
     "amount": 10,

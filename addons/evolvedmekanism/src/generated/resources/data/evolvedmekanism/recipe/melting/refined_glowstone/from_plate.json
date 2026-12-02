@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:plates/refined_glowstone"
+    "ingredient": "#c:plates/refined_glowstone"
   },
   "output": {
     "amount": 90,

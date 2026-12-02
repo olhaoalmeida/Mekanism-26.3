@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:tier_installer/multiversal"
+        "recipes": "evolvedmekanism:tier_installer/multiversal"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

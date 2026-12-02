@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:induction/cell/quantum"
+        "recipes": "evolvedmekanism:induction/cell/quantum"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

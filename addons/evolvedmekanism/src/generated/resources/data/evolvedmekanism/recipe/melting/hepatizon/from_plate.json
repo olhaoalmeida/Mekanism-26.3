@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:plates/hepatizon"
+    "ingredient": "#c:plates/hepatizon"
   },
   "output": {
     "amount": 90,

@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:plates/plutonium"
+    "ingredient": "#c:plates/plutonium"
   },
   "output": {
     "amount": 90,

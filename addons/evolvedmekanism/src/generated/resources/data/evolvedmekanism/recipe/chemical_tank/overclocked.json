@@ -2,15 +2,9 @@
   "type": "mekanism:mek_data",
   "category": "misc",
   "key": {
-    "A": {
-      "tag": "evolvedmekanism:alloys/hypercharged"
-    },
-    "O": {
-      "tag": "c:ingots/osmium"
-    },
-    "P": {
-      "item": "mekanism:ultimate_chemical_tank"
-    }
+    "A": "#evolvedmekanism:alloys/hypercharged",
+    "O": "#c:ingots/osmium",
+    "P": "mekanism:ultimate_chemical_tank"
   },
   "pattern": [
     "AOA",

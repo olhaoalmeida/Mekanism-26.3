@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:factory/creative/combining"
+        "recipes": "evolvedmekanism:factory/creative/combining"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

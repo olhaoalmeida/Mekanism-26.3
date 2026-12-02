@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:rods/skyjade"
+    "ingredient": "#c:rods/skyjade"
   },
   "output": {
     "amount": 45,

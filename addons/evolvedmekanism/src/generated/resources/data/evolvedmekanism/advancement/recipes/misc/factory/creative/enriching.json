@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:factory/creative/enriching"
+        "recipes": "evolvedmekanism:factory/creative/enriching"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

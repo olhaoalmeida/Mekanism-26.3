@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:coins/soulsteel"
+    "ingredient": "#c:coins/soulsteel"
   },
   "output": {
     "amount": 30,

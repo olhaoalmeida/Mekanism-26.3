@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:personal_chest/multiversal"
+        "recipes": "evolvedmekanism:personal_chest/multiversal"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

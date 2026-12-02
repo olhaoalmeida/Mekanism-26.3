@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:gems/debris"
+    "ingredient": "#c:gems/debris"
   },
   "output": {
     "amount": 90,

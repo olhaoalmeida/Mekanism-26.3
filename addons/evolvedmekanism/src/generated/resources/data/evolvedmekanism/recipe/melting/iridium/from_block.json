@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:storage_blocks/iridium"
+    "ingredient": "#c:storage_blocks/iridium"
   },
   "output": {
     "amount": 810,

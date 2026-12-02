@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:tools/better_gold/shield"
+        "recipes": "evolvedmekanism:tools/better_gold/shield"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

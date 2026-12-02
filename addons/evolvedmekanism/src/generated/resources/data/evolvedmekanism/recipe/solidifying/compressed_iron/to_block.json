@@ -12,15 +12,15 @@
   "duration": 540,
   "extra_input": {
     "amount": 810,
-    "fluid": "mekanism:oxygen"
+    "ingredient": "mekanism:oxygen"
   },
   "fluid_input": {
     "amount": 810,
-    "tag": "c:molten_compressed_iron"
+    "ingredient": "#c:molten_compressed_iron"
   },
   "item_input": {
     "count": 1,
-    "item": "evolvedmekanism:mold_storage_block"
+    "ingredient": "evolvedmekanism:mold_storage_block"
   },
   "output": {
     "count": 1,

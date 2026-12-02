@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:plates/netherite"
+    "ingredient": "#c:plates/netherite"
   },
   "output": {
     "amount": 90,

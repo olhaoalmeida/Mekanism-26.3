@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:control_circuit/multiversal"
+        "recipes": "evolvedmekanism:control_circuit/multiversal"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

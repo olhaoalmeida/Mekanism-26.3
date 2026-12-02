@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:rods/aluminum"
+    "ingredient": "#c:rods/aluminum"
   },
   "output": {
     "amount": 45,

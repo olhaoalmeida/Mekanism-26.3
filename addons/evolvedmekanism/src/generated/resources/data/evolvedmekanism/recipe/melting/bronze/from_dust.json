@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:dusts/bronze"
+    "ingredient": "#c:dusts/bronze"
   },
   "output": {
     "amount": 90,

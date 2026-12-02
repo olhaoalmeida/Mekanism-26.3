@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:coins/calorite"
+    "ingredient": "#c:coins/calorite"
   },
   "output": {
     "amount": 30,

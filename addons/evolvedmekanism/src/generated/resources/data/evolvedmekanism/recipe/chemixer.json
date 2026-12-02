@@ -2,18 +2,10 @@
   "type": "mekanism:mek_data",
   "category": "misc",
   "key": {
-    "A": {
-      "tag": "evolvedmekanism:alloys/singular"
-    },
-    "C": {
-      "tag": "c:circuits/dense"
-    },
-    "O": {
-      "tag": "c:ingots/osmium"
-    },
-    "P": {
-      "item": "evolvedmekanism:alloyer"
-    }
+    "A": "#evolvedmekanism:alloys/singular",
+    "C": "#c:circuits/dense",
+    "O": "#c:ingots/osmium",
+    "P": "evolvedmekanism:alloyer"
   },
   "pattern": [
     "ACA",

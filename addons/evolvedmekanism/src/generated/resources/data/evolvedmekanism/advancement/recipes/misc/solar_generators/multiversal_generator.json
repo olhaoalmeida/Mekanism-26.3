@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:solar_generators/multiversal_generator"
+        "recipes": "evolvedmekanism:solar_generators/multiversal_generator"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

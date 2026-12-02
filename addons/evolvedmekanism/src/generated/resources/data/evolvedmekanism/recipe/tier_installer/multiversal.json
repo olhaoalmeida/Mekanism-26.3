@@ -2,18 +2,10 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "A": {
-      "tag": "evolvedmekanism:alloys/exoversal"
-    },
-    "C": {
-      "tag": "c:circuits/multiversal"
-    },
-    "I": {
-      "tag": "c:ingots/netherite"
-    },
-    "P": {
-      "tag": "minecraft:planks"
-    }
+    "A": "#evolvedmekanism:alloys/exoversal",
+    "C": "#c:circuits/multiversal",
+    "I": "#c:ingots/netherite",
+    "P": "#minecraft:planks"
   },
   "pattern": [
     "ACA",

@@ -2,15 +2,9 @@
   "type": "mekanism:mek_data",
   "category": "misc",
   "key": {
-    "#": {
-      "item": "evolvedmekanism:multiversal_energy_cube"
-    },
-    "E": {
-      "item": "mekanism:energy_tablet"
-    },
-    "P": {
-      "item": "evolvedmekanism:dense_induction_cell"
-    }
+    "#": "evolvedmekanism:multiversal_energy_cube",
+    "E": "mekanism:energy_tablet",
+    "P": "evolvedmekanism:dense_induction_cell"
   },
   "pattern": [
     "EPE",

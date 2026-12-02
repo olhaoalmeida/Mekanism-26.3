@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:coins/dark_steel"
+    "ingredient": "#c:coins/dark_steel"
   },
   "output": {
     "amount": 30,

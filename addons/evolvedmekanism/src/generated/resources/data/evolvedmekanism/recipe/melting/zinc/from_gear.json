@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:gears/zinc"
+    "ingredient": "#c:gears/zinc"
   },
   "output": {
     "amount": 360,

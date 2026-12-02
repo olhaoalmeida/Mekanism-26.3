@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:dusts/chorium"
+    "ingredient": "#c:dusts/chorium"
   },
   "output": {
     "amount": 90,

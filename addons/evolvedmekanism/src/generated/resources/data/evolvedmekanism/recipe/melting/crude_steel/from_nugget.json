@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:nuggets/crude_steel"
+    "ingredient": "#c:nuggets/crude_steel"
   },
   "output": {
     "amount": 10,

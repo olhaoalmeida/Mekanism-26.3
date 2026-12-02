@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:energy_cube/quantum"
+        "recipes": "evolvedmekanism:energy_cube/quantum"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

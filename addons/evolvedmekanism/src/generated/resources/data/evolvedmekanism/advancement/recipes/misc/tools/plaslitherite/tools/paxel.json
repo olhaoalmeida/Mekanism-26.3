@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:tools/plaslitherite/tools/paxel"
+        "recipes": "evolvedmekanism:tools/plaslitherite/tools/paxel"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

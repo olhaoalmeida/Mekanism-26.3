@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:fluid_tank/multiversal"
+        "recipes": "evolvedmekanism:fluid_tank/multiversal"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

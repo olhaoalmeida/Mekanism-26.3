@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:gems/juperium"
+    "ingredient": "#c:gems/juperium"
   },
   "output": {
     "amount": 90,

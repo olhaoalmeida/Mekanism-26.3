@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:rods/oratchalcum"
+    "ingredient": "#c:rods/oratchalcum"
   },
   "output": {
     "amount": 45,

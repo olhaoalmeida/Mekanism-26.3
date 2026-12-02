@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:ingots/electrum"
+    "ingredient": "#c:ingots/electrum"
   },
   "output": {
     "amount": 90,

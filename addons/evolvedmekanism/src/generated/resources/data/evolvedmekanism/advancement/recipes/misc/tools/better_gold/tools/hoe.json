@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:tools/better_gold/tools/hoe"
+        "recipes": "evolvedmekanism:tools/better_gold/tools/hoe"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

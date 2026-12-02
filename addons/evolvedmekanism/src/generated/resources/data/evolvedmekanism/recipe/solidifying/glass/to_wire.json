@@ -12,15 +12,15 @@
   "duration": 30,
   "extra_input": {
     "amount": 45,
-    "fluid": "mekanism:oxygen"
+    "ingredient": "mekanism:oxygen"
   },
   "fluid_input": {
     "amount": 45,
-    "tag": "c:molten_glass"
+    "ingredient": "#c:molten_glass"
   },
   "item_input": {
     "count": 1,
-    "item": "evolvedmekanism:mold_wire"
+    "ingredient": "evolvedmekanism:mold_wire"
   },
   "output": {
     "count": 1,

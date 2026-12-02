@@ -2,15 +2,9 @@
   "type": "mekanism:mek_data",
   "category": "misc",
   "key": {
-    "A": {
-      "tag": "evolvedmekanism:alloys/creative"
-    },
-    "O": {
-      "tag": "c:ingots/osmium"
-    },
-    "P": {
-      "item": "evolvedmekanism:multiversal_chemical_tank"
-    }
+    "A": "#evolvedmekanism:alloys/creative",
+    "O": "#c:ingots/osmium",
+    "P": "evolvedmekanism:multiversal_chemical_tank"
   },
   "pattern": [
     "AOA",

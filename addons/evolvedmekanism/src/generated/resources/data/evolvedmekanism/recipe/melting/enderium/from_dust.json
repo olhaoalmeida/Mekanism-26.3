@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:dusts/enderium"
+    "ingredient": "#c:dusts/enderium"
   },
   "output": {
     "amount": 90,

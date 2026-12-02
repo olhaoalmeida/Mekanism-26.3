@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:ingots/calorite"
+    "ingredient": "#c:ingots/calorite"
   },
   "output": {
     "amount": 90,

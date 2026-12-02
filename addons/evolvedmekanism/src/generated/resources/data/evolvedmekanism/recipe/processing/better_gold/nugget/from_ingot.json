@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "c:ingots/better_gold"
-    }
+    "#c:ingots/better_gold"
   ],
   "result": {
     "count": 9,

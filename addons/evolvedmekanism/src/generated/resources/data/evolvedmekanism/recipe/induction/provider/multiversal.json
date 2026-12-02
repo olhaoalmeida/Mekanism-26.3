@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "#": {
-      "item": "evolvedmekanism:multiversal_energy_cube"
-    },
-    "C": {
-      "tag": "c:circuits/multiversal"
-    },
-    "P": {
-      "item": "evolvedmekanism:dense_induction_provider"
-    }
+    "#": "evolvedmekanism:multiversal_energy_cube",
+    "C": "#c:circuits/multiversal",
+    "P": "evolvedmekanism:dense_induction_provider"
   },
   "pattern": [
     "CPC",

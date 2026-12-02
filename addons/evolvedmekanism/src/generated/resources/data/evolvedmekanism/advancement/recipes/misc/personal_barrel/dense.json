@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:personal_barrel/dense"
+        "recipes": "evolvedmekanism:personal_barrel/dense"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:wires/stellar_alloy"
+    "ingredient": "#c:wires/stellar_alloy"
   },
   "output": {
     "amount": 45,

@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:storage_blocks/skyjade"
+    "ingredient": "#c:storage_blocks/skyjade"
   },
   "output": {
     "amount": 810,

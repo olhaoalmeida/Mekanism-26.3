@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:gems/pulsating_alloy"
+    "ingredient": "#c:gems/pulsating_alloy"
   },
   "output": {
     "amount": 90,

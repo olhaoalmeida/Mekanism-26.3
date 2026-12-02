@@ -2,18 +2,10 @@
   "type": "mekanism:mek_data",
   "category": "misc",
   "key": {
-    "A": {
-      "tag": "c:circuits/multiversal"
-    },
-    "C": {
-      "tag": "c:glass_blocks/cheap"
-    },
-    "P": {
-      "item": "evolvedmekanism:dense_personal_chest"
-    },
-    "_": {
-      "tag": "c:ingots/steel"
-    }
+    "A": "#c:circuits/multiversal",
+    "C": "#c:glass_blocks/cheap",
+    "P": "evolvedmekanism:dense_personal_chest",
+    "_": "#c:ingots/steel"
   },
   "pattern": [
     "_C_",

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:transmitter/pressurized_tube/multiversal"
+        "recipes": "evolvedmekanism:transmitter/pressurized_tube/multiversal"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

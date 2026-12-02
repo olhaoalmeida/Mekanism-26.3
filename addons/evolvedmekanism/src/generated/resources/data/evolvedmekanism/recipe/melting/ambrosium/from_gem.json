@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:gems/ambrosium"
+    "ingredient": "#c:gems/ambrosium"
   },
   "output": {
     "amount": 90,

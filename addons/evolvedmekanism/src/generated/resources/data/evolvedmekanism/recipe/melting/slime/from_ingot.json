@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:ingots/slime"
+    "ingredient": "#c:ingots/slime"
   },
   "output": {
     "amount": 90,

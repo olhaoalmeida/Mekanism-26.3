@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:transmitter/thermodynamic_conductor/dense"
+        "recipes": "evolvedmekanism:transmitter/thermodynamic_conductor/dense"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

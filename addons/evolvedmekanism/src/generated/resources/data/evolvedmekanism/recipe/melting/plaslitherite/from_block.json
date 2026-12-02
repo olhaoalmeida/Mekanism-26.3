@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:storage_blocks/plaslitherite"
+    "ingredient": "#c:storage_blocks/plaslitherite"
   },
   "output": {
     "amount": 810,

@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "A": {
-      "tag": "evolvedmekanism:alloys/singular"
-    },
-    "P": {
-      "item": "evolvedmekanism:quantum_logistical_transporter"
-    }
+    "A": "#evolvedmekanism:alloys/singular",
+    "P": "evolvedmekanism:quantum_logistical_transporter"
   },
   "pattern": [
     "PPP",

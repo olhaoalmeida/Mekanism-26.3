@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:plates/crystalline_alloy"
+    "ingredient": "#c:plates/crystalline_alloy"
   },
   "output": {
     "amount": 90,

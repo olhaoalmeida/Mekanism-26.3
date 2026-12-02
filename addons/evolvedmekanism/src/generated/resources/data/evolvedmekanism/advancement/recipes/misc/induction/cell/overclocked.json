@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:induction/cell/overclocked"
+        "recipes": "evolvedmekanism:induction/cell/overclocked"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

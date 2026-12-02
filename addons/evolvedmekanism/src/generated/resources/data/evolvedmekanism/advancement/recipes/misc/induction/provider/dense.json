@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:induction/provider/dense"
+        "recipes": "evolvedmekanism:induction/provider/dense"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:rods/radium"
+    "ingredient": "#c:rods/radium"
   },
   "output": {
     "amount": 45,

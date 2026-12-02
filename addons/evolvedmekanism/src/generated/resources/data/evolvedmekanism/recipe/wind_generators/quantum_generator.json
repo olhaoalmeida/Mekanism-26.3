@@ -8,18 +8,10 @@
   "type": "mekanism:mek_data",
   "category": "misc",
   "key": {
-    "A": {
-      "tag": "evolvedmekanism:alloys/subatomic"
-    },
-    "C": {
-      "tag": "c:circuits/quantum"
-    },
-    "I": {
-      "tag": "c:ingots/tin"
-    },
-    "P": {
-      "item": "evolvedmekanism:overclocked_wind_generator"
-    }
+    "A": "#evolvedmekanism:alloys/subatomic",
+    "C": "#c:circuits/quantum",
+    "I": "#c:ingots/tin",
+    "P": "evolvedmekanism:overclocked_wind_generator"
   },
   "pattern": [
     "ACA",

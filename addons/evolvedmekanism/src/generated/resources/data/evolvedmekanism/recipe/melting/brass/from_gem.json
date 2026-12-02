@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:gems/brass"
+    "ingredient": "#c:gems/brass"
   },
   "output": {
     "amount": 90,

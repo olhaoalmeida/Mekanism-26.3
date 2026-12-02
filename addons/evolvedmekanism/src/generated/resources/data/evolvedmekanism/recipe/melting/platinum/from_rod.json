@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:rods/platinum"
+    "ingredient": "#c:rods/platinum"
   },
   "output": {
     "amount": 45,

@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:rods/coal"
+    "ingredient": "#c:rods/coal"
   },
   "output": {
     "amount": 45,

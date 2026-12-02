@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:dusts/quartz"
+    "ingredient": "#c:dusts/quartz"
   },
   "output": {
     "amount": 90,

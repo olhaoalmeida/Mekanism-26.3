@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:nuggets/queens_slime"
+    "ingredient": "#c:nuggets/queens_slime"
   },
   "output": {
     "amount": 10,

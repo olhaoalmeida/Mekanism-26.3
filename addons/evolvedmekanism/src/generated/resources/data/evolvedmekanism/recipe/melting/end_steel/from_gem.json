@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:gems/end_steel"
+    "ingredient": "#c:gems/end_steel"
   },
   "output": {
     "amount": 90,

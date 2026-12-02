@@ -2,11 +2,11 @@
   "type": "evolvedmekanism:apt",
   "chemical_input": {
     "amount": 900,
-    "chemical": "mekanism:spent_nuclear_waste"
+    "ingredient": "mekanism:spent_nuclear_waste"
   },
   "item_input": {
     "count": 1,
-    "tag": "c:storage_blocks/gold"
+    "ingredient": "#c:storage_blocks/gold"
   },
   "output": {
     "count": 1,

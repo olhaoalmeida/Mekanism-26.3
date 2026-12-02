@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:nuggets/soul"
+    "ingredient": "#c:nuggets/soul"
   },
   "output": {
     "amount": 10,

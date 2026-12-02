@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:ingots/redstone_ingot"
+    "ingredient": "#c:ingots/redstone_ingot"
   },
   "output": {
     "amount": 90,

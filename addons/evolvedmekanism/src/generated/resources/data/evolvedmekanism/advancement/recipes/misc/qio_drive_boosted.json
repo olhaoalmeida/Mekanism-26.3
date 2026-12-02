@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:qio_drive_boosted"
+        "recipes": "evolvedmekanism:qio_drive_boosted"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "#": {
-      "tag": "c:nuggets/plaslitherite"
-    },
-    "P": {
-      "item": "evolvedmekanism:nugget_plaslitherite"
-    }
+    "#": "#c:nuggets/plaslitherite",
+    "P": "evolvedmekanism:nugget_plaslitherite"
   },
   "pattern": [
     "###",

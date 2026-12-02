@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:rods/diamond"
+    "ingredient": "#c:rods/diamond"
   },
   "output": {
     "amount": 45,

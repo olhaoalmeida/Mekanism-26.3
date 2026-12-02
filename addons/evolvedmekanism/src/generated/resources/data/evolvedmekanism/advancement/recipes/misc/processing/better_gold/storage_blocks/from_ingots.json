@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:processing/better_gold/storage_blocks/from_ingots"
+        "recipes": "evolvedmekanism:processing/better_gold/storage_blocks/from_ingots"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

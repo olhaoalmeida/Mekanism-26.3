@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:personal_chest/elite"
+        "recipes": "evolvedmekanism:personal_chest/elite"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

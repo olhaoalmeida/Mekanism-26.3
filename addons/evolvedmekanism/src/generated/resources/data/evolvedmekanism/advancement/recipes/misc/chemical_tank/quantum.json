@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:chemical_tank/quantum"
+        "recipes": "evolvedmekanism:chemical_tank/quantum"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

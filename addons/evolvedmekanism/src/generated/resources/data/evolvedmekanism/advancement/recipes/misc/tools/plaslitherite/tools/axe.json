@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:tools/plaslitherite/tools/axe"
+        "recipes": "evolvedmekanism:tools/plaslitherite/tools/axe"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

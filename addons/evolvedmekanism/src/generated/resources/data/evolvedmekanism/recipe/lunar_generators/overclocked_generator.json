@@ -8,18 +8,10 @@
   "type": "mekanism:mek_data",
   "category": "misc",
   "key": {
-    "A": {
-      "tag": "evolvedmekanism:alloys/hypercharged"
-    },
-    "C": {
-      "tag": "c:circuits/overclocked"
-    },
-    "I": {
-      "tag": "c:ingots/uranium"
-    },
-    "P": {
-      "item": "evolvedmekanism:ultimate_lunar_generator"
-    }
+    "A": "#evolvedmekanism:alloys/hypercharged",
+    "C": "#c:circuits/overclocked",
+    "I": "#c:ingots/uranium",
+    "P": "evolvedmekanism:ultimate_lunar_generator"
   },
   "pattern": [
     "ACA",

@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:nuggets/lithium"
+    "ingredient": "#c:nuggets/lithium"
   },
   "output": {
     "amount": 10,

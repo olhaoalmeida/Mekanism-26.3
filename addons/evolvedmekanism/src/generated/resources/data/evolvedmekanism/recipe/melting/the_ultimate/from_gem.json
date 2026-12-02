@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:gems/the_ultimate"
+    "ingredient": "#c:gems/the_ultimate"
   },
   "output": {
     "amount": 90,

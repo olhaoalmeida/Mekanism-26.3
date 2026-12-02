@@ -2,15 +2,15 @@
   "type": "evolvedmekanism:chemixing",
   "chemical_input": {
     "amount": 100,
-    "chemical": "mekanism:lithium"
+    "ingredient": "mekanism:lithium"
   },
   "extra_input": {
     "count": 3,
-    "item": "mekanism:hdpe_pellet"
+    "ingredient": "mekanism:hdpe_pellet"
   },
   "main_input": {
     "count": 1,
-    "tag": "c:ingots/netherite"
+    "ingredient": "#c:ingots/netherite"
   },
   "output": {
     "count": 1,

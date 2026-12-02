@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:storage_blocks/constantan"
+    "ingredient": "#c:storage_blocks/constantan"
   },
   "output": {
     "amount": 810,

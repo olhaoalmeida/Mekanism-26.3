@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:transmitter/thermodynamic_conductor/quantum"
+        "recipes": "evolvedmekanism:transmitter/thermodynamic_conductor/quantum"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

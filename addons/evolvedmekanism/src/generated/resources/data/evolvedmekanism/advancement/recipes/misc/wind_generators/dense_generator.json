@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:wind_generators/dense_generator"
+        "recipes": "evolvedmekanism:wind_generators/dense_generator"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

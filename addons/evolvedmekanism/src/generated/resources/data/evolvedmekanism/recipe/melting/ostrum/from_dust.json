@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:dusts/ostrum"
+    "ingredient": "#c:dusts/ostrum"
   },
   "output": {
     "amount": 90,

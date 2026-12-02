@@ -2,7 +2,7 @@
   "type": "mekanism:crushing",
   "input": {
     "count": 1,
-    "tag": "c:ingots/refined_redstone"
+    "ingredient": "#c:ingots/refined_redstone"
   },
   "output": {
     "count": 1,

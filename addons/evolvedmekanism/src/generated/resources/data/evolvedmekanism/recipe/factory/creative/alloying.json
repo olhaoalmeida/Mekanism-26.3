@@ -2,18 +2,10 @@
   "type": "mekanism:mek_data",
   "category": "misc",
   "key": {
-    "A": {
-      "tag": "evolvedmekanism:alloys/creative"
-    },
-    "C": {
-      "tag": "c:circuits/creative"
-    },
-    "I": {
-      "item": "minecraft:nether_star"
-    },
-    "P": {
-      "item": "evolvedmekanism:multiversal_alloying_factory"
-    }
+    "A": "#evolvedmekanism:alloys/creative",
+    "C": "#c:circuits/creative",
+    "I": "minecraft:nether_star",
+    "P": "evolvedmekanism:multiversal_alloying_factory"
   },
   "pattern": [
     "ACA",

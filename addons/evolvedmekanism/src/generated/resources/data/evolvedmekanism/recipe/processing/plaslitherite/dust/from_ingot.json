@@ -2,7 +2,7 @@
   "type": "mekanism:crushing",
   "input": {
     "count": 1,
-    "tag": "c:ingots/plaslitherite"
+    "ingredient": "#c:ingots/plaslitherite"
   },
   "output": {
     "count": 1,

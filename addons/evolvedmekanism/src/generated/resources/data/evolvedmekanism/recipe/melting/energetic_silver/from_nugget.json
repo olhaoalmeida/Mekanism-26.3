@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:nuggets/energetic_silver"
+    "ingredient": "#c:nuggets/energetic_silver"
   },
   "output": {
     "amount": 10,

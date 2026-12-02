@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:wires/magnesium"
+    "ingredient": "#c:wires/magnesium"
   },
   "output": {
     "amount": 45,

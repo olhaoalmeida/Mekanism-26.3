@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "c:ingots/refined_redstone"
-    }
+    "#c:ingots/refined_redstone"
   ],
   "result": {
     "count": 9,

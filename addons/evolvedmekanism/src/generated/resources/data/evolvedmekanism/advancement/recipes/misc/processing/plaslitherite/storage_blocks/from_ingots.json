@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:processing/plaslitherite/storage_blocks/from_ingots"
+        "recipes": "evolvedmekanism:processing/plaslitherite/storage_blocks/from_ingots"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

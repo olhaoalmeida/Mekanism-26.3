@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "#": {
-      "tag": "c:ingots/refined_redstone"
-    },
-    "P": {
-      "item": "evolvedmekanism:ingot_refined_redstone"
-    }
+    "#": "#c:ingots/refined_redstone",
+    "P": "evolvedmekanism:ingot_refined_redstone"
   },
   "pattern": [
     "###",

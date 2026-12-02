@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "A": {
-      "tag": "evolvedmekanism:alloys/exoversal"
-    },
-    "C": {
-      "tag": "c:circuits/dense"
-    }
+    "A": "#evolvedmekanism:alloys/exoversal",
+    "C": "#c:circuits/dense"
   },
   "pattern": [
     " A ",

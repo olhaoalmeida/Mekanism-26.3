@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:dusts/inferium"
+    "ingredient": "#c:dusts/inferium"
   },
   "output": {
     "amount": 90,

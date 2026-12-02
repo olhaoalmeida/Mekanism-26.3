@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:factory/quantum/crushing"
+        "recipes": "evolvedmekanism:factory/quantum/crushing"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

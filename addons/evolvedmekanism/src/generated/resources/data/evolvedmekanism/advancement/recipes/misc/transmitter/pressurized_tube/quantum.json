@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:transmitter/pressurized_tube/quantum"
+        "recipes": "evolvedmekanism:transmitter/pressurized_tube/quantum"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:wires/draconium"
+    "ingredient": "#c:wires/draconium"
   },
   "output": {
     "amount": 45,

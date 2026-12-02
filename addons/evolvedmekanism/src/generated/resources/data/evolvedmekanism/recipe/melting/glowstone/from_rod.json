@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:rods/glowstone"
+    "ingredient": "#c:rods/glowstone"
   },
   "output": {
     "amount": 45,

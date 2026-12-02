@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "A": {
-      "tag": "evolvedmekanism:alloys/singular"
-    },
-    "C": {
-      "tag": "c:circuits/quantum"
-    }
+    "A": "#evolvedmekanism:alloys/singular",
+    "C": "#c:circuits/quantum"
   },
   "pattern": [
     " A ",

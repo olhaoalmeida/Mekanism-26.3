@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:dusts/blaze"
+    "ingredient": "#c:dusts/blaze"
   },
   "output": {
     "amount": 90,

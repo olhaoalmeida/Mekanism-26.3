@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:wires/refined_redstone"
+    "ingredient": "#c:wires/refined_redstone"
   },
   "output": {
     "amount": 45,

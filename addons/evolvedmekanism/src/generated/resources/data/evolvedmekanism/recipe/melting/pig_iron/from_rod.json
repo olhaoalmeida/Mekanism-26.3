@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:rods/pig_iron"
+    "ingredient": "#c:rods/pig_iron"
   },
   "output": {
     "amount": 45,

@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:coins/electrolyte"
+    "ingredient": "#c:coins/electrolyte"
   },
   "output": {
     "amount": 30,

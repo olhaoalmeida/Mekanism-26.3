@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:factory/multiversal/enriching"
+        "recipes": "evolvedmekanism:factory/multiversal/enriching"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

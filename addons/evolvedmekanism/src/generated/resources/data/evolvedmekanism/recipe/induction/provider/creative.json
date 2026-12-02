@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "#": {
-      "item": "mekanism:creative_energy_cube"
-    },
-    "C": {
-      "tag": "c:circuits/creative"
-    },
-    "P": {
-      "item": "evolvedmekanism:multiversal_induction_provider"
-    }
+    "#": "mekanism:creative_energy_cube",
+    "C": "#c:circuits/creative",
+    "P": "evolvedmekanism:multiversal_induction_provider"
   },
   "pattern": [
     "CPC",

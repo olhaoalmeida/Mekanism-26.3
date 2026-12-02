@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:tools/plaslitherite/armor/boots"
+        "recipes": "evolvedmekanism:tools/plaslitherite/armor/boots"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

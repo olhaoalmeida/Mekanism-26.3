@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:factory/basic/alloying"
+        "recipes": "evolvedmekanism:factory/basic/alloying"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:wires/gravitite"
+    "ingredient": "#c:wires/gravitite"
   },
   "output": {
     "amount": 45,

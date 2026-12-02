@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:coins/tungsten"
+    "ingredient": "#c:coins/tungsten"
   },
   "output": {
     "amount": 30,

@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:nuggets/lumium"
+    "ingredient": "#c:nuggets/lumium"
   },
   "output": {
     "amount": 10,

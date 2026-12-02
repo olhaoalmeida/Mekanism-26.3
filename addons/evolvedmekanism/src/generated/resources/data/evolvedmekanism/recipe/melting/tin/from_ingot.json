@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:ingots/tin"
+    "ingredient": "#c:ingots/tin"
   },
   "output": {
     "amount": 90,

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:transmitter/universal_cable/dense"
+        "recipes": "evolvedmekanism:transmitter/universal_cable/dense"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

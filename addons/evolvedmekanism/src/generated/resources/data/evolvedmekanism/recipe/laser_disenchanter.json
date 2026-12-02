@@ -2,24 +2,12 @@
   "type": "mekanism:mek_data",
   "category": "misc",
   "key": {
-    "1": {
-      "tag": "c:gems/noctis_rozuli"
-    },
-    "2": {
-      "item": "mekanism:laser_tractor_beam"
-    },
-    "3": {
-      "tag": "c:circuits/overclocked"
-    },
-    "4": {
-      "item": "mekanism:laser"
-    },
-    "5": {
-      "tag": "c:ingots/refined_redstone"
-    },
-    "6": {
-      "item": "mekanism:basic_chemical_tank"
-    }
+    "1": "#c:gems/noctis_rozuli",
+    "2": "mekanism:laser_tractor_beam",
+    "3": "#c:circuits/overclocked",
+    "4": "mekanism:laser",
+    "5": "#c:ingots/refined_redstone",
+    "6": "mekanism:basic_chemical_tank"
   },
   "pattern": [
     "121",

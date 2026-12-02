@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:gears/slime"
+    "ingredient": "#c:gears/slime"
   },
   "output": {
     "amount": 360,

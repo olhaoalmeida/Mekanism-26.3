@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:portable_hazmat_suit"
+        "recipes": "evolvedmekanism:portable_hazmat_suit"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

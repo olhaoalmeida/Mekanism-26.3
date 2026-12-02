@@ -8,18 +8,10 @@
   "type": "mekanismtools:paxel",
   "category": "misc",
   "key": {
-    "A": {
-      "item": "evolvedmekanism:noctis_rozuli_axe"
-    },
-    "P": {
-      "item": "evolvedmekanism:noctis_rozuli_pickaxe"
-    },
-    "R": {
-      "tag": "c:rods/wooden"
-    },
-    "S": {
-      "item": "evolvedmekanism:noctis_rozuli_shovel"
-    }
+    "A": "evolvedmekanism:noctis_rozuli_axe",
+    "P": "evolvedmekanism:noctis_rozuli_pickaxe",
+    "R": "#c:rods/wooden",
+    "S": "evolvedmekanism:noctis_rozuli_shovel"
   },
   "pattern": [
     "APS",

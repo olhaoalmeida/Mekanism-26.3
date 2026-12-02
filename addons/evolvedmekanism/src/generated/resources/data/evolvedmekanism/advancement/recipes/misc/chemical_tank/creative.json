@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:chemical_tank/creative"
+        "recipes": "evolvedmekanism:chemical_tank/creative"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

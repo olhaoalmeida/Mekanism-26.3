@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:rods/clay"
+    "ingredient": "#c:rods/clay"
   },
   "output": {
     "amount": 45,

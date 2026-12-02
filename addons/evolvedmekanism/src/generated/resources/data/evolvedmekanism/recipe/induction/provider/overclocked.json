@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "#": {
-      "item": "evolvedmekanism:overclocked_energy_cube"
-    },
-    "C": {
-      "tag": "c:circuits/overclocked"
-    },
-    "P": {
-      "item": "mekanism:ultimate_induction_provider"
-    }
+    "#": "evolvedmekanism:overclocked_energy_cube",
+    "C": "#c:circuits/overclocked",
+    "P": "mekanism:ultimate_induction_provider"
   },
   "pattern": [
     "CPC",

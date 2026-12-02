@@ -2,12 +2,12 @@
   "type": "mekanism:nucleosynthesizing",
   "chemical_input": {
     "amount": 25,
-    "chemical": "mekanism:antimatter"
+    "ingredient": "mekanism:antimatter"
   },
   "duration": 1000,
   "item_input": {
     "count": 1,
-    "tag": "evolvedmekanism:alloys/hypercharged"
+    "ingredient": "#evolvedmekanism:alloys/hypercharged"
   },
   "output": {
     "count": 1,

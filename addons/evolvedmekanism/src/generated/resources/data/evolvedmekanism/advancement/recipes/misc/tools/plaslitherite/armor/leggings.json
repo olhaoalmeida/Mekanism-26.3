@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:tools/plaslitherite/armor/leggings"
+        "recipes": "evolvedmekanism:tools/plaslitherite/armor/leggings"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

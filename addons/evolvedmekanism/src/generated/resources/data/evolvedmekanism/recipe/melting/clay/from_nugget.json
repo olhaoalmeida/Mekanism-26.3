@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:nuggets/clay"
+    "ingredient": "#c:nuggets/clay"
   },
   "output": {
     "amount": 10,

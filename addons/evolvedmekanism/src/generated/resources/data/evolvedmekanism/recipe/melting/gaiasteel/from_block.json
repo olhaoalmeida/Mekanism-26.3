@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:storage_blocks/gaiasteel"
+    "ingredient": "#c:storage_blocks/gaiasteel"
   },
   "output": {
     "amount": 810,

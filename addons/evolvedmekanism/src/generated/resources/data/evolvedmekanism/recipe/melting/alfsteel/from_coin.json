@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:coins/alfsteel"
+    "ingredient": "#c:coins/alfsteel"
   },
   "output": {
     "amount": 30,

@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:storage_blocks/debris"
+    "ingredient": "#c:storage_blocks/debris"
   },
   "output": {
     "amount": 810,

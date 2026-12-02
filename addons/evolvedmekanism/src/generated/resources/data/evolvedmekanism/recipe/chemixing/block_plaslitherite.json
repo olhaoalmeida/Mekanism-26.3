@@ -2,15 +2,15 @@
   "type": "evolvedmekanism:chemixing",
   "chemical_input": {
     "amount": 900,
-    "chemical": "mekanism:lithium"
+    "ingredient": "mekanism:lithium"
   },
   "extra_input": {
     "count": 3,
-    "item": "mekanism:hdpe_sheet"
+    "ingredient": "mekanism:hdpe_sheet"
   },
   "main_input": {
     "count": 1,
-    "tag": "c:storage_blocks/netherite"
+    "ingredient": "#c:storage_blocks/netherite"
   },
   "output": {
     "count": 1,

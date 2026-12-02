@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:wind_generators/advanced_generator"
+        "recipes": "evolvedmekanism:wind_generators/advanced_generator"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

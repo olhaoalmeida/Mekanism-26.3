@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:rods/electrum"
+    "ingredient": "#c:rods/electrum"
   },
   "output": {
     "amount": 45,

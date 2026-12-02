@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:personal_barrel/creative"
+        "recipes": "evolvedmekanism:personal_barrel/creative"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

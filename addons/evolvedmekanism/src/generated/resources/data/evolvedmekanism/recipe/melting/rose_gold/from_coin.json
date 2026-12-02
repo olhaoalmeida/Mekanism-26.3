@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:coins/rose_gold"
+    "ingredient": "#c:coins/rose_gold"
   },
   "output": {
     "amount": 30,

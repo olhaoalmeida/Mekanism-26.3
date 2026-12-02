@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:max_tier_installer"
+        "recipes": "evolvedmekanism:max_tier_installer"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

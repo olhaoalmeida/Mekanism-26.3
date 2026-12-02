@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:plates/invar"
+    "ingredient": "#c:plates/invar"
   },
   "output": {
     "amount": 90,

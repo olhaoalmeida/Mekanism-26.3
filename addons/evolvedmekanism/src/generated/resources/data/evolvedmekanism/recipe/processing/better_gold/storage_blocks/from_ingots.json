@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "#": {
-      "tag": "c:ingots/better_gold"
-    },
-    "P": {
-      "item": "evolvedmekanism:ingot_better_gold"
-    }
+    "#": "#c:ingots/better_gold",
+    "P": "evolvedmekanism:ingot_better_gold"
   },
   "pattern": [
     "###",

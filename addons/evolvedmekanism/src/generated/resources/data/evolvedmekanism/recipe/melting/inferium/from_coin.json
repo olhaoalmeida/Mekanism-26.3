@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:coins/inferium"
+    "ingredient": "#c:coins/inferium"
   },
   "output": {
     "amount": 30,

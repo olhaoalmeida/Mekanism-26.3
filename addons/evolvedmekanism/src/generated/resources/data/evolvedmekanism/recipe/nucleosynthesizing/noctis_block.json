@@ -2,12 +2,12 @@
   "type": "mekanism:nucleosynthesizing",
   "chemical_input": {
     "amount": 2,
-    "chemical": "mekanism:antimatter"
+    "ingredient": "mekanism:antimatter"
   },
   "duration": 500,
   "item_input": {
     "count": 1,
-    "item": "minecraft:pink_wool"
+    "ingredient": "minecraft:pink_wool"
   },
   "output": {
     "count": 1,

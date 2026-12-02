@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:gems/tertium"
+    "ingredient": "#c:gems/tertium"
   },
   "output": {
     "amount": 90,

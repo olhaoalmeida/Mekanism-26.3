@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:wires/obsidian"
+    "ingredient": "#c:wires/obsidian"
   },
   "output": {
     "amount": 45,

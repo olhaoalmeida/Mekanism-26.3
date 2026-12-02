@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:plates/gravitite"
+    "ingredient": "#c:plates/gravitite"
   },
   "output": {
     "amount": 90,

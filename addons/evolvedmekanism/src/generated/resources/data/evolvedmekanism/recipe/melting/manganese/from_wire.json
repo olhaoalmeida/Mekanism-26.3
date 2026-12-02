@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:wires/manganese"
+    "ingredient": "#c:wires/manganese"
   },
   "output": {
     "amount": 45,

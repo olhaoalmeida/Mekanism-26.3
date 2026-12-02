@@ -12,15 +12,9 @@
   "type": "mekanism:mek_data",
   "category": "misc",
   "key": {
-    "A": {
-      "tag": "mekanism:alloys/infused"
-    },
-    "C": {
-      "tag": "c:gems/noctis_rozuli"
-    },
-    "P": {
-      "item": "evolvedmekanism:lunar_generator"
-    }
+    "A": "#mekanism:alloys/infused",
+    "C": "#c:gems/noctis_rozuli",
+    "P": "evolvedmekanism:lunar_generator"
   },
   "pattern": [
     "PAP",

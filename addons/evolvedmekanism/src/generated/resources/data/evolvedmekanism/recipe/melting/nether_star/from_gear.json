@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:gears/nether_star"
+    "ingredient": "#c:gears/nether_star"
   },
   "output": {
     "amount": 360,

@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:gears/amethyst"
+    "ingredient": "#c:gears/amethyst"
   },
   "output": {
     "amount": 360,

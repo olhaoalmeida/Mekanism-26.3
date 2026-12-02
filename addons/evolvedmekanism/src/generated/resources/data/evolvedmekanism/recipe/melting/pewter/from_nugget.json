@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:nuggets/pewter"
+    "ingredient": "#c:nuggets/pewter"
   },
   "output": {
     "amount": 10,

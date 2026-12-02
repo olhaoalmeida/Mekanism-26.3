@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:chemixer"
+        "recipes": "evolvedmekanism:chemixer"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

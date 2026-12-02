@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:nuggets/imperium"
+    "ingredient": "#c:nuggets/imperium"
   },
   "output": {
     "amount": 10,

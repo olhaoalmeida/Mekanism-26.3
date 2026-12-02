@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:dusts/lithium"
+    "ingredient": "#c:dusts/lithium"
   },
   "output": {
     "amount": 90,

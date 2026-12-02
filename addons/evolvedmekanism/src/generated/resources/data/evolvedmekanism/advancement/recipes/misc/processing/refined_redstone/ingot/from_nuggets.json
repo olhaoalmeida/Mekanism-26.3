@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:processing/refined_redstone/ingot/from_nuggets"
+        "recipes": "evolvedmekanism:processing/refined_redstone/ingot/from_nuggets"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

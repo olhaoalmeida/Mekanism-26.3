@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:wires/chorium"
+    "ingredient": "#c:wires/chorium"
   },
   "output": {
     "amount": 45,

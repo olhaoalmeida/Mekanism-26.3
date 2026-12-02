@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:rods/conductive_alloy"
+    "ingredient": "#c:rods/conductive_alloy"
   },
   "output": {
     "amount": 45,

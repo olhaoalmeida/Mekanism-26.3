@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "#": {
-      "tag": "evolvedmekanism:alloys/exoversal"
-    },
-    "P": {
-      "item": "evolvedmekanism:alloy_exoversal"
-    }
+    "#": "#evolvedmekanism:alloys/exoversal",
+    "P": "evolvedmekanism:alloy_exoversal"
   },
   "pattern": [
     "###",

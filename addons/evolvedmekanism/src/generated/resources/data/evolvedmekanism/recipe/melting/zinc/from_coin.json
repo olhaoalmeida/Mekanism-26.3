@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:coins/zinc"
+    "ingredient": "#c:coins/zinc"
   },
   "output": {
     "amount": 30,

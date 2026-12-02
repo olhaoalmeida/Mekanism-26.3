@@ -2,15 +2,9 @@
   "type": "mekanism:mek_data",
   "category": "misc",
   "key": {
-    "A": {
-      "tag": "evolvedmekanism:alloys/subatomic"
-    },
-    "I": {
-      "tag": "c:ingots/iron"
-    },
-    "P": {
-      "item": "evolvedmekanism:overclocked_fluid_tank"
-    }
+    "A": "#evolvedmekanism:alloys/subatomic",
+    "I": "#c:ingots/iron",
+    "P": "evolvedmekanism:overclocked_fluid_tank"
   },
   "pattern": [
     "AIA",

@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:tools/noctis_rozuli/armor/chestplate"
+        "recipes": "evolvedmekanism:tools/noctis_rozuli/armor/chestplate"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

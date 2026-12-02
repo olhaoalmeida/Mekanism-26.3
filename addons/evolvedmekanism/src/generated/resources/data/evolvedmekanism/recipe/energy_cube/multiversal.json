@@ -2,18 +2,10 @@
   "type": "mekanism:mek_data",
   "category": "misc",
   "key": {
-    "A": {
-      "tag": "evolvedmekanism:alloys/exoversal"
-    },
-    "E": {
-      "item": "mekanism:energy_tablet"
-    },
-    "I": {
-      "tag": "c:gems/diamond"
-    },
-    "P": {
-      "item": "evolvedmekanism:dense_energy_cube"
-    }
+    "A": "#evolvedmekanism:alloys/exoversal",
+    "E": "mekanism:energy_tablet",
+    "I": "#c:gems/diamond",
+    "P": "evolvedmekanism:dense_energy_cube"
   },
   "pattern": [
     "AEA",

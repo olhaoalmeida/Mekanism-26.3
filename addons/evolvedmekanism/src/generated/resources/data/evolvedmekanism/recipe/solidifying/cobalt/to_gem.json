@@ -12,15 +12,15 @@
   "duration": 60,
   "extra_input": {
     "amount": 90,
-    "fluid": "mekanism:oxygen"
+    "ingredient": "mekanism:oxygen"
   },
   "fluid_input": {
     "amount": 90,
-    "tag": "c:molten_cobalt"
+    "ingredient": "#c:molten_cobalt"
   },
   "item_input": {
     "count": 1,
-    "item": "evolvedmekanism:mold_gem"
+    "ingredient": "evolvedmekanism:mold_gem"
   },
   "output": {
     "count": 1,

@@ -10,36 +10,16 @@
   "cookingtime": 200,
   "experience": 0.1,
   "ingredient": [
-    {
-      "item": "evolvedmekanism:better_gold_helmet"
-    },
-    {
-      "item": "evolvedmekanism:better_gold_chestplate"
-    },
-    {
-      "item": "evolvedmekanism:better_gold_leggings"
-    },
-    {
-      "item": "evolvedmekanism:better_gold_boots"
-    },
-    {
-      "item": "evolvedmekanism:better_gold_sword"
-    },
-    {
-      "item": "evolvedmekanism:better_gold_pickaxe"
-    },
-    {
-      "item": "evolvedmekanism:better_gold_axe"
-    },
-    {
-      "item": "evolvedmekanism:better_gold_shovel"
-    },
-    {
-      "item": "evolvedmekanism:better_gold_hoe"
-    },
-    {
-      "item": "evolvedmekanism:better_gold_paxel"
-    }
+    "evolvedmekanism:better_gold_helmet",
+    "evolvedmekanism:better_gold_chestplate",
+    "evolvedmekanism:better_gold_leggings",
+    "evolvedmekanism:better_gold_boots",
+    "evolvedmekanism:better_gold_sword",
+    "evolvedmekanism:better_gold_pickaxe",
+    "evolvedmekanism:better_gold_axe",
+    "evolvedmekanism:better_gold_shovel",
+    "evolvedmekanism:better_gold_hoe",
+    "evolvedmekanism:better_gold_paxel"
   ],
   "result": {
     "count": 1,

@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:gems/skyjade"
+    "ingredient": "#c:gems/skyjade"
   },
   "output": {
     "amount": 90,

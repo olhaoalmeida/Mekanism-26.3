@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:tier_installer/overclocked"
+        "recipes": "evolvedmekanism:tier_installer/overclocked"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

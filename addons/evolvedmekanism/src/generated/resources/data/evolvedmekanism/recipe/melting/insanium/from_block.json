@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:storage_blocks/insanium"
+    "ingredient": "#c:storage_blocks/insanium"
   },
   "output": {
     "amount": 810,

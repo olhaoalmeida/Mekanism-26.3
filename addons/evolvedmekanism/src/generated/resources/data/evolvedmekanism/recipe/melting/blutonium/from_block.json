@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:storage_blocks/blutonium"
+    "ingredient": "#c:storage_blocks/blutonium"
   },
   "output": {
     "amount": 810,

@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:dusts/melodic_alloy"
+    "ingredient": "#c:dusts/melodic_alloy"
   },
   "output": {
     "amount": 90,

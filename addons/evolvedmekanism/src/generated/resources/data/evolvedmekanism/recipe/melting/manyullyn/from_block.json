@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:storage_blocks/manyullyn"
+    "ingredient": "#c:storage_blocks/manyullyn"
   },
   "output": {
     "amount": 810,

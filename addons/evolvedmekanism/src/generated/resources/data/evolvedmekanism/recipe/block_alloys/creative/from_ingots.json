@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "#": {
-      "tag": "evolvedmekanism:alloys/creative"
-    },
-    "P": {
-      "item": "evolvedmekanism:alloy_creative"
-    }
+    "#": "#evolvedmekanism:alloys/creative",
+    "P": "evolvedmekanism:alloy_creative"
   },
   "pattern": [
     "###",

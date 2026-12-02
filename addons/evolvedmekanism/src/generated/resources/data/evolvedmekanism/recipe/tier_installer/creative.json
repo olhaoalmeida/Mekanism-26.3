@@ -2,18 +2,10 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "A": {
-      "tag": "evolvedmekanism:alloys/creative"
-    },
-    "C": {
-      "tag": "c:circuits/creative"
-    },
-    "I": {
-      "item": "minecraft:nether_star"
-    },
-    "P": {
-      "tag": "minecraft:planks"
-    }
+    "A": "#evolvedmekanism:alloys/creative",
+    "C": "#c:circuits/creative",
+    "I": "minecraft:nether_star",
+    "P": "#minecraft:planks"
   },
   "pattern": [
     "ACA",

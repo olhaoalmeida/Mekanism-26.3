@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:gems/blutonium"
+    "ingredient": "#c:gems/blutonium"
   },
   "output": {
     "amount": 90,

@@ -2,7 +2,7 @@
   "type": "mekanism:chemical_conversion",
   "input": {
     "count": 1,
-    "tag": "c:dusts/better_gold"
+    "ingredient": "#c:dusts/better_gold"
   },
   "output": {
     "amount": 10,

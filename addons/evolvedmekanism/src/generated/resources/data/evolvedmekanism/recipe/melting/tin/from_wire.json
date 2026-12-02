@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:wires/tin"
+    "ingredient": "#c:wires/tin"
   },
   "output": {
     "amount": 45,

@@ -22,7 +22,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:molds/storage_block"
+        "recipes": "evolvedmekanism:molds/storage_block"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:transmitter/pressurized_tube/overclocked"
+        "recipes": "evolvedmekanism:transmitter/pressurized_tube/overclocked"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:nuggets/oratchalcum"
+    "ingredient": "#c:nuggets/oratchalcum"
   },
   "output": {
     "amount": 10,

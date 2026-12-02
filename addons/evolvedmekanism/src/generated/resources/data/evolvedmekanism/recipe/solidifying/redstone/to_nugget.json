@@ -12,15 +12,15 @@
   "duration": 6,
   "extra_input": {
     "amount": 10,
-    "fluid": "mekanism:oxygen"
+    "ingredient": "mekanism:oxygen"
   },
   "fluid_input": {
     "amount": 10,
-    "tag": "c:molten_redstone"
+    "ingredient": "#c:molten_redstone"
   },
   "item_input": {
     "count": 1,
-    "item": "evolvedmekanism:mold_nugget"
+    "ingredient": "evolvedmekanism:mold_nugget"
   },
   "output": {
     "count": 1,

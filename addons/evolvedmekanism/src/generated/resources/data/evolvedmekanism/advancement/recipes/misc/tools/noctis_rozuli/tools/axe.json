@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:tools/noctis_rozuli/tools/axe"
+        "recipes": "evolvedmekanism:tools/noctis_rozuli/tools/axe"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

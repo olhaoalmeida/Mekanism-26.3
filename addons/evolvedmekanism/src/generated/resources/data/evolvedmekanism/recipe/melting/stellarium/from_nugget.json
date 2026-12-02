@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:nuggets/stellarium"
+    "ingredient": "#c:nuggets/stellarium"
   },
   "output": {
     "amount": 10,

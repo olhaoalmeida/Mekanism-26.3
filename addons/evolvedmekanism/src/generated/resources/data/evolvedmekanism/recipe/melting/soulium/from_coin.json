@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:coins/soulium"
+    "ingredient": "#c:coins/soulium"
   },
   "output": {
     "amount": 30,

@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:tools/noctis_rozuli/tools/pickaxe"
+        "recipes": "evolvedmekanism:tools/noctis_rozuli/tools/pickaxe"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

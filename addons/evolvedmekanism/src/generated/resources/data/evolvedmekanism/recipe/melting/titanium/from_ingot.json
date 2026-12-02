@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:ingots/titanium"
+    "ingredient": "#c:ingots/titanium"
   },
   "output": {
     "amount": 90,

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:factory/multiversal/sawing"
+        "recipes": "evolvedmekanism:factory/multiversal/sawing"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

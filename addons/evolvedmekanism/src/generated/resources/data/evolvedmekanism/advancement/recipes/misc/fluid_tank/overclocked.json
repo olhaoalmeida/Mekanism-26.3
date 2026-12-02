@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:fluid_tank/overclocked"
+        "recipes": "evolvedmekanism:fluid_tank/overclocked"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

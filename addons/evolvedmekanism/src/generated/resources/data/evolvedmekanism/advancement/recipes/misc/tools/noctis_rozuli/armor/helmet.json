@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:tools/noctis_rozuli/armor/helmet"
+        "recipes": "evolvedmekanism:tools/noctis_rozuli/armor/helmet"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

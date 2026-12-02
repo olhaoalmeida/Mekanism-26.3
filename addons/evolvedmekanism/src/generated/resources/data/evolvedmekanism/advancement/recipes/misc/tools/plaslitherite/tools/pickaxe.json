@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:tools/plaslitherite/tools/pickaxe"
+        "recipes": "evolvedmekanism:tools/plaslitherite/tools/pickaxe"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

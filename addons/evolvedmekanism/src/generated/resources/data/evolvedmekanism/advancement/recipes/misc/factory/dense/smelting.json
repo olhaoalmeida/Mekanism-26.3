@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:factory/dense/smelting"
+        "recipes": "evolvedmekanism:factory/dense/smelting"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

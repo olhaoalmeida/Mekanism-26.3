@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:storage_blocks/neutronium"
+    "ingredient": "#c:storage_blocks/neutronium"
   },
   "output": {
     "amount": 810,

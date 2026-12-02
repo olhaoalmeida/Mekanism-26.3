@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "#": {
-      "item": "evolvedmekanism:dense_energy_cube"
-    },
-    "C": {
-      "tag": "c:circuits/dense"
-    },
-    "P": {
-      "item": "evolvedmekanism:quantum_induction_provider"
-    }
+    "#": "evolvedmekanism:dense_energy_cube",
+    "C": "#c:circuits/dense",
+    "P": "evolvedmekanism:quantum_induction_provider"
   },
   "pattern": [
     "CPC",

@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:tools/refined_redstone/shield"
+        "recipes": "evolvedmekanism:tools/refined_redstone/shield"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

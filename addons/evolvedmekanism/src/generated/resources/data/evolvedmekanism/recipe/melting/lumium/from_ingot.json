@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:ingots/lumium"
+    "ingredient": "#c:ingots/lumium"
   },
   "output": {
     "amount": 90,

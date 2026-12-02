@@ -2,18 +2,10 @@
   "type": "mekanism:mek_data",
   "category": "misc",
   "key": {
-    "A": {
-      "tag": "mekanism:alloys/reinforced"
-    },
-    "C": {
-      "tag": "c:circuits/elite"
-    },
-    "I": {
-      "tag": "c:ingots/gold"
-    },
-    "P": {
-      "item": "evolvedmekanism:advanced_alloying_factory"
-    }
+    "A": "#mekanism:alloys/reinforced",
+    "C": "#c:circuits/elite",
+    "I": "#c:ingots/gold",
+    "P": "evolvedmekanism:advanced_alloying_factory"
   },
   "pattern": [
     "ACA",

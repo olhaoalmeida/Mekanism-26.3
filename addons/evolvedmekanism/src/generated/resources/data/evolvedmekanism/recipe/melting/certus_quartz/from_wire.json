@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:wires/certus_quartz"
+    "ingredient": "#c:wires/certus_quartz"
   },
   "output": {
     "amount": 45,

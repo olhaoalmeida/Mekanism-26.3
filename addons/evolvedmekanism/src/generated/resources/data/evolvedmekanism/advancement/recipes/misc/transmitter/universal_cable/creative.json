@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:transmitter/universal_cable/creative"
+        "recipes": "evolvedmekanism:transmitter/universal_cable/creative"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

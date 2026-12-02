@@ -2,18 +2,10 @@
   "type": "mekanism:mek_data",
   "category": "misc",
   "key": {
-    "A": {
-      "tag": "evolvedmekanism:alloys/creative"
-    },
-    "E": {
-      "item": "mekanism:energy_tablet"
-    },
-    "I": {
-      "tag": "c:gems/diamond"
-    },
-    "P": {
-      "item": "evolvedmekanism:multiversal_energy_cube"
-    }
+    "A": "#evolvedmekanism:alloys/creative",
+    "E": "mekanism:energy_tablet",
+    "I": "#c:gems/diamond",
+    "P": "evolvedmekanism:multiversal_energy_cube"
   },
   "pattern": [
     "AEA",

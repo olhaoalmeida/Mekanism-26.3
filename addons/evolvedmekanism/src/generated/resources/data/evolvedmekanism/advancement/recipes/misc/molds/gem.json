@@ -22,7 +22,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:molds/gem"
+        "recipes": "evolvedmekanism:molds/gem"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:ingots/gaiasteel"
+    "ingredient": "#c:ingots/gaiasteel"
   },
   "output": {
     "amount": 90,

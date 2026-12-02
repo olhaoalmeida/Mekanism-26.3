@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:supercharging_element"
+        "recipes": "evolvedmekanism:supercharging_element"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

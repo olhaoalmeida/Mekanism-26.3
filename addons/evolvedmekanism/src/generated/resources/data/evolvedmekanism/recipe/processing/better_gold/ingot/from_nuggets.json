@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "#": {
-      "tag": "c:nuggets/better_gold"
-    },
-    "P": {
-      "item": "evolvedmekanism:nugget_better_gold"
-    }
+    "#": "#c:nuggets/better_gold",
+    "P": "evolvedmekanism:nugget_better_gold"
   },
   "pattern": [
     "###",

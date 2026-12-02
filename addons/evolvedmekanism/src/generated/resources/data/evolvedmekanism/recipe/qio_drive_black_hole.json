@@ -2,15 +2,9 @@
   "type": "mekanism:mek_data",
   "category": "misc",
   "key": {
-    "#": {
-      "tag": "c:nuggets/plaslitherite"
-    },
-    "I": {
-      "tag": "c:ingots/lead"
-    },
-    "P": {
-      "item": "evolvedmekanism:qio_drive_hypra_solidified"
-    }
+    "#": "#c:nuggets/plaslitherite",
+    "I": "#c:ingots/lead",
+    "P": "evolvedmekanism:qio_drive_hypra_solidified"
   },
   "pattern": [
     "IPI",

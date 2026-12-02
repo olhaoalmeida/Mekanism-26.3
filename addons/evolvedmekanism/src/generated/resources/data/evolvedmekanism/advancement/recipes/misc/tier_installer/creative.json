@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:tier_installer/creative"
+        "recipes": "evolvedmekanism:tier_installer/creative"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

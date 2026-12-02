@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:ingots/black_iron"
+    "ingredient": "#c:ingots/black_iron"
   },
   "output": {
     "amount": 90,

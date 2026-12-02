@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:coins/desh"
+    "ingredient": "#c:coins/desh"
   },
   "output": {
     "amount": 30,

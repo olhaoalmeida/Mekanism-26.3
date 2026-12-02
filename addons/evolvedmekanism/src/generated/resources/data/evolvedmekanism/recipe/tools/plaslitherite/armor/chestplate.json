@@ -8,9 +8,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "I": {
-      "tag": "c:ingots/plaslitherite"
-    }
+    "I": "#c:ingots/plaslitherite"
   },
   "pattern": [
     "I I",

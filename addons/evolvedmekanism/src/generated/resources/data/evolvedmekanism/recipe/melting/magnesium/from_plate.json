@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:plates/magnesium"
+    "ingredient": "#c:plates/magnesium"
   },
   "output": {
     "amount": 90,

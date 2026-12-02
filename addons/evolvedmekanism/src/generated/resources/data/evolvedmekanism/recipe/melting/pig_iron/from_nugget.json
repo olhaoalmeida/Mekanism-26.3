@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:nuggets/pig_iron"
+    "ingredient": "#c:nuggets/pig_iron"
   },
   "output": {
     "amount": 10,

@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:rods/chorium"
+    "ingredient": "#c:rods/chorium"
   },
   "output": {
     "amount": 45,

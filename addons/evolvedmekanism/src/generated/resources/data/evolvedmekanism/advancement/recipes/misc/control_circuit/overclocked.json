@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:control_circuit/overclocked"
+        "recipes": "evolvedmekanism:control_circuit/overclocked"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:coins/hellforged"
+    "ingredient": "#c:coins/hellforged"
   },
   "output": {
     "amount": 30,

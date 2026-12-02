@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "A": {
-      "tag": "evolvedmekanism:alloys/creative"
-    },
-    "P": {
-      "item": "evolvedmekanism:multiversal_mechanical_pipe"
-    }
+    "A": "#evolvedmekanism:alloys/creative",
+    "P": "evolvedmekanism:multiversal_mechanical_pipe"
   },
   "pattern": [
     "PPP",

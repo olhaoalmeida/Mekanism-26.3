@@ -2,7 +2,7 @@
   "type": "mekanism:enriching",
   "input": {
     "count": 1,
-    "tag": "c:dusts/better_gold"
+    "ingredient": "#c:dusts/better_gold"
   },
   "output": {
     "count": 1,

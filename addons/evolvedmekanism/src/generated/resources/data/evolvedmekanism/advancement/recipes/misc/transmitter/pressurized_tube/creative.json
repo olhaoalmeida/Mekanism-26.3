@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:transmitter/pressurized_tube/creative"
+        "recipes": "evolvedmekanism:transmitter/pressurized_tube/creative"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

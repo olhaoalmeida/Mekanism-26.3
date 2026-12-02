@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:coins/copper"
+    "ingredient": "#c:coins/copper"
   },
   "output": {
     "amount": 30,

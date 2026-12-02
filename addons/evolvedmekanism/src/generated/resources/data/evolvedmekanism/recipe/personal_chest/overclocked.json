@@ -2,18 +2,10 @@
   "type": "mekanism:mek_data",
   "category": "misc",
   "key": {
-    "A": {
-      "tag": "c:circuits/overclocked"
-    },
-    "C": {
-      "tag": "c:glass_blocks/cheap"
-    },
-    "P": {
-      "item": "evolvedmekanism:ultimate_personal_chest"
-    },
-    "_": {
-      "tag": "c:ingots/steel"
-    }
+    "A": "#c:circuits/overclocked",
+    "C": "#c:glass_blocks/cheap",
+    "P": "evolvedmekanism:ultimate_personal_chest",
+    "_": "#c:ingots/steel"
   },
   "pattern": [
     "_C_",

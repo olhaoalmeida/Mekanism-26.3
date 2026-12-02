@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:coins/lithium"
+    "ingredient": "#c:coins/lithium"
   },
   "output": {
     "amount": 30,

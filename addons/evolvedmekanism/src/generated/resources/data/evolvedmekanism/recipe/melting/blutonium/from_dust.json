@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:dusts/blutonium"
+    "ingredient": "#c:dusts/blutonium"
   },
   "output": {
     "amount": 90,

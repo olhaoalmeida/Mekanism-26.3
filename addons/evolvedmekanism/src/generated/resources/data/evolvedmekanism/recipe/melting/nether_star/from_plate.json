@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:plates/nether_star"
+    "ingredient": "#c:plates/nether_star"
   },
   "output": {
     "amount": 90,

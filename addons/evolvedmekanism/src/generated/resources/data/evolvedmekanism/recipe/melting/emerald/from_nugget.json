@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:nuggets/emerald"
+    "ingredient": "#c:nuggets/emerald"
   },
   "output": {
     "amount": 10,

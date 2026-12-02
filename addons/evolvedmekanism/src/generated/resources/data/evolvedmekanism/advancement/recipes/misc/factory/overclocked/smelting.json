@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:factory/overclocked/smelting"
+        "recipes": "evolvedmekanism:factory/overclocked/smelting"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

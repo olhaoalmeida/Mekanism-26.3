@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:gears/inferium"
+    "ingredient": "#c:gears/inferium"
   },
   "output": {
     "amount": 360,

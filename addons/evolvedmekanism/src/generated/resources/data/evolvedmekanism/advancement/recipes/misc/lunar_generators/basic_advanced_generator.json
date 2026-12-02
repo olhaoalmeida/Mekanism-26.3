@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:lunar_generators/basic_advanced_generator"
+        "recipes": "evolvedmekanism:lunar_generators/basic_advanced_generator"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

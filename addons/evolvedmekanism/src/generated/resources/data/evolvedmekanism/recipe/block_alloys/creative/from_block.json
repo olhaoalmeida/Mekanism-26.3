@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "evolvedmekanism:block_alloy_creative"
-    }
+    "evolvedmekanism:block_alloy_creative"
   ],
   "result": {
     "count": 9,

@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:ingots/ludicrite"
+    "ingredient": "#c:ingots/ludicrite"
   },
   "output": {
     "amount": 90,

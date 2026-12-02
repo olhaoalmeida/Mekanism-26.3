@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:coins/electrum"
+    "ingredient": "#c:coins/electrum"
   },
   "output": {
     "amount": 30,

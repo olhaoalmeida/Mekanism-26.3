@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:coins/sentrite"
+    "ingredient": "#c:coins/sentrite"
   },
   "output": {
     "amount": 30,

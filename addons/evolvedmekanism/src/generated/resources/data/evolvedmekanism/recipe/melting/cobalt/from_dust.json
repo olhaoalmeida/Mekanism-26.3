@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:dusts/cobalt"
+    "ingredient": "#c:dusts/cobalt"
   },
   "output": {
     "amount": 90,

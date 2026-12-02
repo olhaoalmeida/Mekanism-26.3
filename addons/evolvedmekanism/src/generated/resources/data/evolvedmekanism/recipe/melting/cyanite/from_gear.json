@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:gears/cyanite"
+    "ingredient": "#c:gears/cyanite"
   },
   "output": {
     "amount": 360,

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:laser_disenchanter"
+        "recipes": "evolvedmekanism:laser_disenchanter"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

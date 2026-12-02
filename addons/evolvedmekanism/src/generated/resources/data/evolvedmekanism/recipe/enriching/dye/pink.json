@@ -2,7 +2,7 @@
   "type": "mekanism:enriching",
   "input": {
     "count": 1,
-    "item": "evolvedmekanism:noctis_rozuli"
+    "ingredient": "evolvedmekanism:noctis_rozuli"
   },
   "output": {
     "count": 2,

@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:tools/better_gold/armor/chestplate"
+        "recipes": "evolvedmekanism:tools/better_gold/armor/chestplate"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

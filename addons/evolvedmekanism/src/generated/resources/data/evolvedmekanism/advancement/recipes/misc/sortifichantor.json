@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:sortifichantor"
+        "recipes": "evolvedmekanism:sortifichantor"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

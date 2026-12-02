@@ -2,15 +2,9 @@
   "type": "mekanism:mek_data",
   "category": "misc",
   "key": {
-    "#": {
-      "item": "mekanism:creative_energy_cube"
-    },
-    "E": {
-      "item": "mekanism:energy_tablet"
-    },
-    "P": {
-      "item": "evolvedmekanism:multiversal_induction_cell"
-    }
+    "#": "mekanism:creative_energy_cube",
+    "E": "mekanism:energy_tablet",
+    "P": "evolvedmekanism:multiversal_induction_cell"
   },
   "pattern": [
     "EPE",

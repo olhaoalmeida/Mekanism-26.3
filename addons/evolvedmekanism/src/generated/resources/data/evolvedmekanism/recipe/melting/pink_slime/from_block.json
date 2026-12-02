@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:storage_blocks/pink_slime"
+    "ingredient": "#c:storage_blocks/pink_slime"
   },
   "output": {
     "amount": 810,

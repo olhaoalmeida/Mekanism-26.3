@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:qio_drive_singularity"
+        "recipes": "evolvedmekanism:qio_drive_singularity"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

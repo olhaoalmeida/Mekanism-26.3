@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:ingots/stellarium"
+    "ingredient": "#c:ingots/stellarium"
   },
   "output": {
     "amount": 90,

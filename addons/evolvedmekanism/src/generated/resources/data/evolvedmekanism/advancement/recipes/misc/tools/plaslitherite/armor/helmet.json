@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:tools/plaslitherite/armor/helmet"
+        "recipes": "evolvedmekanism:tools/plaslitherite/armor/helmet"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

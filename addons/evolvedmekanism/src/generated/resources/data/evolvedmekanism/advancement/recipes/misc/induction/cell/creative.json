@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:induction/cell/creative"
+        "recipes": "evolvedmekanism:induction/cell/creative"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

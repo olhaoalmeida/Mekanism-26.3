@@ -2,11 +2,11 @@
   "type": "mekanism:metallurgic_infusing",
   "chemical_input": {
     "amount": 20,
-    "tag": "evolvedmekanism:plaslitherite"
+    "ingredient": "#evolvedmekanism:plaslitherite"
   },
   "item_input": {
     "count": 1,
-    "tag": "evolvedmekanism:alloys/singular"
+    "ingredient": "#evolvedmekanism:alloys/singular"
   },
   "output": {
     "count": 1,

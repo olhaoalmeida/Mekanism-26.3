@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:factory/dense/injecting"
+        "recipes": "evolvedmekanism:factory/dense/injecting"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:rods/melodium"
+    "ingredient": "#c:rods/melodium"
   },
   "output": {
     "amount": 45,

@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:nuggets/dark_steel"
+    "ingredient": "#c:nuggets/dark_steel"
   },
   "output": {
     "amount": 10,

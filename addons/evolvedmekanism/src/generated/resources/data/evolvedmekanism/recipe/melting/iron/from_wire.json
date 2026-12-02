@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:wires/iron"
+    "ingredient": "#c:wires/iron"
   },
   "output": {
     "amount": 45,

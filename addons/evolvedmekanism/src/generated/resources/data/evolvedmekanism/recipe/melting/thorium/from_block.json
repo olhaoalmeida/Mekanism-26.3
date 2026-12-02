@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:storage_blocks/thorium"
+    "ingredient": "#c:storage_blocks/thorium"
   },
   "output": {
     "amount": 810,

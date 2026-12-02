@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:rods/redstone_alloy"
+    "ingredient": "#c:rods/redstone_alloy"
   },
   "output": {
     "amount": 45,

@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "#": {
-      "tag": "evolvedmekanism:alloys/subatomic"
-    },
-    "P": {
-      "item": "evolvedmekanism:alloy_subatomic"
-    }
+    "#": "#evolvedmekanism:alloys/subatomic",
+    "P": "evolvedmekanism:alloy_subatomic"
   },
   "pattern": [
     "###",

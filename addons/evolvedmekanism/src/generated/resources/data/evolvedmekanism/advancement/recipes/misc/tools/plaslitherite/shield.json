@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:tools/plaslitherite/shield"
+        "recipes": "evolvedmekanism:tools/plaslitherite/shield"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

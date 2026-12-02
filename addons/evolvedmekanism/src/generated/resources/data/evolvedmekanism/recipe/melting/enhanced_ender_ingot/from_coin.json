@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:coins/enhanced_ender_ingot"
+    "ingredient": "#c:coins/enhanced_ender_ingot"
   },
   "output": {
     "amount": 30,

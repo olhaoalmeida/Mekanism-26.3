@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:plates/signalum"
+    "ingredient": "#c:plates/signalum"
   },
   "output": {
     "amount": 90,

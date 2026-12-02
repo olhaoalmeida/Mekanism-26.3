@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:tools/refined_redstone/armor/chestplate"
+        "recipes": "evolvedmekanism:tools/refined_redstone/armor/chestplate"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

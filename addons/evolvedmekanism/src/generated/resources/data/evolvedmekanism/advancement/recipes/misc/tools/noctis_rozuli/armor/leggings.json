@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:tools/noctis_rozuli/armor/leggings"
+        "recipes": "evolvedmekanism:tools/noctis_rozuli/armor/leggings"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

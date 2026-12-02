@@ -2,18 +2,10 @@
   "type": "mekanism:mek_data",
   "category": "misc",
   "key": {
-    "A": {
-      "tag": "evolvedmekanism:alloys/singular"
-    },
-    "C": {
-      "tag": "c:circuits/dense"
-    },
-    "I": {
-      "tag": "c:ingots/bronze"
-    },
-    "P": {
-      "item": "evolvedmekanism:quantum_smelting_factory"
-    }
+    "A": "#evolvedmekanism:alloys/singular",
+    "C": "#c:circuits/dense",
+    "I": "#c:ingots/bronze",
+    "P": "evolvedmekanism:quantum_smelting_factory"
   },
   "pattern": [
     "ACA",

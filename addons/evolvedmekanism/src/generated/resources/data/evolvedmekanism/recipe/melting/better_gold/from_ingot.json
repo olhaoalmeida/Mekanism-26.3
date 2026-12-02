@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:ingots/better_gold"
+    "ingredient": "#c:ingots/better_gold"
   },
   "output": {
     "amount": 90,

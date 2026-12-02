@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:gems/refined_redstone"
+    "ingredient": "#c:gems/refined_redstone"
   },
   "output": {
     "amount": 90,

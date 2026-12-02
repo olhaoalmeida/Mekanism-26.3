@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:storage_blocks/lumium"
+    "ingredient": "#c:storage_blocks/lumium"
   },
   "output": {
     "amount": 810,

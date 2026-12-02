@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:rods/signalum"
+    "ingredient": "#c:rods/signalum"
   },
   "output": {
     "amount": 45,

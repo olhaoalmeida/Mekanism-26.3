@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:tools/refined_redstone/tools/sword"
+        "recipes": "evolvedmekanism:tools/refined_redstone/tools/sword"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

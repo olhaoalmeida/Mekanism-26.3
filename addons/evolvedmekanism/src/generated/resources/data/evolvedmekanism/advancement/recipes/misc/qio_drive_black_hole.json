@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:qio_drive_black_hole"
+        "recipes": "evolvedmekanism:qio_drive_black_hole"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:gems/infused_iron"
+    "ingredient": "#c:gems/infused_iron"
   },
   "output": {
     "amount": 90,

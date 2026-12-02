@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:factory/quantum/compressing"
+        "recipes": "evolvedmekanism:factory/quantum/compressing"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

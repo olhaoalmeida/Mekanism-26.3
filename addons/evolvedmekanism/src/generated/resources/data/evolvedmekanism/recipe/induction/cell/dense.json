@@ -2,15 +2,9 @@
   "type": "mekanism:mek_data",
   "category": "misc",
   "key": {
-    "#": {
-      "item": "evolvedmekanism:dense_energy_cube"
-    },
-    "E": {
-      "item": "mekanism:energy_tablet"
-    },
-    "P": {
-      "item": "evolvedmekanism:quantum_induction_cell"
-    }
+    "#": "evolvedmekanism:dense_energy_cube",
+    "E": "mekanism:energy_tablet",
+    "P": "evolvedmekanism:quantum_induction_cell"
   },
   "pattern": [
     "EPE",

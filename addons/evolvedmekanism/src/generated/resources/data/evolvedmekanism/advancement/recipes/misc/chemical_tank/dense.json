@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:chemical_tank/dense"
+        "recipes": "evolvedmekanism:chemical_tank/dense"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

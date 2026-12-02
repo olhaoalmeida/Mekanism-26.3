@@ -3,9 +3,7 @@
   "category": "misc",
   "cookingtime": 100,
   "experience": 0.3,
-  "ingredient": {
-    "tag": "c:dusts/better_gold"
-  },
+  "ingredient": "#c:dusts/better_gold",
   "result": {
     "count": 1,
     "id": "evolvedmekanism:ingot_better_gold"

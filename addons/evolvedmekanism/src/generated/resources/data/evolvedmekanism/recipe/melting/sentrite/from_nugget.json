@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:nuggets/sentrite"
+    "ingredient": "#c:nuggets/sentrite"
   },
   "output": {
     "amount": 10,

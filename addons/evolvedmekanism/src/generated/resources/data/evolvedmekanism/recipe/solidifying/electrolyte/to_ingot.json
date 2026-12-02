@@ -12,15 +12,15 @@
   "duration": 60,
   "extra_input": {
     "amount": 90,
-    "fluid": "mekanism:oxygen"
+    "ingredient": "mekanism:oxygen"
   },
   "fluid_input": {
     "amount": 90,
-    "tag": "c:molten_electrolyte"
+    "ingredient": "#c:molten_electrolyte"
   },
   "item_input": {
     "count": 1,
-    "item": "evolvedmekanism:mold_ingot"
+    "ingredient": "evolvedmekanism:mold_ingot"
   },
   "output": {
     "count": 1,

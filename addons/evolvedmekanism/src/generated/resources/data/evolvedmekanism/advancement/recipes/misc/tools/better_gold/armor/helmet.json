@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:tools/better_gold/armor/helmet"
+        "recipes": "evolvedmekanism:tools/better_gold/armor/helmet"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

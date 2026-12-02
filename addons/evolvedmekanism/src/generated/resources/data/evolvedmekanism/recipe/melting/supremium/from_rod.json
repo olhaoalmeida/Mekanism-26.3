@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:rods/supremium"
+    "ingredient": "#c:rods/supremium"
   },
   "output": {
     "amount": 45,

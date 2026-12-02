@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:transmitter/logistical_transporter/creative"
+        "recipes": "evolvedmekanism:transmitter/logistical_transporter/creative"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

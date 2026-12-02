@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:qio_drive_hypra_solidified"
+        "recipes": "evolvedmekanism:qio_drive_hypra_solidified"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

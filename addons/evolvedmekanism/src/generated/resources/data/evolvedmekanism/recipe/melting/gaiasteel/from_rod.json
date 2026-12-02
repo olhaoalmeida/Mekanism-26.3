@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:rods/gaiasteel"
+    "ingredient": "#c:rods/gaiasteel"
   },
   "output": {
     "amount": 45,

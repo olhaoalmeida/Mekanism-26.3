@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:plates/osmium"
+    "ingredient": "#c:plates/osmium"
   },
   "output": {
     "amount": 90,

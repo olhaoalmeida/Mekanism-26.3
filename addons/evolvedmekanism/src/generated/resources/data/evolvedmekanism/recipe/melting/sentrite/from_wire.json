@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:wires/sentrite"
+    "ingredient": "#c:wires/sentrite"
   },
   "output": {
     "amount": 45,

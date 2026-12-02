@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "A": {
-      "tag": "c:storage_blocks/alloys/singular"
-    },
-    "I": {
-      "tag": "c:ingots/refined_redstone"
-    },
-    "X": {
-      "item": "mekanism:superheating_element"
-    }
+    "A": "#c:storage_blocks/alloys/singular",
+    "I": "#c:ingots/refined_redstone",
+    "X": "mekanism:superheating_element"
   },
   "pattern": [
     "AIA",

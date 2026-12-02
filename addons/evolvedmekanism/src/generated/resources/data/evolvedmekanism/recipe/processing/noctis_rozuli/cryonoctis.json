@@ -2,11 +2,11 @@
   "type": "mekanism:dissolution",
   "chemical_input": {
     "amount": 1,
-    "chemical": "evolvedmekanism:nitrogen"
+    "ingredient": "evolvedmekanism:nitrogen"
   },
   "item_input": {
     "count": 1,
-    "tag": "c:gems/noctis_rozuli"
+    "ingredient": "#c:gems/noctis_rozuli"
   },
   "output": {
     "amount": 1000,

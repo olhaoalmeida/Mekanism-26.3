@@ -2,7 +2,7 @@
   "type": "mekanism:pigment_extracting",
   "input": {
     "count": 1,
-    "item": "evolvedmekanism:noctis_rozuli"
+    "ingredient": "evolvedmekanism:noctis_rozuli"
   },
   "output": {
     "amount": 768,

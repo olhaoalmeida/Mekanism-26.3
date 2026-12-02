@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "c:ingots/plaslitherite"
-    }
+    "#c:ingots/plaslitherite"
   ],
   "result": {
     "count": 9,

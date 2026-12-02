@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:tools/plaslitherite/tools/sword"
+        "recipes": "evolvedmekanism:tools/plaslitherite/tools/sword"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

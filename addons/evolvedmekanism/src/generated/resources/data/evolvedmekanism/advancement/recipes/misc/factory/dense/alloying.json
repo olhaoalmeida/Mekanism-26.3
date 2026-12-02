@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:factory/dense/alloying"
+        "recipes": "evolvedmekanism:factory/dense/alloying"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

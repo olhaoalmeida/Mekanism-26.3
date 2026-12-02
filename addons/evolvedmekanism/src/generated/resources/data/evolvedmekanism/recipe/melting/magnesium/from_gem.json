@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:gems/magnesium"
+    "ingredient": "#c:gems/magnesium"
   },
   "output": {
     "amount": 90,

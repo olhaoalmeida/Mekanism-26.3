@@ -8,18 +8,10 @@
   "type": "mekanismtools:paxel",
   "category": "misc",
   "key": {
-    "A": {
-      "item": "evolvedmekanism:better_gold_axe"
-    },
-    "P": {
-      "item": "evolvedmekanism:better_gold_pickaxe"
-    },
-    "R": {
-      "tag": "c:rods/wooden"
-    },
-    "S": {
-      "item": "evolvedmekanism:better_gold_shovel"
-    }
+    "A": "evolvedmekanism:better_gold_axe",
+    "P": "evolvedmekanism:better_gold_pickaxe",
+    "R": "#c:rods/wooden",
+    "S": "evolvedmekanism:better_gold_shovel"
   },
   "pattern": [
     "APS",

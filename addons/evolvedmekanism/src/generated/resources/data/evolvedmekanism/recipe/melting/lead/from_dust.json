@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:dusts/lead"
+    "ingredient": "#c:dusts/lead"
   },
   "output": {
     "amount": 90,

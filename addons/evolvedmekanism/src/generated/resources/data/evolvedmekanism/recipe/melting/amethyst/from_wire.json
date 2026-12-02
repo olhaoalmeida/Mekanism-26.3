@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:wires/amethyst"
+    "ingredient": "#c:wires/amethyst"
   },
   "output": {
     "amount": 45,

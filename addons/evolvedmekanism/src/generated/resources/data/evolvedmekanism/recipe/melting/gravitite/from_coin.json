@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:coins/gravitite"
+    "ingredient": "#c:coins/gravitite"
   },
   "output": {
     "amount": 30,

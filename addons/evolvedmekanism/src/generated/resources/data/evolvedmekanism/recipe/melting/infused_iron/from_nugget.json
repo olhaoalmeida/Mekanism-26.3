@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:nuggets/infused_iron"
+    "ingredient": "#c:nuggets/infused_iron"
   },
   "output": {
     "amount": 10,

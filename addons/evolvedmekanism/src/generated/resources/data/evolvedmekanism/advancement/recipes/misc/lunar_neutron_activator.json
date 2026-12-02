@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:lunar_neutron_activator"
+        "recipes": "evolvedmekanism:lunar_neutron_activator"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

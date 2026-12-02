@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:gems/radium"
+    "ingredient": "#c:gems/radium"
   },
   "output": {
     "amount": 90,

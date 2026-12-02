@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:tools/better_gold/tools/paxel"
+        "recipes": "evolvedmekanism:tools/better_gold/tools/paxel"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

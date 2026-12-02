@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:nuggets/juperium"
+    "ingredient": "#c:nuggets/juperium"
   },
   "output": {
     "amount": 10,

@@ -2,18 +2,10 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "A": {
-      "tag": "mekanism:alloys/infused"
-    },
-    "C": {
-      "item": "minecraft:blue_ice"
-    },
-    "S": {
-      "item": "minecraft:bucket"
-    },
-    "X": {
-      "item": "mekanism:steel_casing"
-    }
+    "A": "#mekanism:alloys/infused",
+    "C": "minecraft:blue_ice",
+    "S": "minecraft:bucket",
+    "X": "mekanism:steel_casing"
   },
   "pattern": [
     "ACA",

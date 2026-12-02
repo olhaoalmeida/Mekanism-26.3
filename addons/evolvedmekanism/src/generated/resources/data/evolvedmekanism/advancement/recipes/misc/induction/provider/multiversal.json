@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:induction/provider/multiversal"
+        "recipes": "evolvedmekanism:induction/provider/multiversal"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:pink_dye"
+        "recipes": "evolvedmekanism:pink_dye"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

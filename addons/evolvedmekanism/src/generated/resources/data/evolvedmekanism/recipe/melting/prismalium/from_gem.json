@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:gems/prismalium"
+    "ingredient": "#c:gems/prismalium"
   },
   "output": {
     "amount": 90,

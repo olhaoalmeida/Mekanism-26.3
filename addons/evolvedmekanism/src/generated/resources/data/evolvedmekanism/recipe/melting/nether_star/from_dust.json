@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:dusts/nether_star"
+    "ingredient": "#c:dusts/nether_star"
   },
   "output": {
     "amount": 90,

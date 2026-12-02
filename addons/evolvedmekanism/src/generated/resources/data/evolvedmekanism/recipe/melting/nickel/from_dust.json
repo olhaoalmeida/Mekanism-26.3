@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:dusts/nickel"
+    "ingredient": "#c:dusts/nickel"
   },
   "output": {
     "amount": 90,

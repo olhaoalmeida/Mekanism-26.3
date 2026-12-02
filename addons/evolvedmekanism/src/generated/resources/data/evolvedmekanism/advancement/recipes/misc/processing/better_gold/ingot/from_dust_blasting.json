@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:processing/better_gold/ingot/from_dust_blasting"
+        "recipes": "evolvedmekanism:processing/better_gold/ingot/from_dust_blasting"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

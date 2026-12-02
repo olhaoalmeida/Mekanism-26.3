@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:storage_blocks/boron"
+    "ingredient": "#c:storage_blocks/boron"
   },
   "output": {
     "amount": 810,

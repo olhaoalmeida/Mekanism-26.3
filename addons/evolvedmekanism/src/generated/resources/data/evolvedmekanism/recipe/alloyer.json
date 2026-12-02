@@ -2,21 +2,11 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "A": {
-      "tag": "mekanism:alloys/basic"
-    },
-    "C": {
-      "tag": "c:circuits/advanced"
-    },
-    "S": {
-      "item": "mekanism:energized_smelter"
-    },
-    "T": {
-      "item": "mekanism:combiner"
-    },
-    "X": {
-      "item": "mekanism:steel_casing"
-    }
+    "A": "#mekanism:alloys/basic",
+    "C": "#c:circuits/advanced",
+    "S": "mekanism:energized_smelter",
+    "T": "mekanism:combiner",
+    "X": "mekanism:steel_casing"
   },
   "pattern": [
     "ACA",

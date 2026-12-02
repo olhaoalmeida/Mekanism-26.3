@@ -8,18 +8,10 @@
   "type": "mekanismtools:paxel",
   "category": "misc",
   "key": {
-    "A": {
-      "item": "evolvedmekanism:plaslitherite_axe"
-    },
-    "P": {
-      "item": "evolvedmekanism:plaslitherite_pickaxe"
-    },
-    "R": {
-      "tag": "c:rods/wooden"
-    },
-    "S": {
-      "item": "evolvedmekanism:plaslitherite_shovel"
-    }
+    "A": "evolvedmekanism:plaslitherite_axe",
+    "P": "evolvedmekanism:plaslitherite_pickaxe",
+    "R": "#c:rods/wooden",
+    "S": "evolvedmekanism:plaslitherite_shovel"
   },
   "pattern": [
     "APS",

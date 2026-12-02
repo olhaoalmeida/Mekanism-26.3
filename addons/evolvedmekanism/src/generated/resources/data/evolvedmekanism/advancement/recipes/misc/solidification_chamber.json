@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:solidification_chamber"
+        "recipes": "evolvedmekanism:solidification_chamber"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

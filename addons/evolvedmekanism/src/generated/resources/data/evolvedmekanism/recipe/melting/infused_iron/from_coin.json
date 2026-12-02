@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:coins/infused_iron"
+    "ingredient": "#c:coins/infused_iron"
   },
   "output": {
     "amount": 30,

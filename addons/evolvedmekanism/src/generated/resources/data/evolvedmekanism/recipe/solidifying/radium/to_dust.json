@@ -12,15 +12,15 @@
   "duration": 60,
   "extra_input": {
     "amount": 90,
-    "fluid": "mekanism:oxygen"
+    "ingredient": "mekanism:oxygen"
   },
   "fluid_input": {
     "amount": 90,
-    "tag": "c:molten_radium"
+    "ingredient": "#c:molten_radium"
   },
   "item_input": {
     "count": 1,
-    "item": "evolvedmekanism:mold_dust"
+    "ingredient": "evolvedmekanism:mold_dust"
   },
   "output": {
     "count": 1,

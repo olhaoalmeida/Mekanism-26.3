@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:upgrade/lunar"
+        "recipes": "evolvedmekanism:upgrade/lunar"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

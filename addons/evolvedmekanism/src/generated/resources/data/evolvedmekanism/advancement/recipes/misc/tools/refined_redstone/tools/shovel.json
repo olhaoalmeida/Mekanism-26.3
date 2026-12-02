@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:tools/refined_redstone/tools/shovel"
+        "recipes": "evolvedmekanism:tools/refined_redstone/tools/shovel"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:wires/emerald"
+    "ingredient": "#c:wires/emerald"
   },
   "output": {
     "amount": 45,

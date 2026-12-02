@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:transmitter/thermodynamic_conductor/creative"
+        "recipes": "evolvedmekanism:transmitter/thermodynamic_conductor/creative"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

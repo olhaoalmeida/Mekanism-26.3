@@ -2,15 +2,9 @@
   "type": "mekanism:mek_data",
   "category": "misc",
   "key": {
-    "#": {
-      "item": "evolvedmekanism:quantum_energy_cube"
-    },
-    "E": {
-      "item": "mekanism:energy_tablet"
-    },
-    "P": {
-      "item": "evolvedmekanism:overclocked_induction_cell"
-    }
+    "#": "evolvedmekanism:quantum_energy_cube",
+    "E": "mekanism:energy_tablet",
+    "P": "evolvedmekanism:overclocked_induction_cell"
   },
   "pattern": [
     "EPE",

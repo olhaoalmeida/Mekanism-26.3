@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "c:storage_blocks/better_gold"
-    }
+    "#c:storage_blocks/better_gold"
   ],
   "result": {
     "count": 9,

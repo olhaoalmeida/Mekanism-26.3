@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:factory/quantum/alloying"
+        "recipes": "evolvedmekanism:factory/quantum/alloying"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

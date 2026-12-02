@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "A": {
-      "tag": "evolvedmekanism:alloys/exoversal"
-    },
-    "P": {
-      "item": "evolvedmekanism:dense_mechanical_pipe"
-    }
+    "A": "#evolvedmekanism:alloys/exoversal",
+    "P": "evolvedmekanism:dense_mechanical_pipe"
   },
   "pattern": [
     "PPP",

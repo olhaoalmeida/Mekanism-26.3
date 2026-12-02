@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:plates/ouranium"
+    "ingredient": "#c:plates/ouranium"
   },
   "output": {
     "amount": 90,

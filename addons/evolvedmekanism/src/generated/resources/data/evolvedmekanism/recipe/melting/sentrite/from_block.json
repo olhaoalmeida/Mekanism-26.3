@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:storage_blocks/sentrite"
+    "ingredient": "#c:storage_blocks/sentrite"
   },
   "output": {
     "amount": 810,

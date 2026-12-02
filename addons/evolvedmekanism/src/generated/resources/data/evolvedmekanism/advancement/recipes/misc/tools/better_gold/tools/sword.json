@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:tools/better_gold/tools/sword"
+        "recipes": "evolvedmekanism:tools/better_gold/tools/sword"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

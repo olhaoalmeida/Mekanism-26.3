@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:wires/soul"
+    "ingredient": "#c:wires/soul"
   },
   "output": {
     "amount": 45,

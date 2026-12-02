@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "A": {
-      "tag": "evolvedmekanism:alloys/subatomic"
-    },
-    "C": {
-      "tag": "c:circuits/overclocked"
-    }
+    "A": "#evolvedmekanism:alloys/subatomic",
+    "C": "#c:circuits/overclocked"
   },
   "pattern": [
     " A ",

@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:nuggets/black_iron"
+    "ingredient": "#c:nuggets/black_iron"
   },
   "output": {
     "amount": 10,

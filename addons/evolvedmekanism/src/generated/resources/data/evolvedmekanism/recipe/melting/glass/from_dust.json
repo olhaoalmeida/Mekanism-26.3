@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:dusts/glass"
+    "ingredient": "#c:dusts/glass"
   },
   "output": {
     "amount": 90,

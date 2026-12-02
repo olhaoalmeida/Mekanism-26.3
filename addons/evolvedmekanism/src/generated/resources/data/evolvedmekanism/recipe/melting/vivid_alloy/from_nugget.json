@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:nuggets/vivid_alloy"
+    "ingredient": "#c:nuggets/vivid_alloy"
   },
   "output": {
     "amount": 10,

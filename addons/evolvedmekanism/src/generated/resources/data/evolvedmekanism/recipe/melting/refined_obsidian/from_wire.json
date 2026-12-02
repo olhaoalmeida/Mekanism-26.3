@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:wires/refined_obsidian"
+    "ingredient": "#c:wires/refined_obsidian"
   },
   "output": {
     "amount": 45,

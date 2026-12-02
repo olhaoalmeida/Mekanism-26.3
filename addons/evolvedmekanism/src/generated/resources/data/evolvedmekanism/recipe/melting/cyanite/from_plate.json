@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:plates/cyanite"
+    "ingredient": "#c:plates/cyanite"
   },
   "output": {
     "amount": 90,

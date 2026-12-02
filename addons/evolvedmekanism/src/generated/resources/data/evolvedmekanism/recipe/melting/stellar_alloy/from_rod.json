@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:rods/stellar_alloy"
+    "ingredient": "#c:rods/stellar_alloy"
   },
   "output": {
     "amount": 45,

@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:coins/vivid_alloy"
+    "ingredient": "#c:coins/vivid_alloy"
   },
   "output": {
     "amount": 30,

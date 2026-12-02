@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:rods/plutonium"
+    "ingredient": "#c:rods/plutonium"
   },
   "output": {
     "amount": 45,

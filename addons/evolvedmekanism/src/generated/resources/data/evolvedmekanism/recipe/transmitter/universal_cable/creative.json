@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "A": {
-      "tag": "evolvedmekanism:alloys/creative"
-    },
-    "P": {
-      "item": "evolvedmekanism:multiversal_universal_cable"
-    }
+    "A": "#evolvedmekanism:alloys/creative",
+    "P": "evolvedmekanism:multiversal_universal_cable"
   },
   "pattern": [
     "PPP",

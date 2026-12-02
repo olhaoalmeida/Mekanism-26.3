@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:rods/enderium"
+    "ingredient": "#c:rods/enderium"
   },
   "output": {
     "amount": 45,

@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:rods/black_iron"
+    "ingredient": "#c:rods/black_iron"
   },
   "output": {
     "amount": 45,

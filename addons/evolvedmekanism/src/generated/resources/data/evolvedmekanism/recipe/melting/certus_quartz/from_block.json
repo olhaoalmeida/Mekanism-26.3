@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:storage_blocks/certus_quartz"
+    "ingredient": "#c:storage_blocks/certus_quartz"
   },
   "output": {
     "amount": 360,

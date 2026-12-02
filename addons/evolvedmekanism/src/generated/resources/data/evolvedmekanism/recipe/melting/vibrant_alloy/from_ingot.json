@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:ingots/vibrant_alloy"
+    "ingredient": "#c:ingots/vibrant_alloy"
   },
   "output": {
     "amount": 90,

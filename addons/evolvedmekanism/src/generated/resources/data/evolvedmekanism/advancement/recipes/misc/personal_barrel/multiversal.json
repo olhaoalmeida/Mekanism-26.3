@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:personal_barrel/multiversal"
+        "recipes": "evolvedmekanism:personal_barrel/multiversal"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

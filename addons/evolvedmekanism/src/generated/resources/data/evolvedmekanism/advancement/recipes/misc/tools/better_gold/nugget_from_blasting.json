@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:tools/better_gold/nugget_from_blasting"
+        "recipes": "evolvedmekanism:tools/better_gold/nugget_from_blasting"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

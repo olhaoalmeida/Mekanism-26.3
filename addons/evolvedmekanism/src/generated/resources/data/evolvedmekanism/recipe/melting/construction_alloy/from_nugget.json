@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:nuggets/construction_alloy"
+    "ingredient": "#c:nuggets/construction_alloy"
   },
   "output": {
     "amount": 10,

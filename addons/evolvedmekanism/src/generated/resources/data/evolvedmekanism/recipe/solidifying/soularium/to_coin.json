@@ -12,15 +12,15 @@
   "duration": 20,
   "extra_input": {
     "amount": 30,
-    "fluid": "mekanism:oxygen"
+    "ingredient": "mekanism:oxygen"
   },
   "fluid_input": {
     "amount": 30,
-    "tag": "c:molten_soularium"
+    "ingredient": "#c:molten_soularium"
   },
   "item_input": {
     "count": 1,
-    "item": "evolvedmekanism:mold_coin"
+    "ingredient": "evolvedmekanism:mold_coin"
   },
   "output": {
     "count": 1,

@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:plates/pig_iron"
+    "ingredient": "#c:plates/pig_iron"
   },
   "output": {
     "amount": 90,

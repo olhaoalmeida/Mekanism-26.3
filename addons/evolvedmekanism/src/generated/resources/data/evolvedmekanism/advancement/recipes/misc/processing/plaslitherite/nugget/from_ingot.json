@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:processing/plaslitherite/nugget/from_ingot"
+        "recipes": "evolvedmekanism:processing/plaslitherite/nugget/from_ingot"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

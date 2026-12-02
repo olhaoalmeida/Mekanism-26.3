@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:lunar_panel"
+        "recipes": "evolvedmekanism:lunar_panel"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

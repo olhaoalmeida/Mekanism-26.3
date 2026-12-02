@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:gems/lightium"
+    "ingredient": "#c:gems/lightium"
   },
   "output": {
     "amount": 90,

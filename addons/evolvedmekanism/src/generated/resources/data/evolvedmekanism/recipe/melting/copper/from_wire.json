@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:wires/copper"
+    "ingredient": "#c:wires/copper"
   },
   "output": {
     "amount": 45,

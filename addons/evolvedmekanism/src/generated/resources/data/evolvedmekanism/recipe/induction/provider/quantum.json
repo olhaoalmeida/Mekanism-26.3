@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "#": {
-      "item": "evolvedmekanism:quantum_energy_cube"
-    },
-    "C": {
-      "tag": "c:circuits/quantum"
-    },
-    "P": {
-      "item": "evolvedmekanism:overclocked_induction_provider"
-    }
+    "#": "evolvedmekanism:quantum_energy_cube",
+    "C": "#c:circuits/quantum",
+    "P": "evolvedmekanism:overclocked_induction_provider"
   },
   "pattern": [
     "CPC",

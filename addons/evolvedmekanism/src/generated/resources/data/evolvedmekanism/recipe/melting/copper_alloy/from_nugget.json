@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:nuggets/copper_alloy"
+    "ingredient": "#c:nuggets/copper_alloy"
   },
   "output": {
     "amount": 10,

@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:plates/tungsten"
+    "ingredient": "#c:plates/tungsten"
   },
   "output": {
     "amount": 90,

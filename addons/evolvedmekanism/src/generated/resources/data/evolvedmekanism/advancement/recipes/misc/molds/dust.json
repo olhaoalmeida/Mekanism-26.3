@@ -22,7 +22,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:molds/dust"
+        "recipes": "evolvedmekanism:molds/dust"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

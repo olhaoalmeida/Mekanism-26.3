@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:dusts/conductive_alloy"
+    "ingredient": "#c:dusts/conductive_alloy"
   },
   "output": {
     "amount": 90,

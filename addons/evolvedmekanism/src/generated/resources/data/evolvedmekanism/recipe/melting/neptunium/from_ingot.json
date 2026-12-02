@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:ingots/neptunium"
+    "ingredient": "#c:ingots/neptunium"
   },
   "output": {
     "amount": 90,

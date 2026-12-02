@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:dusts/end_steel"
+    "ingredient": "#c:dusts/end_steel"
   },
   "output": {
     "amount": 90,

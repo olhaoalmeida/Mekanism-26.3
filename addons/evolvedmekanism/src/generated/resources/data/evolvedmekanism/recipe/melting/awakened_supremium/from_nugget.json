@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:nuggets/awakened_supremium"
+    "ingredient": "#c:nuggets/awakened_supremium"
   },
   "output": {
     "amount": 10,

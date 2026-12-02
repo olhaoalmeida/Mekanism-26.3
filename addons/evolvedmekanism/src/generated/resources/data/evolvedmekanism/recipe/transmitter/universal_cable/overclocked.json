@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "A": {
-      "tag": "evolvedmekanism:alloys/hypercharged"
-    },
-    "P": {
-      "item": "mekanism:ultimate_universal_cable"
-    }
+    "A": "#evolvedmekanism:alloys/hypercharged",
+    "P": "mekanism:ultimate_universal_cable"
   },
   "pattern": [
     "PPP",

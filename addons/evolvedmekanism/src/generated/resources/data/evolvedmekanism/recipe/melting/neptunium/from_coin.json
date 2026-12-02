@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:coins/neptunium"
+    "ingredient": "#c:coins/neptunium"
   },
   "output": {
     "amount": 30,

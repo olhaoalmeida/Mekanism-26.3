@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:rods/brass"
+    "ingredient": "#c:rods/brass"
   },
   "output": {
     "amount": 45,

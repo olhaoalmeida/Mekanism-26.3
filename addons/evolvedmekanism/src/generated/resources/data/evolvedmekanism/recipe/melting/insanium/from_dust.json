@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:dusts/insanium"
+    "ingredient": "#c:dusts/insanium"
   },
   "output": {
     "amount": 90,

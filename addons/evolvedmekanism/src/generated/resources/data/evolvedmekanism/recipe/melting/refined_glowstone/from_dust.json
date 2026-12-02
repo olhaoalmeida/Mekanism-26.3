@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:dusts/refined_glowstone"
+    "ingredient": "#c:dusts/refined_glowstone"
   },
   "output": {
     "amount": 90,

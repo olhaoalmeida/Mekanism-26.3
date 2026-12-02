@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:storage_blocks/steel"
+    "ingredient": "#c:storage_blocks/steel"
   },
   "output": {
     "amount": 810,

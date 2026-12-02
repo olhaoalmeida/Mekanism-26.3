@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:wires/lithium"
+    "ingredient": "#c:wires/lithium"
   },
   "output": {
     "amount": 45,

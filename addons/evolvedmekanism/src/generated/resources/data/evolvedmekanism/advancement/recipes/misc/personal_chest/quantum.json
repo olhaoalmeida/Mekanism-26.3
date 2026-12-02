@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:personal_chest/quantum"
+        "recipes": "evolvedmekanism:personal_chest/quantum"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

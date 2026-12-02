@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:tools/refined_redstone/armor/boots"
+        "recipes": "evolvedmekanism:tools/refined_redstone/armor/boots"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

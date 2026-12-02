@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:nuggets/stratus"
+    "ingredient": "#c:nuggets/stratus"
   },
   "output": {
     "amount": 10,

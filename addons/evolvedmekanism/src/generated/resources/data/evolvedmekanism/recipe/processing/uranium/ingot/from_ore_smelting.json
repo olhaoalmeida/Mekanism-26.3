@@ -4,21 +4,11 @@
   "cookingtime": 200,
   "experience": 0.6,
   "ingredient": [
-    {
-      "item": "evolvedmekanism:netherrack_uranium_ore"
-    },
-    {
-      "item": "evolvedmekanism:end_stone_uranium_ore"
-    },
-    {
-      "item": "evolvedmekanism:depthrock_uranium_ore"
-    },
-    {
-      "item": "evolvedmekanism:shiverstone_uranium_ore"
-    },
-    {
-      "item": "evolvedmekanism:holystone_uranium_ore"
-    }
+    "evolvedmekanism:netherrack_uranium_ore",
+    "evolvedmekanism:end_stone_uranium_ore",
+    "evolvedmekanism:depthrock_uranium_ore",
+    "evolvedmekanism:shiverstone_uranium_ore",
+    "evolvedmekanism:holystone_uranium_ore"
   ],
   "result": {
     "count": 1,

@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:gears/ambrosium"
+    "ingredient": "#c:gears/ambrosium"
   },
   "output": {
     "amount": 360,

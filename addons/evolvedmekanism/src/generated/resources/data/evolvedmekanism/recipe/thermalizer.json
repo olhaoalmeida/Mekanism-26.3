@@ -2,18 +2,10 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "A": {
-      "tag": "mekanism:alloys/infused"
-    },
-    "C": {
-      "item": "minecraft:lava_bucket"
-    },
-    "S": {
-      "item": "mekanism:resistive_heater"
-    },
-    "X": {
-      "item": "mekanism:steel_casing"
-    }
+    "A": "#mekanism:alloys/infused",
+    "C": "minecraft:lava_bucket",
+    "S": "mekanism:resistive_heater",
+    "X": "mekanism:steel_casing"
   },
   "pattern": [
     "ACA",

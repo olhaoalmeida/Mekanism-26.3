@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "#": {
-      "tag": "c:pellets/antimatter"
-    },
-    "A": {
-      "tag": "evolvedmekanism:alloys/singular"
-    },
-    "G": {
-      "tag": "c:glass_blocks/cheap"
-    }
+    "#": "#c:pellets/antimatter",
+    "A": "#evolvedmekanism:alloys/singular",
+    "G": "#c:glass_blocks/cheap"
   },
   "pattern": [
     " G ",

@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:tools/noctis_rozuli/shield"
+        "recipes": "evolvedmekanism:tools/noctis_rozuli/shield"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

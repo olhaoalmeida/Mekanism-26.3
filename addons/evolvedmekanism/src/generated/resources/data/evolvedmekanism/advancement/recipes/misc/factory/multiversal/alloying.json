@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:factory/multiversal/alloying"
+        "recipes": "evolvedmekanism:factory/multiversal/alloying"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

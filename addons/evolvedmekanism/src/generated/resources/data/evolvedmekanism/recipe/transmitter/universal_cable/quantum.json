@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "A": {
-      "tag": "evolvedmekanism:alloys/subatomic"
-    },
-    "P": {
-      "item": "evolvedmekanism:overclocked_universal_cable"
-    }
+    "A": "#evolvedmekanism:alloys/subatomic",
+    "P": "evolvedmekanism:overclocked_universal_cable"
   },
   "pattern": [
     "PPP",

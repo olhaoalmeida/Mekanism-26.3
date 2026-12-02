@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:solar_generators/quantum_generator"
+        "recipes": "evolvedmekanism:solar_generators/quantum_generator"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

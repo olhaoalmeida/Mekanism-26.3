@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:wires/neutronium"
+    "ingredient": "#c:wires/neutronium"
   },
   "output": {
     "amount": 45,

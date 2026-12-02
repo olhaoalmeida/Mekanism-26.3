@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:transmitter/logistical_transporter/multiversal"
+        "recipes": "evolvedmekanism:transmitter/logistical_transporter/multiversal"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

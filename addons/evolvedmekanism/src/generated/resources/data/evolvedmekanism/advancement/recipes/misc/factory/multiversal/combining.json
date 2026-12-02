@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:factory/multiversal/combining"
+        "recipes": "evolvedmekanism:factory/multiversal/combining"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

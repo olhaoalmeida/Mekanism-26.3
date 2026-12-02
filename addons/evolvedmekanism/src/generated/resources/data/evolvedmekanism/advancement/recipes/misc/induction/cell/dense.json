@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:induction/cell/dense"
+        "recipes": "evolvedmekanism:induction/cell/dense"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

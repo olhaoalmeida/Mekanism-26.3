@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:storage_blocks/magnesium"
+    "ingredient": "#c:storage_blocks/magnesium"
   },
   "output": {
     "amount": 810,

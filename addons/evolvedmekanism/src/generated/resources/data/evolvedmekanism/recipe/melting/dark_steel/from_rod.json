@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:rods/dark_steel"
+    "ingredient": "#c:rods/dark_steel"
   },
   "output": {
     "amount": 45,

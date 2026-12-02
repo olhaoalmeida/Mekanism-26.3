@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:gears/pulsating_alloy"
+    "ingredient": "#c:gears/pulsating_alloy"
   },
   "output": {
     "amount": 360,

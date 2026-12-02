@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:factory/overclocked/sawing"
+        "recipes": "evolvedmekanism:factory/overclocked/sawing"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:transmitter/pressurized_tube/dense"
+        "recipes": "evolvedmekanism:transmitter/pressurized_tube/dense"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

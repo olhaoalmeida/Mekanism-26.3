@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:storage_blocks/nether_star"
+    "ingredient": "#c:storage_blocks/nether_star"
   },
   "output": {
     "amount": 810,

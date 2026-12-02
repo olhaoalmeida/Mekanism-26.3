@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:transmitter/logistical_transporter/dense"
+        "recipes": "evolvedmekanism:transmitter/logistical_transporter/dense"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

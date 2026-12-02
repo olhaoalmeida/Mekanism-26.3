@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:ingots/stratus"
+    "ingredient": "#c:ingots/stratus"
   },
   "output": {
     "amount": 90,

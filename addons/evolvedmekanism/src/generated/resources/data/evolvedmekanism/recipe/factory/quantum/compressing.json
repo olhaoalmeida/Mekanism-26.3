@@ -2,18 +2,10 @@
   "type": "mekanism:mek_data",
   "category": "misc",
   "key": {
-    "A": {
-      "tag": "evolvedmekanism:alloys/subatomic"
-    },
-    "C": {
-      "tag": "c:circuits/quantum"
-    },
-    "I": {
-      "tag": "c:ingots/tin"
-    },
-    "P": {
-      "item": "evolvedmekanism:overclocked_compressing_factory"
-    }
+    "A": "#evolvedmekanism:alloys/subatomic",
+    "C": "#c:circuits/quantum",
+    "I": "#c:ingots/tin",
+    "P": "evolvedmekanism:overclocked_compressing_factory"
   },
   "pattern": [
     "ACA",

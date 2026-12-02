@@ -2,7 +2,7 @@
   "type": "mekanism:enriching",
   "input": {
     "count": 1,
-    "tag": "c:dusts/uranium"
+    "ingredient": "#c:dusts/uranium"
   },
   "output": {
     "count": 1,

@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:coins/ornium"
+    "ingredient": "#c:coins/ornium"
   },
   "output": {
     "amount": 30,

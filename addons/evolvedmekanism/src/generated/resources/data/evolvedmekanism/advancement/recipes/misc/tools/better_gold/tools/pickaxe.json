@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:tools/better_gold/tools/pickaxe"
+        "recipes": "evolvedmekanism:tools/better_gold/tools/pickaxe"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

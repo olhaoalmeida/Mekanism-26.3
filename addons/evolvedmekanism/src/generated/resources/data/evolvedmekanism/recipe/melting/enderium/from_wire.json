@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:wires/enderium"
+    "ingredient": "#c:wires/enderium"
   },
   "output": {
     "amount": 45,

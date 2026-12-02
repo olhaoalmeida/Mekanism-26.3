@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:lunar_generators/generator"
+        "recipes": "evolvedmekanism:lunar_generators/generator"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

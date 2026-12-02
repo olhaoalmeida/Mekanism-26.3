@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:block_alloys/exoversal/from_block"
+        "recipes": "evolvedmekanism:block_alloys/exoversal/from_block"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

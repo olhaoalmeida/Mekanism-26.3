@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:transmitter/mechanical_pipe/creative"
+        "recipes": "evolvedmekanism:transmitter/mechanical_pipe/creative"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

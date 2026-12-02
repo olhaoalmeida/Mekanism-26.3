@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:nuggets/amethyst"
+    "ingredient": "#c:nuggets/amethyst"
   },
   "output": {
     "amount": 10,

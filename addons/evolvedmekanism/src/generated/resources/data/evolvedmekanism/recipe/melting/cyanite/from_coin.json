@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:coins/cyanite"
+    "ingredient": "#c:coins/cyanite"
   },
   "output": {
     "amount": 30,

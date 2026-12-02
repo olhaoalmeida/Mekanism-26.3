@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:factory/quantum/combining"
+        "recipes": "evolvedmekanism:factory/quantum/combining"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

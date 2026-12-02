@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:gears/coal"
+    "ingredient": "#c:gears/coal"
   },
   "output": {
     "amount": 360,

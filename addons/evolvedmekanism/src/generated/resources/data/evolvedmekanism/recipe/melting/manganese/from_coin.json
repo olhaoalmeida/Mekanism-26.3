@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:coins/manganese"
+    "ingredient": "#c:coins/manganese"
   },
   "output": {
     "amount": 30,

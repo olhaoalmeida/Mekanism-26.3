@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:control_circuit/quantum"
+        "recipes": "evolvedmekanism:control_circuit/quantum"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

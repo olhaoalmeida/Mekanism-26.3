@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:factory/dense/sawing"
+        "recipes": "evolvedmekanism:factory/dense/sawing"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

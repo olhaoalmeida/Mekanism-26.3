@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:plates/supremium"
+    "ingredient": "#c:plates/supremium"
   },
   "output": {
     "amount": 90,

@@ -2,15 +2,9 @@
   "type": "mekanism:mek_data",
   "category": "misc",
   "key": {
-    "A": {
-      "tag": "evolvedmekanism:alloys/singular"
-    },
-    "I": {
-      "tag": "c:ingots/iron"
-    },
-    "P": {
-      "item": "evolvedmekanism:quantum_fluid_tank"
-    }
+    "A": "#evolvedmekanism:alloys/singular",
+    "I": "#c:ingots/iron",
+    "P": "evolvedmekanism:quantum_fluid_tank"
   },
   "pattern": [
     "AIA",

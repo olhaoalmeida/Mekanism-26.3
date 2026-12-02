@@ -12,15 +12,15 @@
   "duration": 30,
   "extra_input": {
     "amount": 45,
-    "fluid": "mekanism:oxygen"
+    "ingredient": "mekanism:oxygen"
   },
   "fluid_input": {
     "amount": 45,
-    "tag": "c:molten_boron"
+    "ingredient": "#c:molten_boron"
   },
   "item_input": {
     "count": 1,
-    "item": "evolvedmekanism:mold_rod"
+    "ingredient": "evolvedmekanism:mold_rod"
   },
   "output": {
     "count": 1,

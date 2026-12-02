@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:gems/awakened_supremium"
+    "ingredient": "#c:gems/awakened_supremium"
   },
   "output": {
     "amount": 90,

@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "#": {
-      "tag": "c:nuggets/refined_redstone"
-    },
-    "P": {
-      "item": "evolvedmekanism:nugget_refined_redstone"
-    }
+    "#": "#c:nuggets/refined_redstone",
+    "P": "evolvedmekanism:nugget_refined_redstone"
   },
   "pattern": [
     "###",

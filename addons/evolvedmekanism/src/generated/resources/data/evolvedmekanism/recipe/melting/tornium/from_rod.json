@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:rods/tornium"
+    "ingredient": "#c:rods/tornium"
   },
   "output": {
     "amount": 45,

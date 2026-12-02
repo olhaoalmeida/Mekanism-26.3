@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:block_alloys/creative/from_ingots"
+        "recipes": "evolvedmekanism:block_alloys/creative/from_ingots"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

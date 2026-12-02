@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:control_circuit/creative"
+        "recipes": "evolvedmekanism:control_circuit/creative"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

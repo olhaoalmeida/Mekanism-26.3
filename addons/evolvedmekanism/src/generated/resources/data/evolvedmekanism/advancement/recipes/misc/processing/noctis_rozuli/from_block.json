@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:processing/noctis_rozuli/from_block"
+        "recipes": "evolvedmekanism:processing/noctis_rozuli/from_block"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -12,15 +12,15 @@
   "duration": 240,
   "extra_input": {
     "amount": 360,
-    "fluid": "mekanism:oxygen"
+    "ingredient": "mekanism:oxygen"
   },
   "fluid_input": {
     "amount": 360,
-    "tag": "c:molten_lapis"
+    "ingredient": "#c:molten_lapis"
   },
   "item_input": {
     "count": 1,
-    "item": "evolvedmekanism:mold_gear"
+    "ingredient": "evolvedmekanism:mold_gear"
   },
   "output": {
     "count": 1,

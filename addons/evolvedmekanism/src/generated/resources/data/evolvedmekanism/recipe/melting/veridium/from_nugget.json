@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:nuggets/veridium"
+    "ingredient": "#c:nuggets/veridium"
   },
   "output": {
     "amount": 10,

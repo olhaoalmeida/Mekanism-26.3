@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:upgrade/solar"
+        "recipes": "evolvedmekanism:upgrade/solar"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

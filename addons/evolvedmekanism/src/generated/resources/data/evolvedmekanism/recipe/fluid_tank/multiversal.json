@@ -2,15 +2,9 @@
   "type": "mekanism:mek_data",
   "category": "misc",
   "key": {
-    "A": {
-      "tag": "evolvedmekanism:alloys/exoversal"
-    },
-    "I": {
-      "tag": "c:ingots/iron"
-    },
-    "P": {
-      "item": "evolvedmekanism:dense_fluid_tank"
-    }
+    "A": "#evolvedmekanism:alloys/exoversal",
+    "I": "#c:ingots/iron",
+    "P": "evolvedmekanism:dense_fluid_tank"
   },
   "pattern": [
     "AIA",

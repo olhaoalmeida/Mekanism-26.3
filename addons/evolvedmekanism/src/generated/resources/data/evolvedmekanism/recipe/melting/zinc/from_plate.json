@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:plates/zinc"
+    "ingredient": "#c:plates/zinc"
   },
   "output": {
     "amount": 90,

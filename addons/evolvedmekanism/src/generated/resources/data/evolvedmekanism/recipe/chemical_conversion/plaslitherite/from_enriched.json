@@ -2,7 +2,7 @@
   "type": "mekanism:chemical_conversion",
   "input": {
     "count": 1,
-    "tag": "evolvedmekanism:enriched/plaslitherite"
+    "ingredient": "#evolvedmekanism:enriched/plaslitherite"
   },
   "output": {
     "amount": 80,

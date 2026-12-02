@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:gears/chorium"
+    "ingredient": "#c:gears/chorium"
   },
   "output": {
     "amount": 360,

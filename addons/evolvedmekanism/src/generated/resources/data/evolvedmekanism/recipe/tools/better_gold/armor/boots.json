@@ -8,9 +8,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "I": {
-      "tag": "c:ingots/better_gold"
-    }
+    "I": "#c:ingots/better_gold"
   },
   "pattern": [
     "I I",

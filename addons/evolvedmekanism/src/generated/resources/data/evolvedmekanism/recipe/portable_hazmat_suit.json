@@ -8,18 +8,10 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "mekanism:hazmat_mask"
-    },
-    {
-      "item": "mekanism:hazmat_gown"
-    },
-    {
-      "item": "mekanism:hazmat_pants"
-    },
-    {
-      "item": "mekanism:hazmat_boots"
-    }
+    "mekanism:hazmat_mask",
+    "mekanism:hazmat_gown",
+    "mekanism:hazmat_pants",
+    "mekanism:hazmat_boots"
   ],
   "result": {
     "count": 1,

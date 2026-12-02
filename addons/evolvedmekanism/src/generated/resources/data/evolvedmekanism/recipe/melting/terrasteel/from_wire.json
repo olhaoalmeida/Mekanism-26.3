@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:wires/terrasteel"
+    "ingredient": "#c:wires/terrasteel"
   },
   "output": {
     "amount": 45,

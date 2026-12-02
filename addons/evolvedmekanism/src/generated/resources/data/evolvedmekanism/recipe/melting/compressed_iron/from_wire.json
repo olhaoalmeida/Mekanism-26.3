@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:wires/compressed_iron"
+    "ingredient": "#c:wires/compressed_iron"
   },
   "output": {
     "amount": 45,

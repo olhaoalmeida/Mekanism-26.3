@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:factory/creative/infusing"
+        "recipes": "evolvedmekanism:factory/creative/infusing"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

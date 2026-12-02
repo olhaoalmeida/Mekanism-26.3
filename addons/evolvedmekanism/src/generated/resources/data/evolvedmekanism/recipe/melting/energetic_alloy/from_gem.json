@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:gems/energetic_alloy"
+    "ingredient": "#c:gems/energetic_alloy"
   },
   "output": {
     "amount": 90,

@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:nuggets/better_gold"
+    "ingredient": "#c:nuggets/better_gold"
   },
   "output": {
     "amount": 10,

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:personal_barrel/quantum"
+        "recipes": "evolvedmekanism:personal_barrel/quantum"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

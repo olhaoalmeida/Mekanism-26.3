@@ -11,7 +11,7 @@
   "type": "evolvedmekanism:melting",
   "input": {
     "count": 1,
-    "tag": "c:plates/soulsteel"
+    "ingredient": "#c:plates/soulsteel"
   },
   "output": {
     "amount": 90,

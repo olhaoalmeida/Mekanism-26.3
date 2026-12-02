@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "evolvedmekanism:transmitter/mechanical_pipe/multiversal"
+        "recipes": "evolvedmekanism:transmitter/mechanical_pipe/multiversal"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

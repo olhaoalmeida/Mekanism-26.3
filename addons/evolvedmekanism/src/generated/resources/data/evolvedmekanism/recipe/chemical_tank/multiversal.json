@@ -2,15 +2,9 @@
   "type": "mekanism:mek_data",
   "category": "misc",
   "key": {
-    "A": {
-      "tag": "evolvedmekanism:alloys/exoversal"
-    },
-    "O": {
-      "tag": "c:ingots/osmium"
-    },
-    "P": {
-      "item": "evolvedmekanism:dense_chemical_tank"
-    }
+    "A": "#evolvedmekanism:alloys/exoversal",
+    "O": "#c:ingots/osmium",
+    "P": "evolvedmekanism:dense_chemical_tank"
   },
   "pattern": [
     "AOA",
