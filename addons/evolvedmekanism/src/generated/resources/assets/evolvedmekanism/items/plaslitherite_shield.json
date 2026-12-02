@@ -1,6 +1,46 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "evolvedmekanism:item/plaslitherite_shield"
+    "type": "minecraft:condition",
+    "property": "minecraft:using_item",
+    "on_false": {
+      "type": "minecraft:special",
+      "base": "evolvedmekanism:item/plaslitherite_shield",
+      "model": {
+        "type": "mekanismtools:shield",
+        "texture": "evolvedmekanism:plaslitherite"
+      }
+    },
+    "on_true": {
+      "type": "minecraft:special",
+      "base": "evolvedmekanism:item/plaslitherite_shield_blocking",
+      "model": {
+        "type": "mekanismtools:shield",
+        "texture": "evolvedmekanism:plaslitherite"
+      }
+    },
+    "transformation": {
+      "left_rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "right_rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        -1,
+        -1
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ]
+    }
   }
 }
