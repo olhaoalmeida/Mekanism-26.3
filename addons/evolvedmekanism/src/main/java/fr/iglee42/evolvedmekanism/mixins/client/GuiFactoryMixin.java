@@ -13,7 +13,7 @@ import mekanism.client.gui.element.tab.GuiSortingTab;
 import mekanism.api.recipes.cache.CachedRecipe.OperationTracker.RecipeError;
 import mekanism.client.gui.machine.GuiFactory;
 import mekanism.common.inventory.container.slot.ContainerSlotType;
-import mekanism.common.inventory.container.tile.MekanismTileContainer;
+import mekanism.common.inventory.container.tile.FactoryContainer;
 import mekanism.common.inventory.warning.ISupportsWarning;
 import mekanism.common.inventory.warning.WarningTracker;
 import mekanism.common.tile.factory.TileEntityFactory;
@@ -43,7 +43,7 @@ public abstract class GuiFactoryMixin {
     private TileEntityFactory<?> evolvedMekanism$be;
 
     @Inject(method = "<init>", at = @At("TAIL"))
-    private void evolvedmekanism$makeGuiBigger(MekanismTileContainer container, Inventory inv, Component title, CallbackInfo ci) {
+    private void evolvedmekanism$makeGuiBigger(FactoryContainer container, Inventory inv, Component title, CallbackInfo ci) {
         Object obj = this;
         GuiFactory gui = (GuiFactory) obj;
         evolvedMekanism$be = (TileEntityFactory<?>) container.getTileEntity();
