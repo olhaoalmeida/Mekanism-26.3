@@ -15,6 +15,6 @@
   },
   "output": {
     "amount": 360,
-    "tag": "c:molten_insanium"
+    "id": "evolvedmekanism:molten_insanium"
   }
 }

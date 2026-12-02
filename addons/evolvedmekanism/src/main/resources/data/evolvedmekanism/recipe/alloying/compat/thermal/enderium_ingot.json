@@ -2,11 +2,11 @@
   "type": "evolvedmekanism:alloying",
   "extra_input": {
     "amount": 3,
-    "tag": "c:ingots/lead"
+    "ingredient": "#c:ingots/lead"
   },
   "second_extra_input": {
     "amount": 2,
-    "tag": "c:ender_pearls"
+    "ingredient": "#c:ender_pearls"
   },
   "main_input": {
     "tag": "c:dusts/diamond"

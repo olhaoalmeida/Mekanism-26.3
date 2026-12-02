@@ -2,14 +2,14 @@
   "type": "evolvedmekanism:alloying",
   "extra_input": {
     "amount": 3,
-    "tag": "c:dusts/prismarine"
+    "ingredient": "#c:dusts/prismarine"
   },
   "second_extra_input": {
     "tag": "c:gems/prismarine"
   },
   "main_input": {
     "amount": 2,
-    "tag": "c:ingots/nickel"
+    "ingredient": "#c:ingots/nickel"
   },
   "output": {
     "id": "thermalendergy:prismalium_ingot",

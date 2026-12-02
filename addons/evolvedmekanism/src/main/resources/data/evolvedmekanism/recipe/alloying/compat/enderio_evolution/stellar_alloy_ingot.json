@@ -5,7 +5,7 @@
   },
   "second_extra_input": {
     "count": 4,
-    "item": "minecraft:clay_ball"
+    "ingredient": "minecraft:clay_ball"
   },
   "main_input": {
     "item": "minecraft:nether_star"

@@ -15,6 +15,6 @@
   },
   "output": {
     "amount": 90,
-    "tag": "c:molten_iesnium"
+    "id": "evolvedmekanism:molten_iesnium"
   }
 }

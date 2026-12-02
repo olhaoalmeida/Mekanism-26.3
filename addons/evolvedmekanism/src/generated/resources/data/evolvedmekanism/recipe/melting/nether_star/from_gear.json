@@ -15,6 +15,6 @@
   },
   "output": {
     "amount": 360,
-    "tag": "c:molten_nether_star"
+    "id": "evolvedmekanism:molten_nether_star"
   }
 }

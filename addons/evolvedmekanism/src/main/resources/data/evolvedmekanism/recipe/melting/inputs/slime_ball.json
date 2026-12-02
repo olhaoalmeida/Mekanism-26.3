@@ -1,5 +1,11 @@
 {
   "type": "evolvedmekanism:melting",
-  "input": { "count": 1, "item": "minecraft:slime_ball" },
-  "output": { "amount": 90, "tag": "c:molten_slime" }
+  "input": {
+    "count": 1,
+    "ingredient": "minecraft:slime_ball"
+  },
+  "output": {
+    "amount": 90,
+    "id": "evolvedmekanism:molten_slime"
+  }
 }

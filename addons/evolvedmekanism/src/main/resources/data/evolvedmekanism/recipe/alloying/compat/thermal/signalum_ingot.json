@@ -5,11 +5,11 @@
   },
   "second_extra_input": {
     "amount": 4,
-    "tag": "c:dusts/redstone"
+    "ingredient": "#c:dusts/redstone"
   },
   "main_input": {
     "amount": 3,
-    "tag": "c:ingots/copper"
+    "ingredient": "#c:ingots/copper"
   },
   "output": {
     "id": "thermal:signalum_ingot",

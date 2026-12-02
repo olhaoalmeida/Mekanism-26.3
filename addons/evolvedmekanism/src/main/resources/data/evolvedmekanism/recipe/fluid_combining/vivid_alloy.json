@@ -1,8 +1,17 @@
 {
   "type": "evolvedmekanism:fluid_combining",
-  "main_input": { "amount": 90, "tag": "c:molten_energetic_silver" },
-  "extra_input": { "amount": 90, "tag": "c:molten_ender" },
-  "output": { "amount": 90, "tag": "c:molten_vivid_alloy" },
+  "main_input": {
+    "amount": 90,
+    "ingredient": "#c:molten_energetic_silver"
+  },
+  "extra_input": {
+    "amount": 90,
+    "ingredient": "#c:molten_ender"
+  },
+  "output": {
+    "amount": 90,
+    "id": "evolvedmekanism:molten_vivid_alloy"
+  },
   "neoforge:conditions": [
     {
       "type": "neoforge:mod_loaded",

@@ -2,11 +2,11 @@
   "type": "mekanism:combining",
   "extra_input": {
     "count": 1,
-    "item": "undergarden:shiverstone"
+    "ingredient": "undergarden:shiverstone"
   },
   "main_input": {
     "count": 8,
-    "tag": "c:raw_materials/uranium"
+    "ingredient": "#c:raw_materials/uranium"
   },
   "output": {
     "count": 1,

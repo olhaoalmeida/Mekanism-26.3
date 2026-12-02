@@ -15,6 +15,6 @@
   },
   "output": {
     "amount": 10,
-    "tag": "c:molten_energetic_silver"
+    "id": "evolvedmekanism:molten_energetic_silver"
   }
 }

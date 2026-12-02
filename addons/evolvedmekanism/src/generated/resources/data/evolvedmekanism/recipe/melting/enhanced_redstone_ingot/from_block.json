@@ -15,6 +15,6 @@
   },
   "output": {
     "amount": 810,
-    "tag": "c:molten_enhanced_redstone_ingot"
+    "id": "evolvedmekanism:molten_enhanced_redstone_ingot"
   }
 }

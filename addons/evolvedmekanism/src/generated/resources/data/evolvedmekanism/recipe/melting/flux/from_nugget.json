@@ -15,6 +15,6 @@
   },
   "output": {
     "amount": 10,
-    "tag": "c:molten_flux"
+    "id": "evolvedmekanism:molten_flux"
   }
 }

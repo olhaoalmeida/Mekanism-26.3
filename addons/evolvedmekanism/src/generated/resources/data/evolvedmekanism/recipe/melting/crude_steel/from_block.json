@@ -15,6 +15,6 @@
   },
   "output": {
     "amount": 810,
-    "tag": "c:molten_crude_steel"
+    "id": "evolvedmekanism:molten_crude_steel"
   }
 }

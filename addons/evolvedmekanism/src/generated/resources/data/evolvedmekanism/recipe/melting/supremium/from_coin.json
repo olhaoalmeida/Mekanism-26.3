@@ -15,6 +15,6 @@
   },
   "output": {
     "amount": 30,
-    "tag": "c:molten_supremium"
+    "id": "evolvedmekanism:molten_supremium"
   }
 }

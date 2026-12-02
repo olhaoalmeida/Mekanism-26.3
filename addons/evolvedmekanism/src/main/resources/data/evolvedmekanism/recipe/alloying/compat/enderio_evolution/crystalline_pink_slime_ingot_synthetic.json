@@ -8,7 +8,7 @@
   },
   "main_input": {
     "count": 2,
-    "item": "minecraft:slime_ball"
+    "ingredient": "minecraft:slime_ball"
   },
   "output": {
     "count": 1,

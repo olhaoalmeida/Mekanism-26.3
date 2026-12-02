@@ -15,6 +15,6 @@
   },
   "output": {
     "amount": 360,
-    "tag": "c:molten_manasteel"
+    "id": "evolvedmekanism:molten_manasteel"
   }
 }

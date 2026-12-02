@@ -15,6 +15,6 @@
   },
   "output": {
     "amount": 30,
-    "tag": "c:molten_lightium"
+    "id": "evolvedmekanism:molten_lightium"
   }
 }

@@ -5,11 +5,11 @@
   },
   "second_extra_input": {
     "amount": 2,
-    "tag": "c:dusts/glowstone"
+    "ingredient": "#c:dusts/glowstone"
   },
   "main_input": {
     "amount": 3,
-    "tag": "c:ingots/tin"
+    "ingredient": "#c:ingots/tin"
   },
   "output": {
     "id": "thermal:lumium_ingot",

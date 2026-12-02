@@ -1,5 +1,11 @@
 {
   "type": "evolvedmekanism:melting",
-  "input": { "count": 1, "item": "minecraft:nether_star" },
-  "output": { "amount": 90, "tag": "c:molten_nether_star" }
+  "input": {
+    "count": 1,
+    "ingredient": "minecraft:nether_star"
+  },
+  "output": {
+    "amount": 90,
+    "id": "evolvedmekanism:molten_nether_star"
+  }
 }

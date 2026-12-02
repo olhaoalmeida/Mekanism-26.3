@@ -1,6 +1,15 @@
 {
   "type": "evolvedmekanism:fluid_combining",
-  "main_input": { "amount": 360, "tag": "c:molten_debris" },
-  "extra_input": { "amount": 360, "tag": "c:molten_gold" },
-  "output": { "amount": 90, "tag": "c:molten_netherite" }
+  "main_input": {
+    "amount": 360,
+    "ingredient": "#c:molten_debris"
+  },
+  "extra_input": {
+    "amount": 360,
+    "ingredient": "#c:molten_gold"
+  },
+  "output": {
+    "amount": 90,
+    "id": "evolvedmekanism:molten_netherite"
+  }
 }

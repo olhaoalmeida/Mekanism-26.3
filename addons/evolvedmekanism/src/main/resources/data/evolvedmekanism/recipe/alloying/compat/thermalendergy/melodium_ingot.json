@@ -6,11 +6,11 @@
   },
   "second_extra_input": {
     "amount": 4,
-    "tag": "c:gems/amethyst"
+    "ingredient": "#c:gems/amethyst"
   },
   "main_input": {
     "amount": 2,
-    "tag": "c:ingots/gold"
+    "ingredient": "#c:ingots/gold"
   },
   "output": {
     "id": "thermalendergy:melodium_ingot",

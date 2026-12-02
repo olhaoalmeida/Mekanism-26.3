@@ -15,6 +15,6 @@
   },
   "output": {
     "amount": 360,
-    "tag": "c:molten_oratchalcum"
+    "id": "evolvedmekanism:molten_oratchalcum"
   }
 }

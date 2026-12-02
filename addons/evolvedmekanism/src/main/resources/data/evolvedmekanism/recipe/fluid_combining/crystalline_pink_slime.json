@@ -1,8 +1,17 @@
 {
   "type": "evolvedmekanism:fluid_combining",
-  "main_input": { "amount": 90, "tag": "c:molten_pink_slime" },
-  "extra_input": { "amount": 90, "tag": "c:molten_crystalline_alloy" },
-  "output": { "amount": 90, "tag": "c:molten_crystalline_pink_slime" },
+  "main_input": {
+    "amount": 90,
+    "ingredient": "#c:molten_pink_slime"
+  },
+  "extra_input": {
+    "amount": 90,
+    "ingredient": "#c:molten_crystalline_alloy"
+  },
+  "output": {
+    "amount": 90,
+    "id": "evolvedmekanism:molten_crystalline_pink_slime"
+  },
   "neoforge:conditions": [
     {
       "type": "neoforge:mod_loaded",

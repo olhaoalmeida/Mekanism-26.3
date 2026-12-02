@@ -15,6 +15,6 @@
   },
   "output": {
     "amount": 45,
-    "tag": "c:molten_quartz"
+    "id": "evolvedmekanism:molten_quartz"
   }
 }

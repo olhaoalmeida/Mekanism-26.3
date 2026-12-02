@@ -15,6 +15,6 @@
   },
   "output": {
     "amount": 10,
-    "tag": "c:molten_lead"
+    "id": "evolvedmekanism:molten_lead"
   }
 }

@@ -1,8 +1,17 @@
 {
   "type": "evolvedmekanism:fluid_combining",
-  "main_input": { "amount": 90, "tag": "c:molten_redstone" },
-  "extra_input": { "amount": 90, "tag": "c:molten_copper" },
-  "output": { "amount": 90, "tag": "c:molten_redstone_alloy" },
+  "main_input": {
+    "amount": 90,
+    "ingredient": "#c:molten_redstone"
+  },
+  "extra_input": {
+    "amount": 90,
+    "ingredient": "#c:molten_copper"
+  },
+  "output": {
+    "amount": 90,
+    "id": "evolvedmekanism:molten_redstone_alloy"
+  },
   "neoforge:conditions": [
     {
       "type": "neoforge:mod_loaded",

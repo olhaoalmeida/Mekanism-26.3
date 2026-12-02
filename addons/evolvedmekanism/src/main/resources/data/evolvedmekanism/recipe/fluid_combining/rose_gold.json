@@ -1,6 +1,15 @@
 {
   "type": "evolvedmekanism:fluid_combining",
-  "main_input": { "amount": 90, "tag": "c:molten_copper" },
-  "extra_input": { "amount": 90, "tag": "c:molten_gold" },
-  "output": { "amount": 180, "tag": "c:molten_rose_gold" }
+  "main_input": {
+    "amount": 90,
+    "ingredient": "#c:molten_copper"
+  },
+  "extra_input": {
+    "amount": 90,
+    "ingredient": "#c:molten_gold"
+  },
+  "output": {
+    "amount": 180,
+    "id": "evolvedmekanism:molten_rose_gold"
+  }
 }

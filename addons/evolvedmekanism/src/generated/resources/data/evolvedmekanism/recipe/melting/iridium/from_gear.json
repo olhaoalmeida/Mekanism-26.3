@@ -15,6 +15,6 @@
   },
   "output": {
     "amount": 360,
-    "tag": "c:molten_iridium"
+    "id": "evolvedmekanism:molten_iridium"
   }
 }

@@ -15,6 +15,6 @@
   },
   "output": {
     "amount": 30,
-    "tag": "c:molten_vivid_alloy"
+    "id": "evolvedmekanism:molten_vivid_alloy"
   }
 }

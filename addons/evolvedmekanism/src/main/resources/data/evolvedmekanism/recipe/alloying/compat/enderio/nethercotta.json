@@ -5,7 +5,7 @@
   },
   "second_extra_input": {
     "amount": 4,
-    "tag": "c:crops/nether_wart"
+    "ingredient": "#c:crops/nether_wart"
   },
   "main_input": {
     "amount": 6,

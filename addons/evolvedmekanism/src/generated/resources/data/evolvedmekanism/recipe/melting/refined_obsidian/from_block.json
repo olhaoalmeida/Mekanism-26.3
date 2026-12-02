@@ -15,6 +15,6 @@
   },
   "output": {
     "amount": 810,
-    "tag": "c:molten_refined_obsidian"
+    "id": "evolvedmekanism:molten_refined_obsidian"
   }
 }

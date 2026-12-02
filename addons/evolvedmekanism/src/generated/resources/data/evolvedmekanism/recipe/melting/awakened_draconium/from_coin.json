@@ -15,6 +15,6 @@
   },
   "output": {
     "amount": 30,
-    "tag": "c:molten_awakened_draconium"
+    "id": "evolvedmekanism:molten_awakened_draconium"
   }
 }

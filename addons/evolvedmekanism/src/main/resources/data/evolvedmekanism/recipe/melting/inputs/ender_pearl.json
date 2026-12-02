@@ -1,5 +1,11 @@
 {
   "type": "evolvedmekanism:melting",
-  "input": { "count": 1, "tag": "c:ender_pearls" },
-  "output": { "amount": 90, "tag": "c:molten_ender" }
+  "input": {
+    "count": 1,
+    "ingredient": "#c:ender_pearls"
+  },
+  "output": {
+    "amount": 90,
+    "id": "evolvedmekanism:molten_ender"
+  }
 }
