@@ -1,0 +1,19 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "mekanismtools:plaslitherite"
+      }
+    ],
+    "humanoid_baby": [
+      {
+        "texture": "mekanismtools:plaslitherite"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "mekanismtools:plaslitherite"
+      }
+    ]
+  }
+}

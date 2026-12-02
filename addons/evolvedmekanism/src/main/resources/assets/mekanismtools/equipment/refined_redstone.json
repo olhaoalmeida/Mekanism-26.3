@@ -1,0 +1,19 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "mekanismtools:refined_redstone"
+      }
+    ],
+    "humanoid_baby": [
+      {
+        "texture": "mekanismtools:refined_redstone"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "mekanismtools:refined_redstone"
+      }
+    ]
+  }
+}

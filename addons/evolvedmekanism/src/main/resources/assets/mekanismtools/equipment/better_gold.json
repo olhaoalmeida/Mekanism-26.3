@@ -1,0 +1,19 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "mekanismtools:better_gold"
+      }
+    ],
+    "humanoid_baby": [
+      {
+        "texture": "mekanismtools:better_gold"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "mekanismtools:better_gold"
+      }
+    ]
+  }
+}

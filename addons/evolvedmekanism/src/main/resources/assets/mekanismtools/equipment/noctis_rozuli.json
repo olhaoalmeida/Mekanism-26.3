@@ -1,0 +1,19 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "mekanismtools:noctis_rozuli"
+      }
+    ],
+    "humanoid_baby": [
+      {
+        "texture": "mekanismtools:noctis_rozuli"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "mekanismtools:noctis_rozuli"
+      }
+    ]
+  }
+}
