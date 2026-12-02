@@ -39,3 +39,11 @@ Descobertas acumuladas (atualizar a cada rodada).
 - **Block shapes**: `VoxelShape[]` + `VoxelShapeUtils.setShape(shape, arr)` → `Map<Direction, VoxelShape> X = Shapes.rotateHorizontal(shape)` (script: scratchpad `fixshapes.py`, balanced-paren parser).
 - `MekanismRecipe<?>` → `MekanismRecipe<?, ?, ?>` (global sed).
 - Large* machines (meklm) are copies of Mekanism machines: Electrolytic Separator now extends `TileEntityExponentialMachine<R, RecipeCacheLookupMonitor<R>>` with `ElectroSeparatorEnergyContainer`; `FixedUsageEnergyContainer`/`NBTUtils` no longer exist (use ValueInput/ValueOutput).
+
+## Evolved Mekanism (addons/evolvedmekanism) — lições do port
+- Enum extension via mixin (`initEnums()` idempotente, chamado em `static {}` de `EMBlockTypes`/`EMBlocks` e no ctor). `MekanismBlocksMixin.getFactory` deve retornar cedo para tier/tipo vanilla (senão força `EMBlocks.<clinit>` durante o ctor do Mekanism → NPE).
+- `neoforge.mods.toml` precisa de `enumExtensions="META-INF/enumextensions.json"` dentro de `[[mods]]` (senão `RecipeBookType.X` não existe).
+- Datapack 26.3: `worldgen/configured_feature` → `worldgen/feature` (sem `config`, `state` como string/`{id,Properties}`); trim_material usa `palette_id` (`assets/<ns>/textures/palettes/trim/<ns>_<nome>.png`); advancement `recipe`→`recipes`; ingredientes de item viram string (`"#tag"`/`"id"`), stack ingredients `{count, ingredient}`, químico/fluido `{amount, ingredient}`; saídas não podem ser tag (precisam de `id`); módulos não são mais itens.
+- Assets 26.3: todo item precisa de `assets/<ns>/items/<nome>.json`; balde usa `neoforge:fluid_container` como *tipo de modelo de item*; modelo base do bin é `mekanism:block/bin/base` (+`top`).
+- **Cuidado com `.gitignore`**: `bin/` ignora qualquer pasta `bin` (modelos, texturas, receitas) — usar `/bin/`.
+- Pendente: chemical JSONs, 94 receitas "Incomplete recipe" (tags vazias/químicos), receitas melting/solidifying com saída por tag de outros mods (1440 removidas), módulos extras, datagen/Curios/JEI/EMI, mixins removidos (ver TODO(port)).
