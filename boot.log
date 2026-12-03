@@ -1,0 +1,205 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.6.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Configure project :
+Creating Minecraft artifacts without recompilation.
+
+> Task :createMinecraftArtifacts
+Loaded 135 artifacts from /home/runner/work/Mekanism-26.3/Mekanism-26.3/addons/evolvedmekanism/build/tmp/createMinecraftArtifacts/nfrt_artifact_manifest.properties
+[1m*** Started working on [4mdownloadManifest[23;0m[23;0m
+  ↓ https://piston-meta.mojang.com/mc/game/version_manifest_v2.json
+ [1m[92m✓[23;0m Completed [4mdownloadManifest[23;0m in 0.34s
+[1m*** Started working on [4mdownloadJson[23;0m[23;0m
+ [1m[92m✓[23;0m Completed [4mdownloadJson[23;0m in 0.00s
+[1m*** Started working on [4mdownloadClient[23;0m[23;0m
+[1m*** Started working on [4mdownloadServer[23;0m[23;0m
+ [1m[92m✓[23;0m Completed [4mdownloadServer[23;0m in 0.03s
+ [1m[92m✓[23;0m Completed [4mdownloadClient[23;0m in 0.03s
+[1m*** Started working on [4mpreProcessJar[23;0m[23;0m
+ [1m[92m♻[23;0m Used cache of [4mpreProcessJar[23;0m in 0.00s
+[1m*** Started working on [4mbinaryPatch[23;0m[23;0m
+ [1m[92m♻[23;0m Used cache of [4mbinaryPatch[23;0m in 0.00s
+[1m*** Started working on [4mcopyUnpatchedClasses[23;0m[23;0m
+ [1m[92m♻[23;0m Used cache of [4mcopyUnpatchedClasses[23;0m in 0.00s
+[1m*** Started working on [4mapplyDevTransforms[23;0m[23;0m
+ [1m[92m♻[23;0m Used cache of [4mapplyDevTransforms[23;0m in 0.00s
+Total runtime: 0.82s
+
+
+> Task :generateEffectiveLombokConfig FROM-CACHE
+
+> Task :compileJava
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files use or override a deprecated API that is marked for removal.
+Note: Recompile with -Xlint:removal for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+
+> Task :generateModMetadata
+> Task :processResources
+> Task :classes
+> Task :generateClientEffectiveLombokConfig FROM-CACHE
+> Task :compileClientJava NO-SOURCE
+> Task :processClientResources NO-SOURCE
+> Task :clientClasses UP-TO-DATE
+> Task :generateClientExtraEffectiveLombokConfig FROM-CACHE
+> Task :compileClientExtraJava NO-SOURCE
+> Task :processClientExtraResources NO-SOURCE
+> Task :clientExtraClasses UP-TO-DATE
+> Task :generateExtraEffectiveLombokConfig FROM-CACHE
+> Task :compileExtraJava NO-SOURCE
+> Task :generateTestEffectiveLombokConfig FROM-CACHE
+> Task :compileTestJava NO-SOURCE
+> Task :processExtraResources NO-SOURCE
+> Task :extraClasses UP-TO-DATE
+
+> Task :downloadAssets
+Loaded 135 artifacts from /home/runner/work/Mekanism-26.3/Mekanism-26.3/addons/evolvedmekanism/build/tmp/downloadAssets/nfrt_artifact_manifest.properties
+Downloading asset index 34
+Using Minecraft asset root: /home/runner/.gradle/caches/neoformruntime/assets
+  ↓ https://piston-meta.mojang.com/v1/packages/f3df28b441565ca4e5deb9cda856d90df62e1433/34.json
+
+> Task :prepareServerRun
+> Task :processTestResources NO-SOURCE
+> Task :testClasses UP-TO-DATE
+
+> Task :runServer
+2026-12-03T00:53:36.395291355Z main WARN Advanced terminal features are not available in this environment
+[00:53:36] [main/INFO] [ne.ne.fm.st.Entrypoint/]: JVM Uptime at startup: 78ms
+[00:53:36] [main/INFO] [ne.ne.fm.lo.FMLLoader/]: Starting FancyModLoader version 12.0.12 (DEDICATED_SERVER in DEV)
+[00:53:36] [main/INFO] [ne.ne.fm.lo.FMLLoader/]: Game directory: /home/runner/work/Mekanism-26.3/Mekanism-26.3/addons/evolvedmekanism/run/server
+[00:53:36] [main/INFO] [ne.ne.fm.lo.EarlyServiceDiscovery/]: Found 2 early service jars (out of 102) in 15ms
+[00:53:36] [main/INFO] [ne.ne.fm.lo.FMLLoader/]: Loading FML Early Services:
+[00:53:36] [main/INFO] [ne.ne.fm.lo.FMLLoader/]:  - /home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged.fancymodloader/loader/12.0.12/f097a25d6289aa0b289e7cdb6de83a5c8c72f77e/loader-12.0.12.jar
+[00:53:36] [main/INFO] [ne.ne.fm.lo.FMLLoader/]:  - /home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged.fancymodloader/earlydisplay/12.0.12/8437387fd35033b1ea0d3fac7cc28ced4efdc6b/earlydisplay-12.0.12.jar
+[00:53:36] [main/INFO] [ne.ne.fm.lo.ImmediateWindowHandler/]: Not loading early display in headless mode.
+[00:53:36] [main/INFO] [ne.ne.fm.lo.mo.lo.GameLocator/]: Detected a joined NeoForge and Minecraft configuration. Applying filtering...
+[00:53:36] [main/INFO] [ne.ne.fm.lo.mo.lo.InDevFolderLocator/CORE]: Got mod coordinates evolvedmekanism%%/home/runner/work/Mekanism-26.3/Mekanism-26.3/addons/evolvedmekanism/build/classes/java/main:evolvedmekanism%%/home/runner/work/Mekanism-26.3/Mekanism-26.3/addons/evolvedmekanism/build/resources/main:evolvedmekanism%%/home/runner/work/Mekanism-26.3/Mekanism-26.3/addons/evolvedmekanism/build/classes/java/client:evolvedmekanism%%/home/runner/work/Mekanism-26.3/Mekanism-26.3/addons/evolvedmekanism/build/resources/client:evolvedmekanism%%/home/runner/work/Mekanism-26.3/Mekanism-26.3/addons/evolvedmekanism/build/classes/java/test:evolvedmekanism%%/home/runner/work/Mekanism-26.3/Mekanism-26.3/addons/evolvedmekanism/build/resources/test:evolvedmekanism%%/home/runner/work/Mekanism-26.3/Mekanism-26.3/addons/evolvedmekanism/build/classes/java/extra:evolvedmekanism%%/home/runner/work/Mekanism-26.3/Mekanism-26.3/addons/evolvedmekanism/build/resources/extra:evolvedmekanism%%/home/runner/work/Mekanism-26.3/Mekanism-26.3/addons/evolvedmekanism/build/classes/java/clientExtra:evolvedmekanism%%/home/runner/work/Mekanism-26.3/Mekanism-26.3/addons/evolvedmekanism/build/resources/clientExtra from env
+[00:53:36] [main/INFO] [ne.ne.fm.lo.mo.lo.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection
+[00:53:36] [main/INFO] [ne.ne.fm.lo.mo.ModDiscoverer/]: 
+     Mod List:
+		Name Version (Mod Id)
+
+		Evolved Mekanism 1.3.0-26.3 (evolvedmekanism)
+		Mekanism 10.8.0 (mekanism)
+		Mekanism: Additions 10.8.0 (mekanismadditions)
+		Mekanism: Generators 10.8.0 (mekanismgenerators)
+		Mekanism: Tools 10.8.0 (mekanismtools)
+		Minecraft 26.3 (minecraft)
+		NeoForge 26.3.0.110 (neoforge)
+[00:53:37] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.17.4+mixin.0.8.7/5f66cc9f59b8efaa942155a3d5a30599bf6640dd/sponge-mixin-0.17.4+mixin.0.8.7.jar Service=FML Env=SERVER
+[00:53:37] [main/INFO] [ne.ne.fm.lo.FMLLoader/]: Loading FML Plugins:
+[00:53:37] [main/INFO] [ne.ne.fm.lo.FMLLoader/]:  - /home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged/neoforge/26.3.0.110/6806e70566b6aab685d29f480e0072c76ad22df2/neoforge-26.3.0.110-universal.jar > net.neoforged.neoforge-coremods-26.3.0.110.jar
+[00:53:37] [main/INFO] [ne.ne.fm.lo.FMLLoader/]: Building game content classloader:
+ - evolvedmekanism (composite(folder(/home/runner/work/Mekanism-26.3/Mekanism-26.3/addons/evolvedmekanism/build/classes/java/main), folder(/home/runner/work/Mekanism-26.3/Mekanism-26.3/addons/evolvedmekanism/build/resources/main)))
+ - mekanism (jar(/home/runner/work/Mekanism-26.3/Mekanism-26.3/build/libs/Mekanism-26.3-10.8.0.homebaked.jar))
+ - mekanismadditions (jar(/home/runner/work/Mekanism-26.3/Mekanism-26.3/build/libs/MekanismAdditions-26.3-10.8.0.homebaked.jar))
+ - mekanismgenerators (jar(/home/runner/work/Mekanism-26.3/Mekanism-26.3/build/libs/MekanismGenerators-26.3-10.8.0.homebaked.jar))
+ - mekanismtools (jar(/home/runner/work/Mekanism-26.3/Mekanism-26.3/build/libs/MekanismTools-26.3-10.8.0.homebaked.jar))
+ - minecraft (composite(filtered(jar(/home/runner/work/Mekanism-26.3/Mekanism-26.3/addons/evolvedmekanism/build/moddev/artifacts/minecraft-patched-26.3.0.110.jar)), filtered(jar(/home/runner/work/Mekanism-26.3/Mekanism-26.3/addons/evolvedmekanism/build/moddev/artifacts/minecraft-patched-26.3.0.110.jar))))
+ - mixinextras.neoforge (jar(/home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged/neoforge/26.3.0.110/6806e70566b6aab685d29f480e0072c76ad22df2/neoforge-26.3.0.110-universal.jar > mixinextras-neoforge-0.5.5.jar))
+ - neoforge (composite(filtered(jar(/home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged/neoforge/26.3.0.110/6806e70566b6aab685d29f480e0072c76ad22df2/neoforge-26.3.0.110-universal.jar))))
+ - net.neoforged.fml.generated (empty(VirtualJar/net.neoforged.fml.generated))
+[00:53:37] [main/INFO] [ne.ne.fm.lo.FMLLoader/]: Built game content classloader in 25ms
+[00:53:38] [main/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[00:53:43] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, location] and [teleport, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[00:53:43] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, location] and [teleport, targets] with inputs: [0.1 -0.5 .9, 0 0 0]
+[00:53:43] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, destination] and [teleport, targets] with inputs: [Player, 0123, @e, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[00:53:43] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, targets] and [teleport, destination] with inputs: [Player, 0123, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[00:53:43] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, targets, location] and [teleport, targets, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[00:53:43] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [time, set, time] and [time, set, timemarker] with inputs: [0, 0s, 0d, 0t]
+[00:53:43] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [time, set, timemarker] and [time, set, time] with inputs: [012]
+[00:53:43] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [time, of, clock, set, time] and [time, of, clock, set, timemarker] with inputs: [0, 0s, 0d, 0t]
+[00:53:43] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [time, of, clock, set, timemarker] and [time, of, clock, set, time] with inputs: [012]
+[00:53:43] [modloading-worker-0/INFO] [ne.ne.ne.co.NeoForgeMod/NEOFORGE-MOD]: NeoForge mod loading, version 26.3.0.110, for MC 26.3
+[00:53:44] [modloading-worker-0/INFO] [fr.ig.ev.EvolvedMekanism/]: Evolved Mekanism Launched
+[00:53:44] [modloading-worker-0/INFO] [fr.ig.ev.EvolvedMekanism/]: Initializing Enum Injections
+[00:53:45] [modloading-worker-0/INFO] [me.co.Mekanism/]: Version 10.8.0 initializing...
+[00:53:45] [modloading-worker-0/INFO] [ne.ne.ne.co.VersionChecker/]: No mods enabled for version check
+[00:53:45] [modloading-worker-0/INFO] [me.co.Mekanism/]: Initialized HolidayManager.
+[00:53:45] [modloading-worker-0/INFO] [me.co.Mekanism/]: Fake player readout: UUID = 46e82cd0-d480-3d48-800a-77431ede078e, name = [Mekanism]
+[00:53:45] [modloading-worker-0/INFO] [me.co.Mekanism/]: Mod loaded.
+[00:53:45] [modloading-worker-0/INFO] [me.co.Mekanism/]: Loaded 'Mekanism: Tools' module.
+[00:53:45] [modloading-worker-0/INFO] [me.co.Mekanism/]: Loaded 'Mekanism: Additions' module.
+[00:53:45] [modloading-worker-0/INFO] [me.co.Mekanism/]: Loaded 'Mekanism: Generators' module.
+[00:53:45] [main/ERROR] [minecraft/Settings]: Failed to load properties from file: server.properties
+java.nio.file.NoSuchFileException: server.properties
+	at java.base/sun.nio.fs.UnixException.translateToIOException(UnixException.java:92) ~[?:?] {}
+	at java.base/sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:106) ~[?:?] {}
+	at java.base/sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:111) ~[?:?] {}
+	at java.base/sun.nio.fs.UnixFileSystemProvider.newFileChannel(UnixFileSystemProvider.java:213) ~[?:?] {}
+	at java.base/sun.nio.fs.UnixFileSystemProvider.newByteChannel(UnixFileSystemProvider.java:244) ~[?:?] {}
+	at java.base/java.nio.file.Files.newByteChannel(Files.java:357) ~[?:?] {}
+	at java.base/java.nio.file.Files.newByteChannel(Files.java:399) ~[?:?] {}
+	at java.base/java.nio.file.spi.FileSystemProvider.newInputStream(FileSystemProvider.java:371) ~[?:?] {}
+	at java.base/java.nio.file.Files.newInputStream(Files.java:154) ~[?:?] {}
+	at TRANSFORMER/minecraft@26.3/net.minecraft.server.dedicated.Settings.loadFromFile(Settings.java:36) [minecraft-patched-26.3.0.110.jar:?] {}
+	at TRANSFORMER/minecraft@26.3/net.minecraft.server.dedicated.DedicatedServerProperties.fromFile(DedicatedServerProperties.java:159) [minecraft-patched-26.3.0.110.jar:?] {}
+	at TRANSFORMER/minecraft@26.3/net.minecraft.server.dedicated.DedicatedServerSettings.<init>(DedicatedServerSettings.java:12) [minecraft-patched-26.3.0.110.jar:?] {}
+	at TRANSFORMER/minecraft@26.3/net.minecraft.server.Main.main(Main.java:122) [minecraft-patched-26.3.0.110.jar:?] {}
+	at net.neoforged.fml.startup.Server.main(Server.java:19) [loader-12.0.12.jar:12.0] {}
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[?:?] {}
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[?:?] {}
+	at net.neoforged.devlaunch.Main.main(Main.java:57) [DevLaunch-1.0.2.jar:?] {}
+[00:53:45] [main/INFO] [mojang/MinecraftServicesDiscoveryService]: Environment: Environment[discoveryUrl=https://discovery.minecraftservices.com/minecraft/client, name=PROD]
+[00:53:48] [Worker-Main-3/INFO] [minecraft/Main]: No existing world data, creating new world
+[00:53:49] [Worker-Main-2/WARN] [minecraft/ReloadableServerRegistries]: Found loot table element validation problem in {evolvedmekanism:blocks/deepslate_noctis_rozuli_ore@minecraft:loot_table}.pools[0].entries[0]: Unreachable entry!
+[00:53:49] [Worker-Main-2/WARN] [minecraft/ReloadableServerRegistries]: Found loot table element validation problem in {evolvedmekanism:blocks/deepslate_noctis_rozuli_ore_natural@minecraft:loot_table}.pools[0].entries[0].children[0]: Unreachable entry!
+[00:53:49] [Worker-Main-2/WARN] [minecraft/ReloadableServerRegistries]: Found loot table element validation problem in {evolvedmekanism:blocks/deepslate_noctis_rozuli_ore_natural@minecraft:loot_table}.pools[0].entries[0].children[1]: Unreachable entry!
+[00:53:49] [Worker-Main-2/WARN] [minecraft/ReloadableServerRegistries]: Found loot table element validation problem in {evolvedmekanism:blocks/deepslate_noctis_rozuli_ore_natural@minecraft:loot_table}.pools[0].entries[0]: Unreachable entry!
+[00:53:49] [Worker-Main-2/WARN] [minecraft/ReloadableServerRegistries]: Found loot table element validation problem in {evolvedmekanism:blocks/depthrock_fluorite_ore@minecraft:loot_table}.pools[0].entries[0]: Unreachable entry!
+[00:53:49] [Worker-Main-2/WARN] [minecraft/ReloadableServerRegistries]: Found loot table element validation problem in {evolvedmekanism:blocks/depthrock_lead_ore@minecraft:loot_table}.pools[0].entries[0]: Unreachable entry!
+[00:53:49] [Worker-Main-2/WARN] [minecraft/ReloadableServerRegistries]: Found loot table element validation problem in {evolvedmekanism:blocks/depthrock_osmium_ore@minecraft:loot_table}.pools[0].entries[0]: Unreachable entry!
+[00:53:49] [Worker-Main-2/WARN] [minecraft/ReloadableServerRegistries]: Found loot table element validation problem in {evolvedmekanism:blocks/depthrock_tin_ore@minecraft:loot_table}.pools[0].entries[0]: Unreachable entry!
+[00:53:49] [Worker-Main-2/WARN] [minecraft/ReloadableServerRegistries]: Found loot table element validation problem in {evolvedmekanism:blocks/depthrock_uranium_ore@minecraft:loot_table}.pools[0].entries[0]: Unreachable entry!
+[00:53:49] [Worker-Main-2/WARN] [minecraft/ReloadableServerRegistries]: Found loot table element validation problem in {evolvedmekanism:blocks/end_stone_fluorite_ore@minecraft:loot_table}.pools[0].entries[0]: Unreachable entry!
+[00:53:49] [Worker-Main-2/WARN] [minecraft/ReloadableServerRegistries]: Found loot table element validation problem in {evolvedmekanism:blocks/end_stone_lead_ore@minecraft:loot_table}.pools[0].entries[0]: Unreachable entry!
+[00:53:49] [Worker-Main-2/WARN] [minecraft/ReloadableServerRegistries]: Found loot table element validation problem in {evolvedmekanism:blocks/end_stone_osmium_ore@minecraft:loot_table}.pools[0].entries[0]: Unreachable entry!
+[00:53:49] [Worker-Main-2/WARN] [minecraft/ReloadableServerRegistries]: Found loot table element validation problem in {evolvedmekanism:blocks/end_stone_tin_ore@minecraft:loot_table}.pools[0].entries[0]: Unreachable entry!
+[00:53:49] [Worker-Main-2/WARN] [minecraft/ReloadableServerRegistries]: Found loot table element validation problem in {evolvedmekanism:blocks/end_stone_uranium_ore@minecraft:loot_table}.pools[0].entries[0]: Unreachable entry!
+[00:53:49] [Worker-Main-2/WARN] [minecraft/ReloadableServerRegistries]: Found loot table element validation problem in {evolvedmekanism:blocks/holystone_fluorite_ore@minecraft:loot_table}.pools[0].entries[0]: Unreachable entry!
+[00:53:49] [Worker-Main-2/WARN] [minecraft/ReloadableServerRegistries]: Found loot table element validation problem in {evolvedmekanism:blocks/holystone_lead_ore@minecraft:loot_table}.pools[0].entries[0]: Unreachable entry!
+[00:53:49] [Worker-Main-2/WARN] [minecraft/ReloadableServerRegistries]: Found loot table element validation problem in {evolvedmekanism:blocks/holystone_osmium_ore@minecraft:loot_table}.pools[0].entries[0]: Unreachable entry!
+[00:53:49] [Worker-Main-2/WARN] [minecraft/ReloadableServerRegistries]: Found loot table element validation problem in {evolvedmekanism:blocks/holystone_tin_ore@minecraft:loot_table}.pools[0].entries[0]: Unreachable entry!
+[00:53:49] [Worker-Main-2/WARN] [minecraft/ReloadableServerRegistries]: Found loot table element validation problem in {evolvedmekanism:blocks/holystone_uranium_ore@minecraft:loot_table}.pools[0].entries[0]: Unreachable entry!
+[00:53:49] [Worker-Main-2/WARN] [minecraft/ReloadableServerRegistries]: Found loot table element validation problem in {evolvedmekanism:blocks/netherrack_fluorite_ore@minecraft:loot_table}.pools[0].entries[0]: Unreachable entry!
+[00:53:49] [Worker-Main-2/WARN] [minecraft/ReloadableServerRegistries]: Found loot table element validation problem in {evolvedmekanism:blocks/netherrack_lead_ore@minecraft:loot_table}.pools[0].entries[0]: Unreachable entry!
+[00:53:49] [Worker-Main-2/WARN] [minecraft/ReloadableServerRegistries]: Found loot table element validation problem in {evolvedmekanism:blocks/netherrack_osmium_ore@minecraft:loot_table}.pools[0].entries[0]: Unreachable entry!
+[00:53:49] [Worker-Main-2/WARN] [minecraft/ReloadableServerRegistries]: Found loot table element validation problem in {evolvedmekanism:blocks/netherrack_tin_ore@minecraft:loot_table}.pools[0].entries[0]: Unreachable entry!
+[00:53:49] [Worker-Main-2/WARN] [minecraft/ReloadableServerRegistries]: Found loot table element validation problem in {evolvedmekanism:blocks/netherrack_uranium_ore@minecraft:loot_table}.pools[0].entries[0]: Unreachable entry!
+[00:53:49] [Worker-Main-2/WARN] [minecraft/ReloadableServerRegistries]: Found loot table element validation problem in {evolvedmekanism:blocks/noctis_rozuli_ore@minecraft:loot_table}.pools[0].entries[0]: Unreachable entry!
+[00:53:49] [Worker-Main-2/WARN] [minecraft/ReloadableServerRegistries]: Found loot table element validation problem in {evolvedmekanism:blocks/noctis_rozuli_ore_natural@minecraft:loot_table}.pools[0].entries[0].children[0]: Unreachable entry!
+[00:53:49] [Worker-Main-2/WARN] [minecraft/ReloadableServerRegistries]: Found loot table element validation problem in {evolvedmekanism:blocks/noctis_rozuli_ore_natural@minecraft:loot_table}.pools[0].entries[0].children[1]: Unreachable entry!
+[00:53:49] [Worker-Main-2/WARN] [minecraft/ReloadableServerRegistries]: Found loot table element validation problem in {evolvedmekanism:blocks/noctis_rozuli_ore_natural@minecraft:loot_table}.pools[0].entries[0]: Unreachable entry!
+[00:53:49] [Worker-Main-2/WARN] [minecraft/ReloadableServerRegistries]: Found loot table element validation problem in {evolvedmekanism:blocks/shiverstone_fluorite_ore@minecraft:loot_table}.pools[0].entries[0]: Unreachable entry!
+[00:53:49] [Worker-Main-2/WARN] [minecraft/ReloadableServerRegistries]: Found loot table element validation problem in {evolvedmekanism:blocks/shiverstone_lead_ore@minecraft:loot_table}.pools[0].entries[0]: Unreachable entry!
+[00:53:49] [Worker-Main-2/WARN] [minecraft/ReloadableServerRegistries]: Found loot table element validation problem in {evolvedmekanism:blocks/shiverstone_osmium_ore@minecraft:loot_table}.pools[0].entries[0]: Unreachable entry!
+[00:53:49] [Worker-Main-2/WARN] [minecraft/ReloadableServerRegistries]: Found loot table element validation problem in {evolvedmekanism:blocks/shiverstone_tin_ore@minecraft:loot_table}.pools[0].entries[0]: Unreachable entry!
+[00:53:49] [Worker-Main-2/WARN] [minecraft/ReloadableServerRegistries]: Found loot table element validation problem in {evolvedmekanism:blocks/shiverstone_uranium_ore@minecraft:loot_table}.pools[0].entries[0]: Unreachable entry!
+[00:53:49] [Worker-Main-3/INFO] [minecraft/AdvancementTree]: Loaded 5481 advancements
+[00:53:51] [main/INFO] [ne.ne.ne.co.cr.RecipePriorityManager/]: Loaded 0 recipe priority overrides
+[00:53:51] [Server thread/INFO] [minecraft/DedicatedServer]: Starting minecraft server version 26.3
+[00:53:51] [Server thread/INFO] [minecraft/DedicatedServer]: Loading properties
+[00:53:51] [Server thread/INFO] [minecraft/DedicatedServer]: Default game type: SURVIVAL
+[00:53:51] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
+[00:53:51] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on *:25565
+[00:53:51] [Server thread/WARN] [minecraft/DedicatedServer]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[00:53:51] [Server thread/WARN] [minecraft/DedicatedServer]: The server will make no attempt to authenticate usernames. Beware.
+[00:53:51] [Server thread/WARN] [minecraft/DedicatedServer]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[00:53:51] [Server thread/WARN] [minecraft/DedicatedServer]: To change this, set "online-mode" to "true" in the server.properties file.
+[00:53:51] [Server thread/WARN] [ne.ne.ne.co.ModConfigSpec/CORE]: Configuration LoadedConfig[config=SynchronizedConfig{DataHolder:{general=SynchronizedConfig{DataHolder:{items=SynchronizedConfig{DataHolder:{maxInstallerTier=MULTIVERSAL, allowAlloyBlocksInOredictionificator=false}}, apt=SynchronizedConfig{DataHolder:{inputPerAntimatter=5000, defaultDuration=200, energyStorage=10000000, energyPerInput=100000}}, machines=SynchronizedConfig{DataHolder:{alloyerEnergyUsage=5, alloyerEnergyStorage=40000, fluidCombinerEnergyUsage=5, fluidCombinerEnergyStorage=40000, fluidAlloyerEnergyUsage=5, fluidAlloyerEnergyStorage=40000, chemixerEnergyUsage=5, chemixerEnergyStorage=40000, melterEnergyUsage=15, melterEnergyStorage=80000, solidifierEnergyUsage=2, solidifierEnergyStorage=2000, laserDisenchanterEnergyStorage=5000000, enchantingStationEnergyUsage=10, enchantingStationEnergyStorage=500000, lunarNeutronActivatorProduction=64.0, melterHeatDissipation=0.02}}, integrations=SynchronizedConfig{DataHolder:{enableDecayTimers=true}}}}}}, path=/home/runner/work/Mekanism-26.3/Mekanism-26.3/addons/evolvedmekanism/run/server/config/EvolvedMekanism/general.toml, modConfig=net.neoforged.fml.config.ModConfig@6fd63825] is not correct. Correcting
+[00:53:51] [Server thread/WARN] [ne.ne.ne.co.ModConfigSpec/CORE]: Incorrect key general.apt.energyStorage was corrected from 10000000 to its default, 10000000. 
+[00:53:51] [Server thread/WARN] [ne.ne.ne.co.ModConfigSpec/CORE]: Incorrect key general.apt.energyPerInput was corrected from 100000 to its default, 100000. 
+[00:53:51] [Server thread/INFO] [minecraft/DedicatedServer]: Preparing level "world-extra"
+[00:53:51] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Selecting global world spawn...
+[00:53:54] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Loading 0 persistent chunks...
+[00:53:54] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Preparing spawn area: 100%
+[00:53:54] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Time elapsed: 2800 ms
+[00:53:54] [Server thread/INFO] [minecraft/DedicatedServer]: Done (3.021s)! For help, type "help"
+[00:53:54] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[00:53:54] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[00:53:54] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[00:53:54] [Server thread/INFO] [ne.ne.ne.se.pe.PermissionAPI/]: Successfully initialized permission handler neoforge:default_handler
+[00:54:54] [Server thread/INFO] [minecraft/MinecraftServer]: Server empty for 60 seconds, pausing
+exit=143
