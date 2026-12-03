@@ -150,7 +150,7 @@ public class EMRecipeSerializers {
     }
 
     public static <RECIPE extends BasicSolidificationRecipe> RecipeSerializer<RECIPE> solidifier(
-          Function9<Recipe.CommonInfo, CombiningBookInfo, ItemStackIngredient, FluidStackIngredient, FluidStackIngredient, Long, Integer, ItemStackTemplate, Boolean, RECIPE> factory) {
+          Function9<Recipe.CommonInfo, CombiningBookInfo, ItemStackIngredient, FluidStackIngredient, FluidStackIngredient, Long, Integer, fr.iglee42.evolvedmekanism.recipes.SolidOutput, Boolean, RECIPE> factory) {
         return new RecipeSerializer<>(RecordCodecBuilder.mapCodec(instance -> instance.group(
               Recipe.CommonInfo.MAP_CODEC.forGetter(MekanismRecipe::commonInfo),
               CombiningBookInfo.MAP_CODEC.forGetter(MekanismRecipe::bookInfo),
@@ -159,7 +159,7 @@ public class EMRecipeSerializers {
               FluidStackIngredient.CODEC.fieldOf(SerializationConstants.EXTRA_INPUT).forGetter(SolidificationRecipe::getFluidInputExtra),
               Codec.LONG.optionalFieldOf(SerializationConstants.ENERGY_REQUIRED, 0L).forGetter(SolidificationRecipe::getEnergyRequired),
               Codec.INT.optionalFieldOf(SerializationConstants.DURATION, 100).forGetter(SolidificationRecipe::getDuration),
-              ItemStackTemplate.CODEC.fieldOf(SerializationConstants.OUTPUT).forGetter(SolidificationRecipe::getOutputRaw),
+              fr.iglee42.evolvedmekanism.recipes.SolidOutput.CODEC.fieldOf(SerializationConstants.OUTPUT).forGetter(SolidificationRecipe::getOutputRaw),
               Codec.BOOL.optionalFieldOf(EMSerializationConstants.KEEP_ITEM, true).forGetter(SolidificationRecipe::shouldKeepItem)
         ).apply(instance, factory::apply)), composite9(
               Recipe.CommonInfo.STREAM_CODEC, MekanismRecipe::commonInfo,
@@ -169,7 +169,7 @@ public class EMRecipeSerializers {
               FluidStackIngredient.STREAM_CODEC, SolidificationRecipe::getFluidInputExtra,
               ByteBufCodecs.VAR_LONG, SolidificationRecipe::getEnergyRequired,
               ByteBufCodecs.VAR_INT, SolidificationRecipe::getDuration,
-              ItemStackTemplate.STREAM_CODEC, SolidificationRecipe::getOutputRaw,
+              fr.iglee42.evolvedmekanism.recipes.SolidOutput.STREAM_CODEC, SolidificationRecipe::getOutputRaw,
               ByteBufCodecs.BOOL, SolidificationRecipe::shouldKeepItem,
               factory
         ));

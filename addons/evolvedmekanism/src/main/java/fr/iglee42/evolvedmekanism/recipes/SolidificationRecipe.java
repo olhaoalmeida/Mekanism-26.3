@@ -47,7 +47,7 @@ public abstract class SolidificationRecipe extends MekanismRecipe<SingleItemBiFl
     private final FluidStackIngredient fluidInputExtra;
     private final long energyRequired;
     private final int duration;
-    private final ItemStackTemplate output;
+    private final SolidOutput output;
     private final boolean keepItem;
 
     /**
@@ -56,7 +56,7 @@ public abstract class SolidificationRecipe extends MekanismRecipe<SingleItemBiFl
      * @param keepItem       Should the input item not be consumed
      */
     protected SolidificationRecipe(Recipe.CommonInfo commonInfo, CombiningBookInfo bookInfo, ItemStackIngredient inputSolid, FluidStackIngredient inputFluid,
-          FluidStackIngredient inputFluidExtra, long energyRequired, int duration, ItemStackTemplate output, boolean keepItem) {
+          FluidStackIngredient inputFluidExtra, long energyRequired, int duration, SolidOutput output, boolean keepItem) {
         super(commonInfo, bookInfo, 0F);
         this.inputSolid = Objects.requireNonNull(inputSolid, "Item input cannot be null.");
         this.inputFluid = Objects.requireNonNull(inputFluid, "Fluid input cannot be null.");
@@ -106,11 +106,11 @@ public abstract class SolidificationRecipe extends MekanismRecipe<SingleItemBiFl
     }
 
     public List<ItemStackTemplate> getOutputDefinition() {
-        return List.of(output);
+        return List.of(output.resolve());
     }
 
     public SlotDisplay getOutputDisplay() {
-        return new SlotDisplay.ItemStackSlotDisplay(output);
+        return new SlotDisplay.ItemStackSlotDisplay(output.resolve());
     }
 
     /**
@@ -118,15 +118,15 @@ public abstract class SolidificationRecipe extends MekanismRecipe<SingleItemBiFl
      */
     @Contract(value = "_, _, _ -> new", pure = true)
     public ItemStackTemplate getOutput(ItemStack solid, FluidStack liquid, FluidStack extra) {
-        return output;
+        return output.resolve();
     }
 
-    public ItemStackTemplate getOutputRaw() {
+    public SolidOutput getOutputRaw() {
         return output;
     }
 
     public boolean isIncomplete() {
-        return inputSolid.hasNoMatchingInstances() || inputFluid.hasNoMatchingInstances() || fluidInputExtra.hasNoMatchingInstances();
+        return inputSolid.hasNoMatchingInstances() || inputFluid.hasNoMatchingInstances() || fluidInputExtra.hasNoMatchingInstances() || output.isEmpty();
     }
 
     @Override
