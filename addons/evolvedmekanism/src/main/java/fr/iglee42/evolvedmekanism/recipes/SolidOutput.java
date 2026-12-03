@@ -19,7 +19,7 @@ import org.jspecify.annotations.Nullable;
 public record SolidOutput(@Nullable ItemStackTemplate stack, @Nullable TagKey<Item> tag, int count) {
 
     private static final Codec<SolidOutput> TAG_CODEC = RecordCodecBuilder.create(i -> i.group(
-          TagKey.hashedCodec(Registries.ITEM).fieldOf("tag").forGetter(o -> o.tag),
+          net.minecraft.resources.Identifier.CODEC.xmap(id -> TagKey.create(Registries.ITEM, id), TagKey::location).fieldOf("tag").forGetter(o -> o.tag),
           Codec.intRange(1, 99).optionalFieldOf("count", 1).forGetter(SolidOutput::count)
     ).apply(i, (t, c) -> new SolidOutput(null, t, c)));
 
