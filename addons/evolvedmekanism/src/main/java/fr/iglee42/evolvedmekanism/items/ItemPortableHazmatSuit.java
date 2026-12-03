@@ -54,6 +54,11 @@ public class ItemPortableHazmatSuit extends Item implements ICapabilityAware, IM
 
     @Override
     public void changeMode(@NotNull Player player, @NotNull net.neoforged.neoforge.transfer.access.ItemAccess itemAccess, int shift, DisplayChange displayChange, @NotNull net.neoforged.neoforge.transfer.transaction.TransactionContext transaction) {
-        // TODO(port): toggle the active component through ItemAccess (Curios integration disabled)
+        var resource = itemAccess.getResource();
+        Boolean current = resource.get(EMDataComponents.CURIO_ACTIVE.get());
+        boolean enabled = !(current == null || current);
+        if (mekanism.common.util.ItemAccessUtils.exchange(itemAccess, resource.with(EMDataComponents.CURIO_ACTIVE.get(), enabled), transaction)) {
+            displayChange.sendMessage(player, enabled, on -> on ? EvolvedMekanismLang.CURIO_ENABLED.translate() : EvolvedMekanismLang.CURIO_DISABLED.translate());
+        }
     }
 }
