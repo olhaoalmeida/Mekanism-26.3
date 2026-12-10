@@ -6,7 +6,7 @@
 > Problemas deste port devem ser reportados **aqui** ([issues](https://github.com/olhaoalmeida/Mekanism-26.3/issues)), não no repositório original.
 > O mod continua sob a licença MIT original (veja `LICENSE`).
 >
-> **Sobre o nome dos jars:** o build usa a variável `BUILD_NUMBER` como sufixo da versão. Neste port ela não existe, então o sufixo é `port` (ex.: `Mekanism-26.3-10.8.0.port.jar`). O upstream usa `homebaked` nesse caso (build feito localmente, fora do CI oficial).
+> **Sobre o nome dos jars:** o sufixo `homebaked` (ex.: `Mekanism-26.3-10.8.0.homebaked.jar`) vem do build original do Mekanism: quando a variável `BUILD_NUMBER` não existe (build local/CI sem número), o upstream usa `homebaked`.
 >
 > Este repositório também traz os addons **More Machine** e **Evolved Mekanism** portados (pasta `addons/`), cada um com seus autores originais e Almeida como autor do port.
 
