@@ -1,5 +1,15 @@
 ![Mekanism Logo](src/main/resources/assets/mekanism/banner.png)
 
+> [!IMPORTANT]
+> **Este é um port NÃO oficial do Mekanism para Minecraft 26.3 (NeoForge), mantido por [Almeida](https://github.com/olhaoalmeida).**
+> O projeto original é o **[Mekanism](https://github.com/mekanism/mekanism)** de Aidan C. Brady e da equipe do Mekanism; todo o crédito do mod pertence a eles.
+> Problemas deste port devem ser reportados **aqui** ([issues](https://github.com/olhaoalmeida/Mekanism-26.3/issues)), não no repositório original.
+> O mod continua sob a licença MIT original (veja `LICENSE`).
+>
+> **Sobre o nome dos jars:** o build usa a variável `BUILD_NUMBER` como sufixo da versão. Neste port ela não existe, então o sufixo é `port` (ex.: `Mekanism-26.3-10.8.0.port.jar`). O upstream usa `homebaked` nesse caso (build feito localmente, fora do CI oficial).
+>
+> Este repositório também traz os addons **More Machine** e **Evolved Mekanism** portados (pasta `addons/`), cada um com seus autores originais e Almeida como autor do port.
+
 # Mekanism for Minecraft 26.3 #
 
 Mekanism is an independent Minecraft add-on featuring high-tech machinery that can be used to create powerful tools, 
