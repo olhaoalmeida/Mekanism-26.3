@@ -1,0 +1,9 @@
+./build/libs/MekanismTools-26.3-0.1.jar
+./build/libs/Mekanism-26.3-0.1-api.jar
+./build/libs/Mekanism-26.3-0.1.jar
+./build/libs/MekanismAdditions-26.3-0.1.jar
+./build/libs/Mekanism-26.3-0.1-sources.jar
+./build/libs/Mekanism-26.3-0.1-all.jar
+./build/libs/MekanismGenerators-26.3-0.1.jar
+./annotation-processor/build/libs/annotation-processor-2.0.0.jar
+./buildSrc/build/libs/buildSrc.jar
