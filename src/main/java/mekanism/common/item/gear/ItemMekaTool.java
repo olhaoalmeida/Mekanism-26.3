@@ -26,6 +26,7 @@ import mekanism.common.content.gear.ModuleHelper;
 import mekanism.common.content.gear.mekatool.ModuleAttackAmplificationUnit;
 import mekanism.common.content.gear.mekatool.ModuleBlastingUnit;
 import mekanism.common.content.gear.mekatool.ModuleExcavationEscalationUnit;
+import mekanism.common.content.gear.mekatool.ModuleExcavationEscalationUnit.ExcavationMode;
 import mekanism.common.content.gear.mekatool.ModuleTeleportationUnit;
 import mekanism.common.content.gear.mekatool.ModuleVeinMiningUnit;
 import mekanism.common.item.ItemEnergized;
@@ -83,6 +84,7 @@ import net.neoforged.neoforge.transfer.access.ItemAccess;
 import net.neoforged.neoforge.transfer.energy.EnergyHandler;
 import net.neoforged.neoforge.transfer.transaction.Transaction;
 import net.neoforged.neoforge.transfer.transaction.TransactionContext;
+import org.jspecify.annotations.Nullable;
 
 public class ItemMekaTool extends ItemEnergized implements IRadialModuleContainerItem, IBlastingItem {
 
@@ -108,14 +110,18 @@ public class ItemMekaTool extends ItemEnergized implements IRadialModuleContaine
     @Override
     public boolean canPerformAction(ItemInstance instance, ItemAbility action) {
         IModuleContainer container = moduleContainer(instance);
-        if (container != null) {
-            for (IModule<?> module : container.modules()) {
-                if (module.isEnabled() && canPerformAction(module, container, instance, action)) {
-                    return true;
-                }
+        if (container == null) {
+            return false;
+        }
+        if (ItemAtomicDisassembler.ALWAYS_SUPPORTED_ACTIONS.contains(action)) {
+            return hasEnergyForDigAction(container, AutomatedEnergyHandler.manual(Capabilities.ENERGY.getCapability(ItemAccessUtils.sideEffectFreeAccess(instance, 1))));
+        }
+        for (IModule<?> module : container.modules()) {
+            if (module.isEnabled() && canPerformAction(module, container, instance, action)) {
+                return true;
             }
         }
-        return false;
+        return super.canPerformAction(instance, action);
     }
 
     private <ITEM extends TypedInstance<Item> & DataComponentGetter, MODULE extends ICustomModule<MODULE>> boolean canPerformAction(IModule<MODULE> module,
@@ -123,15 +129,45 @@ public class ItemMekaTool extends ItemEnergized implements IRadialModuleContaine
         return module.getCustomInstance().canPerformAction(module, moduleContainer, instance, action);
     }
 
-    public static int getDestroyEnergy(IModuleContainer container, float hardness, boolean silk) {
-        return getDestroyEnergy(getDestroyEnergy(container, silk), hardness);
+    public static boolean hasEnergyForDigAction(IModuleContainer container, @Nullable EnergyHandler energyHandler) {
+        if (energyHandler == null) {
+            return false;
+        }
+        IModule<ModuleExcavationEscalationUnit> module = container.getIfEnabled(MekanismModules.EXCAVATION_ESCALATION_UNIT);
+        ExcavationMode mode = module == null ? ExcavationMode.NORMAL : module.getCustomInstance().excavationMode();
+        if (mode == ExcavationMode.OFF) {
+            //Short circuit
+            return false;
+        }
+        //Protect against any mods that might be doing transactional logic, such as if an auto clicker validates it has enough energy before calling this method
+        try (Transaction simulation = TransactionHelper.openTransactionSafe()) {
+            //Use raw hardness to get the best guess of if it is zero or not
+            if (container.hasEnabled(MekanismModules.SILK_TOUCH_UNIT)) {
+                int silkEnergy = MekanismConfig.gear.mekaToolEnergyUsageSilk.get();
+                if (energyHandler.extract(silkEnergy, simulation) < silkEnergy) {
+                    //We require at least the amount of energy necessary to process it as silk touch, otherwise we mark it as we don't have enough energy to mine
+                    return false;
+                } else if (silkEnergy > 0) {
+                    //Short circuit
+                    return true;
+                }
+            }
+            //Note: We use a hardness of zero here as that will get the minimum potential destroy energy required
+            // as that is the best guess we can currently give whether the corresponding dig action is supported
+            int energyRequired = getDestroyEnergy(container, 0);
+            //If we don't have enough energy to break at full speed check if the reduced speed could actually mine
+            return energyHandler.extract(energyRequired, simulation) > 0;
+        }
     }
 
-    private static int getDestroyEnergy(IModuleContainer container, boolean silk) {
-        int destroyEnergy = getDestroyEnergy(silk);
+    public static int getDestroyEnergy(IModuleContainer container, float hardness) {
         IModule<ModuleExcavationEscalationUnit> module = container.getIfEnabled(MekanismModules.EXCAVATION_ESCALATION_UNIT);
-        float efficiency = module == null ? MekanismConfig.gear.mekaToolBaseEfficiency.get() : module.getCustomInstance().getEfficiency();
-        return MathUtils.clampToInt(destroyEnergy * efficiency);
+        ExcavationMode mode = module == null ? ExcavationMode.NORMAL : module.getCustomInstance().excavationMode();
+        return getDestroyEnergy(mode.getEnergyUsage(), hardness);
+    }
+
+    private static int getDestroyEnergy(int baseDestroyEnergy, float hardness) {
+        return hardness == 0 ? Math.max(baseDestroyEnergy / 2, 1) : baseDestroyEnergy;
     }
 
     @Override
@@ -221,61 +257,88 @@ public class ItemMekaTool extends ItemEnergized implements IRadialModuleContaine
 
     @Override
     public float getDestroySpeed(ItemStack stack, BlockState state) {
+        IModuleContainer container = moduleContainer(stack);
         EnergyHandler energyHandler = AutomatedEnergyHandler.manual(Capabilities.ENERGY.getCapability(ItemAccessUtils.sideEffectFreeAccess(stack, 1)));
-        if (energyHandler == null) {
+        if (energyHandler == null || container == null) {
             return 0;
         }
         //Protect against any mods that might be doing transactional logic, such as if an auto clicker validates it has enough energy before calling this method
         try (Transaction simulation = TransactionHelper.openTransactionSafe()) {
             //Use raw hardness to get the best guess of if it is zero or not
-            int energyRequired = getDestroyEnergy(stack, state.destroySpeed, isModuleEnabled(stack, MekanismModules.SILK_TOUCH_UNIT));
+            if (container.hasEnabled(MekanismModules.SILK_TOUCH_UNIT)) {
+                int silkEnergy = MekanismConfig.gear.mekaToolEnergyUsageSilk.get();
+                if (energyHandler.extract(silkEnergy, simulation) < silkEnergy) {
+                    //We require at least the amount of energy necessary to process it as silk touch, otherwise we mark it as we don't have enough energy to mine
+                    return 0;
+                }
+            }
+            int energyRequired = getDestroyEnergy(container, state.destroySpeed);
             int energyAvailable = energyHandler.extract(energyRequired, simulation);
             if (energyAvailable < energyRequired) {
                 //If we can't extract all the energy we need to break it go at base speed reduced by how much we actually have available
                 return MekanismConfig.gear.mekaToolBaseEfficiency.get() * ((float) energyAvailable / energyRequired);
             }
         }
-        IModule<ModuleExcavationEscalationUnit> module = getEnabledModule(stack, MekanismModules.EXCAVATION_ESCALATION_UNIT);
+        IModule<ModuleExcavationEscalationUnit> module = container.getIfEnabled(MekanismModules.EXCAVATION_ESCALATION_UNIT);
         return module == null ? MekanismConfig.gear.mekaToolBaseEfficiency.get() : module.getCustomInstance().getEfficiency();
     }
 
     @Override
     public boolean mineBlock(ItemStack stack, Level world, BlockState state, BlockPos pos, LivingEntity entity) {
+        IModuleContainer container = moduleContainer(stack);
         EnergyHandler energyHandler = AutomatedEnergyHandler.manual(Capabilities.ENERGY.getCapability(ItemAccess.forStack(stack)));
-        if (energyHandler != null) {
-            boolean silk = isModuleEnabled(stack, MekanismModules.SILK_TOUCH_UNIT);
-            int modDestroyEnergy = getDestroyEnergy(stack, silk);
-            int energyRequired = getDestroyEnergy(modDestroyEnergy, state.getDestroySpeed(world, pos));
-            //Protect against any mods that might be doing transactional logic, such as if an auto clicker validates it has enough energy before calling this method
-            try (Transaction transaction = TransactionHelper.openTransactionSafe()) {
+        if (energyHandler == null || container == null) {
+            return false;
+        }
+        IModule<ModuleExcavationEscalationUnit> module = container.getIfEnabled(MekanismModules.EXCAVATION_ESCALATION_UNIT);
+        ExcavationMode mode = module == null ? ExcavationMode.NORMAL : module.getCustomInstance().excavationMode();
+        if (mode == ExcavationMode.OFF) {
+            //Short circuit
+            return false;
+        } else if (world.isClientSide()) {
+            return true;
+        }
+        //Protect against any mods that might be doing transactional logic, such as if an auto clicker validates it has enough energy before calling this method
+        try (Transaction transaction = TransactionHelper.openTransactionSafe()) {
+            int silkEnergy = MekanismConfig.gear.mekaToolEnergyUsageSilk.get();
+            boolean silk = container.hasEnabled(MekanismModules.SILK_TOUCH_UNIT);
+            if (silk) {
+                if (energyHandler.extract(silkEnergy, transaction) < silkEnergy) {
+                    //We always need to be able to handle the amount of energy for silk touch
+                    return false;
+                }
+            }
+            int energyRequired = getDestroyEnergy(mode.getEnergyUsage(), state.getDestroySpeed(world, pos));
+            if (mode != ExcavationMode.SLOW || world.getRandom().nextDouble() < MekanismConfig.gear.mekaToolSlowEnergyChance.get()) {
+                //When on slow mode, only require it some of the time
                 energyHandler.extract(energyRequired, transaction);
-                //AOE/vein mining handling
-                if (!world.isClientSide() && entity instanceof ServerPlayer player && MekanismUtils.isPlayingMode(player)) {
-                    boolean hasEnergyToVeinMine;
-                    try (Transaction simulation = Transaction.open(transaction)) {
-                        hasEnergyToVeinMine = energyHandler.extract(energyRequired, simulation) == energyRequired;
-                    }
-                    if (hasEnergyToVeinMine) {
-                        Map<BlockPos, BlockState> blocks = getBlastedBlocks(world, player, stack, pos, state);
-                        blocks = blocks.isEmpty() && ModuleVeinMiningUnit.canVeinBlock(state) ? Map.of(pos, state) : blocks;
+            }
+            //AOE/vein mining handling
+            if (entity instanceof ServerPlayer player && MekanismUtils.isPlayingMode(player)) {
+                boolean hasEnergyToVeinMine;
+                try (Transaction simulation = Transaction.open(transaction)) {
+                    int neededEnergy = energyRequired + silkEnergy;
+                    hasEnergyToVeinMine = energyHandler.extract(neededEnergy, simulation) == neededEnergy;
+                }
+                if (hasEnergyToVeinMine) {
+                    Map<BlockPos, BlockState> blocks = getBlastedBlocks(world, player, stack, pos, state);
+                    blocks = blocks.isEmpty() && ModuleVeinMiningUnit.canVeinBlock(state) ? Map.of(pos, state) : blocks;
 
-                        Reference2BooleanMap<Block> oreTracker = blocks.values().stream().collect(Collectors.toMap(BlockStateBase::getBlock,
-                              bs -> bs.is(MekanismTags.Blocks.ATOMIC_DISASSEMBLER_ORE), (l, _) -> l, Reference2BooleanArrayMap::new));
+                    Reference2BooleanMap<Block> oreTracker = blocks.values().stream().collect(Collectors.toMap(BlockStateBase::getBlock,
+                          bs -> bs.is(MekanismTags.Blocks.ATOMIC_DISASSEMBLER_ORE), (l, _) -> l, Reference2BooleanArrayMap::new));
 
-                        Object2IntMap<BlockPos> veinedBlocks = getVeinedBlocks(world, stack, blocks, oreTracker);
-                        if (!veinedBlocks.isEmpty()) {
-                            //Don't include bonus energy required by efficiency modules when calculating energy of vein mining targets
-                            int baseDestroyEnergy = getDestroyEnergy(silk);
-                            MekanismUtils.veinMineArea(energyHandler, modDestroyEnergy, baseDestroyEnergy, (ServerLevel) world, pos, player, stack, this, veinedBlocks,
-                                  transaction, ItemMekaTool::getDestroyEnergy, (base, hardness, distance, bs) -> {
-                                      double multiplier = 0.5 * Math.pow(distance, bs.is(MekanismTags.Blocks.ATOMIC_DISASSEMBLER_ORE) ? 1.5 : 2);
-                                      return Mth.ceil(getDestroyEnergy(base, hardness) * multiplier);
-                                  });
-                        }
+                    Object2IntMap<BlockPos> veinedBlocks = getVeinedBlocks(world, stack, blocks, oreTracker);
+                    if (!veinedBlocks.isEmpty()) {
+                        double energyUsageChance = mode == ExcavationMode.SLOW ? MekanismConfig.gear.mekaToolSlowEnergyChance.get() : 1;
+                        MekanismUtils.veinMineArea(energyHandler, mode.getEnergyUsage(), silkEnergy, energyUsageChance, (ServerLevel) world, pos, player, stack, this,
+                              veinedBlocks, transaction, ItemMekaTool::getDestroyEnergy, (base, hardness, distance, bs) -> {
+                                  double multiplier = 0.5 * Math.pow(distance, bs.is(MekanismTags.Blocks.ATOMIC_DISASSEMBLER_ORE) ? 1.5 : 2);
+                                  return Mth.ceil(getDestroyEnergy(base, hardness) * multiplier);
+                              });
                     }
                 }
-                transaction.commit();
             }
+            transaction.commit();
         }
         return true;
     }
@@ -327,25 +390,6 @@ public class ItemMekaTool extends ItemEnergized implements IRadialModuleContaine
         return blocks.entrySet().stream().collect(Collectors.toMap(Entry::getKey, _ -> 0, (l, _) -> l, Object2IntArrayMap::new));
     }
 
-    private static int getDestroyEnergy(boolean silk) {
-        return silk ? MekanismConfig.gear.mekaToolEnergyUsageSilk.get() : MekanismConfig.gear.mekaToolEnergyUsage.get();
-    }
-
-    public static int getDestroyEnergy(ItemStack itemStack, float hardness, boolean silk) {
-        return getDestroyEnergy(getDestroyEnergy(itemStack, silk), hardness);
-    }
-
-    private static int getDestroyEnergy(int baseDestroyEnergy, float hardness) {
-        return hardness == 0 ? Math.max(baseDestroyEnergy / 2, 1) : baseDestroyEnergy;
-    }
-
-    private static int getDestroyEnergy(ItemStack itemStack, boolean silk) {
-        int destroyEnergy = getDestroyEnergy(silk);
-        IModule<ModuleExcavationEscalationUnit> module = IModuleHelper.INSTANCE.getIfEnabled(itemStack, MekanismModules.EXCAVATION_ESCALATION_UNIT);
-        float efficiency = module == null ? MekanismConfig.gear.mekaToolBaseEfficiency.get() : module.getCustomInstance().getEfficiency();
-        return MathUtils.clampToInt(destroyEnergy * efficiency);
-    }
-
     @Override
     public void adjustAttributes(ItemAttributeModifierEvent event) {
         ItemStack stack = event.getItemStack();
@@ -384,8 +428,8 @@ public class ItemMekaTool extends ItemEnergized implements IRadialModuleContaine
                     BlockPos pos = result.getBlockPos();
                     // make sure we fit
                     if (isValidDestinationBlock(world, pos.above()) && isValidDestinationBlock(world, pos.above(2))) {
-                        double distance = player.distanceToSqr(pos.getX(), pos.getY(), pos.getZ());
-                        if (distance < 5) {
+                        double distanceToSqr = player.distanceToSqr(pos.getX(), pos.getY(), pos.getZ());
+                        if (distanceToSqr < 5) {
                             return InteractionResult.PASS;
                         }
                         //Protect against any mods that might be doing transactional logic, such as if an auto clicker validates it has enough energy before calling this method
@@ -395,7 +439,7 @@ public class ItemMekaTool extends ItemEnergized implements IRadialModuleContaine
                                 if (energyHandler == null) {
                                     return InteractionResult.PASS;
                                 }
-                                int energyNeeded = Mth.ceil(MekanismConfig.gear.mekaToolEnergyUsageTeleport.get() * (distance / 10D));
+                                int energyNeeded = Mth.ceil(MekanismConfig.gear.mekaToolEnergyUsageTeleport.get() * Math.sqrt(distanceToSqr));
                                 if (energyHandler.extract(energyNeeded, transaction) < energyNeeded) {
                                     //Not enough energy to operate
                                     return InteractionResult.PASS;

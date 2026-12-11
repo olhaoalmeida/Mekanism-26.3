@@ -1,6 +1,7 @@
 package mekanism.client.gui.element.custom;
 
 import java.util.function.Supplier;
+import mekanism.api.math.MathUtils;
 import mekanism.api.text.EnumColor;
 import mekanism.client.gui.IGuiWrapper;
 import mekanism.client.gui.element.GuiInnerScreen;
@@ -25,12 +26,12 @@ public class GuiQIOFrequencyDataScreen extends GuiInnerScreen {
             @Override
             public double getLevel() {
                 QIOFrequency freq = frequencySupplier.get();
-                return freq == null ? 0 : freq.getTotalItemCount() / (double) freq.getTotalItemCountCapacity();
+                return freq == null ? 0 : MathUtils.divideToLevel(freq.getTotalItemCount(), freq.getTotalItemCountCapacity());
             }
 
             @Nullable
             @Override
-            public Component getTooltip() {
+            public Component getTooltip(IGuiWrapper gui) {
                 QIOFrequency freq = frequencySupplier.get();
                 return freq == null ? null : MekanismLang.QIO_ITEMS_DETAIL.translateColored(EnumColor.GRAY, EnumColor.INDIGO,
                       TextUtils.format(freq.getTotalItemCount()), TextUtils.format(freq.getTotalItemCountCapacity()));
@@ -40,12 +41,12 @@ public class GuiQIOFrequencyDataScreen extends GuiInnerScreen {
             @Override
             public double getLevel() {
                 QIOFrequency freq = frequencySupplier.get();
-                return freq == null ? 0 : freq.getTotalItemTypes(true) / (double) freq.getTotalItemTypeCapacity();
+                return freq == null ? 0 : MathUtils.divideToLevel(freq.getTotalItemTypes(true), freq.getTotalItemTypeCapacity());
             }
 
             @Nullable
             @Override
-            public Component getTooltip() {
+            public Component getTooltip(IGuiWrapper gui) {
                 QIOFrequency freq = frequencySupplier.get();
                 return freq == null ? null : MekanismLang.QIO_TYPES_DETAIL.translateColored(EnumColor.GRAY, EnumColor.INDIGO,
                       TextUtils.format(freq.getTotalItemTypes(true)), TextUtils.format(freq.getTotalItemTypeCapacity()));

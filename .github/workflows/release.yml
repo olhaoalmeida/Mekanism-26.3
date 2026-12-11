@@ -13,7 +13,7 @@ jobs:
       - name: create release
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
-          tag="v10.8.0-26.3-r${{ github.run_number }}"
-          gh release create "$tag" --prerelease --title "Mekanism 10.8.0 (MC 26.3) r${{ github.run_number }}" \
-            --notes "Mekanism 10.8.0 para NeoForge 26.3 (branch oficial 26.3) com os addons oficiais Generators, Tools e Additions, cada um em seu jar. Testado: compila, servidor sobe e cliente entra no mundo (CI headless). Não testado jogando." \
-            build/libs/Mekanism-26.3-10.8.0.jar build/libs/MekanismGenerators-26.3-10.8.0.jar build/libs/MekanismTools-26.3-10.8.0.jar build/libs/MekanismAdditions-26.3-10.8.0.jar
+          tag="v0.1-26.3"
+          gh release create "$tag" --prerelease --title "Mekanism 0.1 (port 26.3, baseado em 10.8.0)" \
+            --notes "Mekanism 0.1 (baseado no upstream 10.8.0) para NeoForge 26.3 (branch oficial 26.3) com os addons oficiais Generators, Tools e Additions, cada um em seu jar. Testado: compila, servidor sobe e cliente entra no mundo (CI headless). Não testado jogando." \
+            build/libs/Mekanism-26.3-0.1.jar build/libs/MekanismGenerators-26.3-0.1.jar build/libs/MekanismTools-26.3-0.1.jar build/libs/MekanismAdditions-26.3-0.1.jar

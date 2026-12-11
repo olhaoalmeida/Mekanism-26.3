@@ -11,11 +11,12 @@ import mekanism.client.recipe_viewer.jei.HolderRecipeCategory;
 import mekanism.client.recipe_viewer.type.IRecipeViewerRecipeType;
 import mekanism.common.MekanismLang;
 import mekanism.common.tile.component.config.DataType;
-import mekanism.common.util.text.EnergyDisplay;
 import mezz.jei.api.constants.VanillaTypes;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.builder.ITooltipBuilder;
 import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
+import mezz.jei.api.gui.placement.HorizontalAlignment;
+import mezz.jei.api.gui.widgets.IRecipeExtrasBuilder;
 import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeIngredientRole;
@@ -40,6 +41,11 @@ public class ItemStackToEnergyRecipeCategory extends HolderRecipeCategory<ItemSt
     }
 
     @Override
+    protected void addExperienceText(IRecipeExtrasBuilder builder, float experience) {
+        setExperienceTextPosition(builder.addCookingExperienceText(experience, ProgressType.LARGE_RIGHT.getWidth(), 10).setTextAlignment(HorizontalAlignment.CENTER), 64, 30);
+    }
+
+    @Override
     public void setRecipe(IRecipeLayoutBuilder builder, RecipeHolder<ItemStackToEnergyRecipe> recipeHolder, IFocusGroup focusGroup) {
         initItem(builder, RecipeIngredientRole.INPUT, input, recipeHolder.value().getInput().display())
               .setSlotName(INPUT);
@@ -60,7 +66,7 @@ public class ItemStackToEnergyRecipeCategory extends HolderRecipeCategory<ItemSt
             int energy = getOutputEnergy(recipeHolder, recipeSlotsView);
             if (energy > 0) {
                 //Manually add the tooltip showing the amounts if the mouse is over the energy gauge
-                tooltip.add(EnergyDisplay.of(energy).getTextComponent());
+                tooltip.add(energyDisplayOf(energy).getTextComponent());
                 if (Minecraft.getInstance().options.advancedItemTooltips || Minecraft.getInstance().hasShiftDown()) {
                     tooltip.add(TextComponentUtil.build(ChatFormatting.DARK_GRAY, MekanismLang.JEI_RECIPE_ID.translate(recipeHolder.id())));
                 }

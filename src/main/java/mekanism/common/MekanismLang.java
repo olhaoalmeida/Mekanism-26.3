@@ -10,10 +10,6 @@ public enum MekanismLang implements ILangEntry {
     DEBUG_TITLE("constants", "debug_title"),
     LOG_FORMAT("constants", "log_format"),
     PACK_DESCRIPTION("constants", "pack_description"),
-    PACK_DESCRIPTION_AE2("constants", "pack_description.ae2"),
-    PACK_DESCRIPTION_BOP("constants", "pack_description.bop"),
-    PACK_DESCRIPTION_BWG("constants", "pack_description.bwg"),
-    PACK_DESCRIPTION_FD("constants", "pack_description.fd"),
     FORGE("constants", "forge"),
     INVALID_PACKET("constants", "error.packet.invalid"),
     ALPHA_WARNING("constants", "alpha_warning"),
@@ -179,7 +175,6 @@ public enum MekanismLang implements ILangEntry {
     GENERIC_LESS_THAN("generic", "less_than"),
     GENERIC_LESS_THAN_EQUAL("generic", "less_than_equal"),
     //Hold for
-    HOLD_FOR_DETAILS("tooltip", "hold_for_details"),
     HOLD_FOR_DESCRIPTION("tooltip", "hold_for_description"),
     HOLD_FOR_MODULES("tooltip", "hold_for_modules"),
     HOLD_FOR_SUPPORTED_ITEMS("tooltip", "hold_for_supported_items"),

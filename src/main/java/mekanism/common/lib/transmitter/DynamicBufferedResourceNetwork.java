@@ -102,7 +102,7 @@ public abstract class DynamicBufferedResourceNetwork<RESOURCE extends Resource, 
     @Override
     protected void forceScaleUpdate() {
         if (!container.isEmpty() && getCapacity() > 0) {
-            currentScale = (float) Math.min(1, container.amountAsLong() / (double) getCapacity());
+            currentScale = (float) MathUtils.divideToLevel(container.amountAsLong(), getCapacity());
         } else {
             currentScale = 0;
         }
@@ -160,7 +160,7 @@ public abstract class DynamicBufferedResourceNetwork<RESOURCE extends Resource, 
 
     @Override
     protected float computeContentScale() {
-        float scale = (float) (container.amountAsLong() / (double) getCapacity());
+        float scale = (float) MathUtils.divideToLevel(container.amountAsLong(), getCapacity());
         float ret = Math.max(currentScale, scale);
         if (prevTransferAmount > 0 && ret < 1) {
             ret = Math.min(1, ret + 0.02F);
@@ -175,7 +175,7 @@ public abstract class DynamicBufferedResourceNetwork<RESOURCE extends Resource, 
     }
 
     @Override
-    public Component getStoredInfo() {
+    public Component getStoredInfo(boolean hasShiftDown) {
         if (container.isEmpty()) {
             return MekanismLang.NONE.translate();
         }
@@ -183,7 +183,7 @@ public abstract class DynamicBufferedResourceNetwork<RESOURCE extends Resource, 
     }
 
     @Override
-    public Component getFlowInfo() {
+    public Component getFlowInfo(boolean hasShiftDown) {
         return MekanismLang.NETWORK_MB_PER_TICK.translate(prevTransferAmount);
     }
 

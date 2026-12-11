@@ -4,6 +4,7 @@
 > **Este é um port NÃO oficial do Mekanism para Minecraft 26.3 (NeoForge), mantido por [Almeida](https://github.com/olhaoalmeida).**
 > O projeto original é o **[Mekanism](https://github.com/mekanism/mekanism)** de Aidan C. Brady e da equipe do Mekanism; todo o crédito do mod pertence a eles.
 > Problemas deste port devem ser reportados **aqui** ([issues](https://github.com/olhaoalmeida/Mekanism-26.3/issues)), não no repositório original.
+> Versão do port: **0.1**, baseada no upstream Mekanism 10.8.0 (branch `26.3`, commit `4d21f25c`, 07/12/2026).
 > O mod continua sob a licença MIT original (veja `LICENSE`).
 >
 > Este repositório também traz os addons **More Machine** e **Evolved Mekanism** portados (pasta `addons/`), cada um com seus autores originais e Almeida como autor do port.

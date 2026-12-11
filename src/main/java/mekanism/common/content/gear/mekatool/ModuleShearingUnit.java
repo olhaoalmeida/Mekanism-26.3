@@ -17,7 +17,6 @@ import net.minecraft.core.dispenser.BlockSource;
 import net.minecraft.core.dispenser.ShearsDispenseItemBehavior;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
@@ -36,7 +35,6 @@ import net.neoforged.neoforge.common.IShearable;
 import net.neoforged.neoforge.common.ItemAbilities;
 import net.neoforged.neoforge.common.ItemAbility;
 import net.neoforged.neoforge.transfer.access.ItemAccess;
-import net.neoforged.neoforge.transfer.energy.EnergyHandler;
 import net.neoforged.neoforge.transfer.transaction.Transaction;
 import net.neoforged.neoforge.transfer.transaction.TransactionContext;
 import org.jspecify.annotations.Nullable;
@@ -54,19 +52,13 @@ public class ModuleShearingUnit implements ICustomModule<ModuleShearingUnit> {
             if (action == ItemAbilities.SHEARS_DISARM) {
                 //Only require energy if we are installed on a Meka-Tool and can thus calculate the energy required to break the block "safely"
                 // Note: We assume hardness is zero like the default is for tripwires as we don't have the target block in our current context
-                int cost = ItemMekaTool.getDestroyEnergy(container, 0, container.hasEnabled(MekanismModules.SILK_TOUCH_UNIT));
+                int cost = ItemMekaTool.getDestroyEnergy(container, 0);
+                if (container.hasEnabled(MekanismModules.SILK_TOUCH_UNIT)) {
+                    cost += MekanismConfig.gear.mekaToolEnergyUsageSilk.get();
+                }
                 return module.hasEnoughEnergy(ItemAccessUtils.sideEffectFreeAccess(instance, 1), cost);
             } else if (action == ItemAbilities.SHEARS_DIG) {
-                EnergyHandler energyHandler = module.getEnergyHandler(ItemAccessUtils.sideEffectFreeAccess(instance, 1), true);
-                if (energyHandler == null) {
-                    return false;
-                }
-                //Note: We use a hardness of zero here as that will get the minimum potential destroy energy required
-                // as that is the best guess we can currently give whether the corresponding dig action is supported
-                int energyRequired = ItemMekaTool.getDestroyEnergy(container, 0, container.hasEnabled(MekanismModules.SILK_TOUCH_UNIT));
-                int energyAvailable = energyHandler.getAmountAsInt();
-                //If we don't have enough energy to break at full speed check if the reduced speed could actually mine
-                return energyRequired <= energyAvailable || ((double) energyAvailable / energyRequired) > Mth.EPSILON;
+                return ItemMekaTool.hasEnergyForDigAction(container,  module.getEnergyHandler(ItemAccessUtils.sideEffectFreeAccess(instance, 1), true));
             } else if (action == ItemAbilities.SHEARS_TRIM) {
                 return module.hasEnoughEnergy(ItemAccessUtils.sideEffectFreeAccess(instance, 1), MekanismConfig.gear.mekaToolEnergyUsageShearTrim);
             }

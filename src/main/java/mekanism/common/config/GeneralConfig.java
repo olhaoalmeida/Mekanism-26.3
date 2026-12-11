@@ -142,7 +142,7 @@ public class GeneralConfig extends BaseMekanismConfig {
         fuelwoodTickMultiplier = CachedIntValue.wrap(this, MekanismConfigTranslations.GENERAL_FUELWOOD_DURATION.applyToBuilder(builder)
               .defineInRange("fuelwoodTickMultiplier", 1, 1, 1_000));
         resistiveHeaterEfficiency = CachedDoubleValue.wrap(this, MekanismConfigTranslations.GENERAL_RESISTIVE_EFFICIENCY.applyToBuilder(builder)
-              .defineInRange("resistiveEfficiency", 0.6, 0, 1));
+              .defineInRange("resistiveEfficiency", 0.24, 0, 1));
         builder.pop();
 
         MekanismConfigTranslations.GENERAL_CARDBOARD.applyToBuilder(builder).push("cardboard_box");
@@ -210,7 +210,7 @@ public class GeneralConfig extends BaseMekanismConfig {
         minerMaxRadius = CachedIntValue.wrap(this, MekanismConfigTranslations.GENERAL_MINER_MAX_RADIUS.applyToBuilder(builder)
               .defineInRange("maxRadius", 32, 1, Integer.MAX_VALUE));
         minerTicksPerMine = CachedIntValue.wrap(this, MekanismConfigTranslations.GENERAL_MINER_TICK_RATE.applyToBuilder(builder)
-              .defineInRange("ticksPerMine", 80, 1, Integer.MAX_VALUE));
+              .defineInRange("ticksPerMine", 4 * SharedConstants.TICKS_PER_SECOND, 1, Integer.MAX_VALUE));
         easyMinerFilters = CachedBooleanValue.wrap(this, MekanismConfigTranslations.GENERAL_MINER_EASY_FILTERS.applyToBuilder(builder)
               .define("easyMinerFilters", false));
         builder.pop();

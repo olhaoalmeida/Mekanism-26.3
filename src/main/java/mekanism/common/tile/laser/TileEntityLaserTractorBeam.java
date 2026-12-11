@@ -10,8 +10,8 @@ import mekanism.api.resource.IMekanismResourceHandler;
 import mekanism.api.upgrade.Upgrade;
 import mekanism.api.upgrade.UpgradeIds;
 import mekanism.common.Mekanism;
+import mekanism.common.block.attribute.AttributeEnergyStorage;
 import mekanism.common.capabilities.energy.BasicEnergyContainer;
-import mekanism.common.capabilities.energy.MachineEnergyContainer;
 import mekanism.common.capabilities.energy.VariableCapacityEnergyContainer;
 import mekanism.common.capabilities.holder.container.IContainerHolder;
 import mekanism.common.capabilities.holder.container.MekContainerHelper;
@@ -60,7 +60,7 @@ public class TileEntityLaserTractorBeam extends TileEntityLaserReceptor implemen
 
     @Override
     protected ISingleContainerHolder<IEnergyContainer> getInitialEnergyContainer(IContentsListener listener) {
-        energyContainer = VariableCapacityEnergyContainer.create(MachineEnergyContainer.validateBlock(this)::getStorage, BasicEnergyContainer.notExternal, BasicEnergyContainer.internalOnly, listener);
+        energyContainer = VariableCapacityEnergyContainer.create(AttributeEnergyStorage.validateBlock(this), BasicEnergyContainer.notExternal, BasicEnergyContainer.internalOnly, listener);
         return _ -> energyContainer;
     }
 

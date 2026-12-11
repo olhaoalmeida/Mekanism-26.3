@@ -21,8 +21,6 @@ import mekanism.common.inventory.container.sync.dynamic.ContainerSync;
 import mekanism.common.lib.multiblock.IValveHandler.ValveData;
 import mekanism.common.lib.multiblock.MultiblockData;
 import mekanism.common.lib.transaction.SimpleLongJournal;
-import mekanism.common.tile.TileEntityChemicalTank.GasMode;
-import mekanism.common.util.ChemicalUtils;
 import mekanism.common.util.EnergyUtils;
 import mekanism.common.util.MekanismUtils;
 import mekanism.common.util.ResourceUtils;
@@ -36,7 +34,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.FluidTags;
-import net.minecraft.util.Mth;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
@@ -51,8 +48,10 @@ import org.jspecify.annotations.Nullable;
 
 public class TurbineMultiblockData extends MultiblockData {
 
-    public static final float ROTATION_THRESHOLD = 0.001F;
-    public static final GasMode DEFAULT_DUMP_MODE = GasMode.IDLE;
+    public static final float FLOW_RATIO_UPDATE_THRESHOLD = 0.001F;
+    //todo configs? and better names
+    private static final double MIN_FLOW_ROTATION_RATIO = 0.1;//min 10% for spinny spinny
+    private static final double EXTRA_RATIO_PER_BLADE = 0.015;//extra 1.5% per blade (ignore shafts with no blades for now)
 
     private final List<BlockCapabilityCache<ResourceHandler<FluidResource>, @Nullable Direction>> fluidOutputTargets = new ArrayList<>();
     private final List<BlockCapabilityCache<EnergyHandler, @Nullable Direction>> energyOutputTargets = new ArrayList<>();
@@ -64,14 +63,12 @@ public class TurbineMultiblockData extends MultiblockData {
     public IFluidTank ventTank;
     @ContainerSync
     private final IEnergyContainer energyContainer;
-    @ContainerSync
-    @SyntheticComputerMethod(getter = "getDumpingMode")
-    public GasMode dumpMode = DEFAULT_DUMP_MODE;
     private long energyCapacity = 0;
 
     @ContainerSync
-    @SyntheticComputerMethod(getter = "getBlades")
-    public int blades;
+    private int blades;
+    @ContainerSync
+    public double minFlowRateForSpin;
     @ContainerSync
     @SyntheticComputerMethod(getter = "getVents")
     public int vents;
@@ -97,7 +94,8 @@ public class TurbineMultiblockData extends MultiblockData {
     @SyntheticComputerMethod(getter = "getFlowRate")
     public int clientFlow;
 
-    public float clientRotation;
+    @ContainerSync
+    public float clientFlowRatio;
     public float prevSteamScale;
 
     public TurbineMultiblockData(TileEntityTurbineCasing tile) {
@@ -106,6 +104,19 @@ public class TurbineMultiblockData extends MultiblockData {
         fluidTanks.add(ventTank = VariableCapacityFluidTank.output(this, () -> isFormed() ? (long) condensers * MekanismGeneratorsConfig.generators.condenserRate.get() : FluidType.BUCKET_VOLUME,
               fluid -> fluid.is(FluidTags.WATER), this));
         energyContainer = VariableCapacityEnergyContainer.create(this::getEnergyCapacity, _ -> isFormed(), automationType -> automationType.isInternal() && isFormed(), this);
+    }
+
+    @ComputerMethod(nameOverride = "getBlades")
+    public int blades() {
+        return blades;
+    }
+
+    public void setBlades(int value) {
+        if (value < 0) {
+            throw new IllegalArgumentException("value must be positive: " + value);
+        }
+        blades = value;
+        minFlowRateForSpin = MIN_FLOW_ROTATION_RATIO + value * EXTRA_RATIO_PER_BLADE;
     }
 
     @Override
@@ -137,34 +148,33 @@ public class TurbineMultiblockData extends MultiblockData {
 
         lastSteamInput = steamInputJournal.getSteamInputAndReset();
         long stored = chemicalTank.amountAsLong();
-        double flowRate = 0;
-
-        long energyNeeded = energyContainer.getNeededAsLong();
+        double flowRatio = 0;//0-1 percent of flow rate / max flow
         int flow = 0;
-        if (stored > 0 && energyNeeded > 0) {
-            double energyMultiplier = getEnergyMultiplier();
-            if (energyMultiplier >= Mth.EPSILON) {
-                double proportion = stored / (double) chemicalTank.capacityAsLong(chemicalTank.resource());
-                double origRate = getMaxFlowRateDouble();
-                double energyProportion = energyNeeded / energyMultiplier;
-                double availableRate = Math.min(stored, origRate);
-                double rate = Math.min(energyProportion, availableRate) * proportion;
-                int amountGenerated = MathUtils.clampToInt(energyMultiplier * rate);
-                if (rate > Mth.EPSILON && amountGenerated > 0) {
-                    flow = MathUtils.clampToInt(rate);
-                    try (Transaction transaction = Transaction.openRoot()) {
-                        if (energyContainer.insert(amountGenerated, transaction, AutomationType.INTERNAL) == amountGenerated &&
-                            chemicalTank.extract(chemicalTank.resource(), flow, transaction, AutomationType.INTERNAL) == flow) {
-                            flowRate = rate / origRate;
-                            int waterProduced = Math.min(flow, getMaxWaterOutput());
-                            if (ventTank.insert(FluidResource.of(Fluids.WATER), waterProduced, transaction, AutomationType.INTERNAL) == waterProduced) {
-                                //This should always return true
-                                transaction.commit();
+        if (stored > 0) {
+            try (Transaction transaction = Transaction.openRoot()) {
+                double steamFilledRatio = MathUtils.divideToLevel(stored, chemicalTank.capacityAsLong(chemicalTank.resource()));
+                double maxFlowRate = getMaxFlowRateDouble();
+                double mbToProcess = Math.min(stored, maxFlowRate) * steamFilledRatio;
+                if (mbToProcess >= 1) {
+                    flow = MathUtils.clampToInt(mbToProcess);
+                    if (chemicalTank.extract(chemicalTank.resource(), flow, transaction, AutomationType.INTERNAL) == flow) {
+                        flowRatio = mbToProcess / maxFlowRate;
+                        if (flowRatio >= minFlowRateForSpin) {
+                            int maxEnergy = getMaxProduction();
+                            int energyProduced = MathUtils.clampToInt(maxEnergy * flowRatio);
+                            if (energyProduced > 0) {
+                                //Insert energy allowing any excess to be voided/discharged into the world
+                                energyContainer.insert(energyProduced, transaction, AutomationType.INTERNAL);
                             }
-                        } else {
-                            //We were unable to actually have anything flow, so mark that as the case
-                            flow = 0;
                         }
+                        int waterProduced = Math.min(flow, getMaxWaterOutput());
+                        if (ventTank.insert(FluidResource.of(Fluids.WATER), waterProduced, transaction, AutomationType.INTERNAL) == waterProduced) {
+                            //This should always return true
+                            transaction.commit();
+                        }
+                    } else {
+                        //We were unable to actually have anything flow, so mark that as the case
+                        flow = 0;
                     }
                 }
             }
@@ -176,14 +186,11 @@ public class TurbineMultiblockData extends MultiblockData {
         }
         EnergyUtils.emit(energyOutputTargets, energyContainer, null);
 
-        if (dumpMode != GasMode.IDLE && !chemicalTank.isEmpty()) {
-            ChemicalUtils.dump(chemicalTank, dumpMode, getDumpingAmount(chemicalTank.amountAsLong()));
-        }
+        //Only update rotation if it's enough for spinning, else reset to 0
+        float newRotation = flowRatio > minFlowRateForSpin ? (float) flowRatio : 0;
 
-        float newRotation = (float) flowRate;
-
-        if (Math.abs(newRotation - clientRotation) > ROTATION_THRESHOLD) {
-            clientRotation = newRotation;
+        if (Math.abs(newRotation - clientFlowRatio) > FLOW_RATIO_UPDATE_THRESHOLD) {
+            clientFlowRatio = newRotation;
             needsPacket = true;
         }
         float scale = MekanismUtils.getScale(prevSteamScale, chemicalTank);
@@ -192,10 +199,6 @@ public class TurbineMultiblockData extends MultiblockData {
             prevSteamScale = scale;
         }
         return needsPacket;
-    }
-
-    private long getDumpingAmount(long stored) {
-        return Math.clamp(lastSteamInput * 2, stored / 50, stored);
     }
 
     public void updateVentData(List<VentData> vents) {
@@ -208,10 +211,8 @@ public class TurbineMultiblockData extends MultiblockData {
         return Math.min(rate, vents * MekanismGeneratorsConfig.generators.turbineVentChemicalFlow.get());
     }
 
-    private double getEnergyMultiplier() {
-        double baseMultiplier = ((double) MekanismGeneratorsConfig.generators.turbineEnergyPerSteam.get() / TurbineValidator.MAX_BLADES)
-               * Math.min(blades, coils * MekanismGeneratorsConfig.generators.turbineBladesPerCoil.get());
-        return baseMultiplier / MekanismGeneratorsConfig.generators.turbineSteamDivisor.getAsInt();
+    public int getUsableCoils() {
+        return Math.min(coils, TurbineValidator.MAX_BLADES / MekanismGeneratorsConfig.generators.turbineBladesPerCoil.get());
     }
 
     @Override
@@ -223,7 +224,7 @@ public class TurbineMultiblockData extends MultiblockData {
         ValueUtils.readOrEmpty(input, SerializationConstants.CHEMICAL, chemicalTank);
         ValueUtils.readOrEmpty(input, SerializationConstants.FLUID, ventTank);
         complex = input.read(SerializationConstants.COMPLEX, BlockPos.CODEC).orElse(null);
-        clientRotation = input.getFloatOr(SerializationConstants.ROTATION, 0);
+        clientFlowRatio = input.getFloatOr(SerializationConstants.FLOW_RATIO, 0);
     }
 
     @Override
@@ -237,7 +238,7 @@ public class TurbineMultiblockData extends MultiblockData {
         if (complex != null) {
             output.store(SerializationConstants.COMPLEX, BlockPos.CODEC, complex);
         }
-        output.putFloat(SerializationConstants.ROTATION, clientRotation);
+        output.putFloat(SerializationConstants.FLOW_RATIO, clientFlowRatio);
     }
 
     @ComputerMethod
@@ -268,12 +269,12 @@ public class TurbineMultiblockData extends MultiblockData {
 
     @ComputerMethod
     public int getProductionRate() {
-        return MathUtils.clampToInt(getEnergyMultiplier() * clientFlow);
+        return MathUtils.clampToInt(getMaxProduction() * clientFlowRatio);
     }
 
     @ComputerMethod
     public int getMaxProduction() {
-        return MathUtils.clampToInt(getEnergyMultiplier() * getMaxFlowRateDouble());
+        return MathUtils.multiplyClamped(getUsableCoils(), MekanismGeneratorsConfig.generators.turbineEnergyPerCoil.get());
     }
 
     @ComputerMethod
@@ -285,26 +286,6 @@ public class TurbineMultiblockData extends MultiblockData {
     public int getMaxWaterOutput() {
         return condensers * MekanismGeneratorsConfig.generators.condenserRate.get();
     }
-
-    @ComputerMethod(nameOverride = "setDumpingMode")
-    public void setDumpMode(GasMode mode) {
-        if (dumpMode != mode) {
-            dumpMode = mode;
-            markForSave();
-        }
-    }
-
-    //Computer related methods
-    @ComputerMethod
-    void incrementDumpingMode() {
-        setDumpMode(dumpMode.getNext());
-    }
-
-    @ComputerMethod
-    void decrementDumpingMode() {
-        setDumpMode(dumpMode.getPrevious());
-    }
-    //End computer related methods
 
     public record VentData(BlockPos location, Direction side) {
     }

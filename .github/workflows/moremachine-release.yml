@@ -16,7 +16,7 @@ jobs:
       - name: create release
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
-          tag="moremachine-v2.0.0-26.3-r${{ github.run_number }}"
-          gh release create "$tag" --prerelease --title "More Machine 2.0.0 (MC 26.3 / Mekanism 10.8) r${{ github.run_number }}" \
+          tag="moremachine-v0.1-26.3"
+          gh release create "$tag" --prerelease --title "More Machine 0.1 (port 26.3, baseado em 2.0.0; Mekanism 0.1)" \
             --notes "Port do More Machine (Mekanism-MoreMachine: More Machine, Advanced Factory, Large Machine, Large Generator) para NeoForge 26.3 / Mekanism 10.8. Requer o Mekanism 10.8 desta mesma repo (releases v10.8.0-26.3-r*). Testado no CI headless: compila, servidor dedicado sobe até Done e o cliente entra no mundo. NÃO testado jogando. Pendente/desativado neste build: integração JEI/EMI/SEMI de receitas, integração CraftTweaker, Distant Horizons, e integração Evolved Mekanism; alguns itens perderam tooltips/outline (marcados TODO). Receita mekmm:presser/reflector com ingrediente vazio." \
-            addons/moremachine/build/libs/mekmm-26.3-2.0.0.jar
+            addons/moremachine/build/libs/mekmm-26.3-0.1.jar

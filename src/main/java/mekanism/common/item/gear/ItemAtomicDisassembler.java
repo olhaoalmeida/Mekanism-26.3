@@ -8,10 +8,12 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import java.util.function.BooleanSupplier;
 import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.function.IntFunction;
+import java.util.function.IntSupplier;
 import mekanism.api.IDisableableEnum;
 import mekanism.api.functions.ConstantPredicates;
 import mekanism.api.math.MathUtils;
@@ -75,6 +77,8 @@ import net.minecraft.world.item.component.Weapon;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.neoforge.common.ItemAbilities;
+import net.neoforged.neoforge.common.ItemAbility;
 import net.neoforged.neoforge.common.util.Lazy;
 import net.neoforged.neoforge.event.ItemAttributeModifierEvent;
 import net.neoforged.neoforge.registries.holdersets.AnyHolderSet;
@@ -87,6 +91,9 @@ import org.jspecify.annotations.Nullable;
 
 public class ItemAtomicDisassembler extends ItemEnergized implements IItemHUDProvider, IRadialModeItem<DisassemblerMode>, IHasConditionalAttributes {
 
+    //All basic dig actions except shears
+    public static final Set<ItemAbility> ALWAYS_SUPPORTED_ACTIONS = Set.of(ItemAbilities.AXE_DIG, ItemAbilities.HOE_DIG, ItemAbilities.SHOVEL_DIG,
+          ItemAbilities.PICKAXE_DIG, ItemAbilities.SWORD_DIG);
     public static final float DISABLES_BLOCKING_FOR_SECONDS = Weapon.AXE_DISABLES_BLOCKING_FOR_SECONDS / 2;
     private static final Lazy<RadialData<DisassemblerMode>> LAZY_RADIAL_DATA = Lazy.of(() ->
           IRadialDataHelper.INSTANCE.dataForEnum(Mekanism.rl("disassembler_mode"), DisassemblerMode.NORMAL));
@@ -126,64 +133,99 @@ public class ItemAtomicDisassembler extends ItemEnergized implements IItemHUDPro
     }
 
     @Override
+    public boolean canPerformAction(ItemInstance instance, ItemAbility action) {
+        if (ALWAYS_SUPPORTED_ACTIONS.contains(action)) {
+            DisassemblerMode mode = getMode(instance);
+            if (mode == DisassemblerMode.OFF) {
+                //No-op when off
+                return false;
+            }
+            EnergyHandler energyHandler = AutomatedEnergyHandler.manual(Capabilities.ENERGY.getCapability(ItemAccessUtils.sideEffectFreeAccess(instance, 1)));
+            if (energyHandler == null) {
+                return false;
+            }
+            //Protect against any mods that might be doing transactional logic, such as if an auto clicker validates it has enough energy before calling this method
+            try (Transaction simulation = TransactionHelper.openTransactionSafe()) {
+                //Note: We use a hardness of zero here as that will get the minimum potential destroy energy required
+                // as that is the best guess we can currently give whether the corresponding dig action is supported
+                int energyRequired = getDestroyEnergy(mode.getEnergyUsage(), 0);
+                //If we don't have enough energy to break at full speed check if the reduced speed could actually mine
+                return energyHandler.extract(energyRequired, simulation) > 0;
+            }
+        }
+        return super.canPerformAction(instance, action);
+    }
+
+    @Override
     public float getDestroySpeed(ItemStack stack, BlockState state) {
+        DisassemblerMode mode = getMode(stack);
+        if (mode == DisassemblerMode.OFF) {
+            //No-op when off
+            return 0;
+        }
         EnergyHandler energyHandler = AutomatedEnergyHandler.manual(Capabilities.ENERGY.getCapability(ItemAccessUtils.sideEffectFreeAccess(stack, 1)));
         if (energyHandler == null) {
             return 0;
         }
+        //Use raw hardness to get the best guess of if it is zero or not
+        int energyRequired = getDestroyEnergy(mode.getEnergyUsage(), state.destroySpeed);
         //Protect against any mods that might be doing transactional logic, such as if an auto clicker validates it has enough energy before calling this method
         try (Transaction simulation = TransactionHelper.openTransactionSafe()) {
-            //Use raw hardness to get the best guess of if it is zero or not
-            int energyRequired = getDestroyEnergy(stack, state.destroySpeed);
             int energyAvailable = energyHandler.extract(energyRequired, simulation);
             if (energyAvailable < energyRequired) {
-                //If we can't extract all the energy we need to break it go at base speed reduced by how much we actually have available
-                return DisassemblerMode.NORMAL.getEfficiency() * ((float) energyAvailable / energyRequired);
+                //If we can't extract all the energy we need to break it go at base speed for the mode reduced by how much energy we actually have available
+                return mode.getEfficiency() * ((float) energyAvailable / energyRequired);
             }
         }
-        return getMode(stack).getEfficiency();
+        return mode.getEfficiency();
     }
 
     @Override
     public boolean mineBlock(ItemStack stack, Level world, BlockState state, BlockPos pos, LivingEntity entity) {
+        DisassemblerMode mode = getMode(stack);
+        if (mode == DisassemblerMode.OFF) {
+            //Don't allow mining
+            return false;
+        }
         EnergyHandler energyHandler = AutomatedEnergyHandler.manual(Capabilities.ENERGY.getCapability(ItemAccess.forStack(stack)));
-        if (energyHandler != null) {
-            int baseDestroyEnergy = getDestroyEnergy(stack);
-            int energyRequired = getDestroyEnergy(baseDestroyEnergy, state.getDestroySpeed(world, pos));
-            //Protect against any mods that might be doing transactional logic, such as if an auto clicker validates it has enough energy before calling this method
-            try (Transaction transaction = TransactionHelper.openTransactionSafe()) {
+        if (energyHandler == null) {
+            //Something went wrong, don't allow mining
+            return false;
+        } else if (world.isClientSide()) {
+            return true;
+        }
+        int baseDestroyEnergy = mode.getEnergyUsage();
+        int energyRequired = getDestroyEnergy(baseDestroyEnergy, state.getDestroySpeed(world, pos));
+        //Protect against any mods that might be doing transactional logic, such as if an auto clicker validates it has enough energy before calling this method
+        try (Transaction transaction = TransactionHelper.openTransactionSafe()) {
+            if (mode != DisassemblerMode.SLOW || world.getRandom().nextDouble() < MekanismConfig.gear.disassemblerSlowEnergyChance.get()) {
+                //When on slow mode, only require it some of the time
                 energyHandler.extract(energyRequired, transaction);
-                //Vein mining handling
-                if (!world.isClientSide() && entity instanceof ServerPlayer player && MekanismUtils.isPlayingMode(player) && getMode(stack) == DisassemblerMode.VEIN) {
-                    boolean hasEnergyToVeinMine;
-                    try (Transaction simulation = Transaction.open(transaction)) {
-                        hasEnergyToVeinMine = energyHandler.extract(energyRequired, simulation) == energyRequired;
-                    }
-                    // Only allow mining things that are considered an ore
-                    if (hasEnergyToVeinMine && ModuleVeinMiningUnit.canVeinBlock(state) && state.is(MekanismTags.Blocks.ATOMIC_DISASSEMBLER_ORE)) {
-                        Object2IntMap<BlockPos> found = ModuleVeinMiningUnit.findPositions(world, Map.of(pos, state), 0,
-                              Reference2BooleanMaps.singleton(state.getBlock(), true));
-                        MekanismUtils.veinMineArea(energyHandler, 0, baseDestroyEnergy, (ServerLevel) world, pos, player, stack, this, found, transaction,
-                              (_, _) -> 0,
-                              (base, hardness, distance, _) -> Mth.ceil(getDestroyEnergy(base, hardness) * (0.5 * Math.pow(distance, 1.5))));
-                    }
-                }
-                transaction.commit();
             }
+            //Vein mining handling
+            if (entity instanceof ServerPlayer player && MekanismUtils.isPlayingMode(player) && mode == DisassemblerMode.VEIN) {
+                boolean hasEnergyToVeinMine;
+                try (Transaction simulation = Transaction.open(transaction)) {
+                    hasEnergyToVeinMine = energyHandler.extract(energyRequired, simulation) == energyRequired;
+                }
+                // Only allow mining things that are considered an ore
+                if (hasEnergyToVeinMine && ModuleVeinMiningUnit.canVeinBlock(state) && state.is(MekanismTags.Blocks.ATOMIC_DISASSEMBLER_ORE)) {
+                    Object2IntMap<BlockPos> found = ModuleVeinMiningUnit.findPositions(world, Map.of(pos, state), 0,
+                          Reference2BooleanMaps.singleton(state.getBlock(), true));
+                    //Note: Because vein mining is always on "normal" mode we don't need to check if it is on slow and then reduce the energy chance sometimes
+                    // and can just pass that the energy is always used
+                    MekanismUtils.veinMineArea(energyHandler, baseDestroyEnergy, 0, 1, (ServerLevel) world, pos, player, stack, this, found, transaction,
+                          (_, _) -> 0,
+                          (base, hardness, distance, _) -> Mth.ceil(getDestroyEnergy(base, hardness) * (0.5 * Math.pow(distance, 1.5))));
+                }
+            }
+            transaction.commit();
         }
         return true;
     }
 
-    private int getDestroyEnergy(ItemInstance itemStack, float hardness) {
-        return getDestroyEnergy(getDestroyEnergy(itemStack), hardness);
-    }
-
     private static int getDestroyEnergy(int baseDestroyEnergy, float hardness) {
         return hardness == 0 ? Math.max(baseDestroyEnergy / 2, 1) : baseDestroyEnergy;
-    }
-
-    private int getDestroyEnergy(ItemInstance itemStack) {
-        return MathUtils.multiplyClamped(MekanismConfig.gear.disassemblerEnergyUsage.get(), getMode(itemStack).getEfficiency());
     }
 
     @Override
@@ -248,12 +290,12 @@ public class ItemAtomicDisassembler extends ItemEnergized implements IItemHUDPro
     }
 
     public enum DisassemblerMode implements IDisableableEnum<DisassemblerMode>, IHasEnumNameTextComponent, IRadialMode, StringRepresentable, TooltipProvider {
-        NORMAL(MekanismLang.RADIAL_EXCAVATION_SPEED_NORMAL, 20, ConstantPredicates.ALWAYS_TRUE, EnumColor.BRIGHT_GREEN, ExcavationMode.NORMAL.icon()),
-        SLOW(MekanismLang.RADIAL_EXCAVATION_SPEED_SLOW, 8, MekanismConfig.gear.disassemblerSlowMode, EnumColor.PINK, ExcavationMode.SLOW.icon()),
+        NORMAL(MekanismLang.RADIAL_EXCAVATION_SPEED_NORMAL, 20, ConstantPredicates.ALWAYS_TRUE, MekanismConfig.gear.disassemblerEnergyUsage, EnumColor.BRIGHT_GREEN, ExcavationMode.NORMAL.icon()),
+        SLOW(MekanismLang.RADIAL_EXCAVATION_SPEED_SLOW, 8, MekanismConfig.gear.disassemblerSlowMode, MekanismConfig.gear.disassemblerEnergyUsage, EnumColor.PINK, ExcavationMode.SLOW.icon()),
         //Note: Uses extreme icon as both are efficiency 128
-        FAST(MekanismLang.RADIAL_EXCAVATION_SPEED_FAST, 128, MekanismConfig.gear.disassemblerFastMode, EnumColor.RED, ExcavationMode.EXTREME.icon()),
-        VEIN(MekanismLang.RADIAL_VEIN_NORMAL, 20, MekanismConfig.gear.disassemblerVeinMining, EnumColor.AQUA, Mekanism.rl("radial/vein_normal")),
-        OFF(MekanismLang.RADIAL_EXCAVATION_SPEED_OFF, 0, ConstantPredicates.ALWAYS_TRUE, EnumColor.WHITE, ExcavationMode.OFF.icon());
+        FAST(MekanismLang.RADIAL_EXCAVATION_SPEED_FAST, 128, MekanismConfig.gear.disassemblerFastMode, MekanismConfig.gear.disassemblerFastEnergyUsage, EnumColor.RED, ExcavationMode.EXTREME.icon()),
+        VEIN(MekanismLang.RADIAL_VEIN_NORMAL, 20, MekanismConfig.gear.disassemblerVeinMining, MekanismConfig.gear.disassemblerEnergyUsage, EnumColor.AQUA, Mekanism.rl("radial/vein_normal")),
+        OFF(MekanismLang.RADIAL_EXCAVATION_SPEED_OFF, 0, ConstantPredicates.ALWAYS_TRUE, ConstantPredicates.ZERO, EnumColor.WHITE, ExcavationMode.OFF.icon());
 
         @Unmodifiable
         public static final List<DisassemblerMode> VALUES = List.of(values());
@@ -266,16 +308,18 @@ public class ItemAtomicDisassembler extends ItemEnergized implements IItemHUDPro
 
         private final String serializedName;
         private final BooleanSupplier checkEnabled;
+        private final IntSupplier energyUsage;
         private final ILangEntry langEntry;
         private final int efficiency;
         private final EnumColor color;
         private final Identifier icon;
 
-        DisassemblerMode(ILangEntry langEntry, int efficiency, BooleanSupplier checkEnabled, EnumColor color, Identifier icon) {
+        DisassemblerMode(ILangEntry langEntry, int efficiency, BooleanSupplier checkEnabled, IntSupplier energyUsage, EnumColor color, Identifier icon) {
             this.serializedName = name().toLowerCase(Locale.ROOT);
             this.langEntry = langEntry;
             this.efficiency = efficiency;
             this.checkEnabled = checkEnabled;
+            this.energyUsage = energyUsage;
             this.color = color;
             this.icon = icon;
         }
@@ -302,6 +346,10 @@ public class ItemAtomicDisassembler extends ItemEnergized implements IItemHUDPro
 
         public int getEfficiency() {
             return efficiency;
+        }
+
+        public int getEnergyUsage() {
+            return energyUsage.getAsInt();
         }
 
         @Override

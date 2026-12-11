@@ -65,6 +65,7 @@ public enum GeneratorsLang implements ILangEntry {
 
     TURBINE("turbine", "industrial_turbine"),
     TURBINE_FLOW_RATE("turbine", "flow_rate"),
+    TURBINE_FLOW_RATIO_REQUIRED("turbine", "flow_ratio_required"),
     TURBINE_STEAM_INPUT_RATE("turbine", "steam_input"),
     TURBINE_CAPACITY("turbine", "capacity"),
     TURBINE_PRODUCTION_AMOUNT("turbine", "production_amount"),
@@ -80,9 +81,6 @@ public enum GeneratorsLang implements ILangEntry {
     TURBINE_MAX_FLOW("turbine", "stats.max_flow"),
     TURBINE_MAX_PRODUCTION("turbine", "stats.max_production"),
     TURBINE_PRODUCTION("turbine", "stats.production"),
-    TURBINE_DUMPING_STEAM("turbine", "tooltip.steamdump"),
-    TURBINE_DUMPING_EXCESS_STEAM("turbine", "tooltip.steamdump_excess"),
-    TURBINE_DUMPING_STEAM_WARNING("turbine", "tooltip.steamdump.warning"),
 
     FISSION_INVALID_BAD_CONTROL_ROD("fission", "invalid_bad_control_rod"),
     FISSION_INVALID_MISSING_CONTROL_ROD("fission", "missing_control_rod"),

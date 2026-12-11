@@ -164,6 +164,13 @@ public final class MekanismUtils {
         return null;
     }
 
+    public static boolean tryGetAdvancedTooltips() {
+        if (FMLEnvironment.getDist().isClient()) {
+            return MekanismClient.tryGetAdvancedTooltips();
+        }
+        return false;
+    }
+
     public static Supplier<@Nullable RegistryAccess> registryAccess(Supplier<? extends @Nullable LevelReader> levelSupplier) {
         return () -> {
             LevelReader level = levelSupplier.get();
@@ -245,7 +252,7 @@ public final class MekanismUtils {
     }
 
     public static float getScale(float prevScale, long stored, long capacity, boolean empty) {
-        return getScale(prevScale, capacity == 0 ? 0 : (float) (stored / (double) capacity), empty, stored == capacity);
+        return getScale(prevScale, capacity == 0 ? 0 : (float) MathUtils.divideToLevel(stored, capacity), empty, stored >= capacity);
     }
 
     public static float getScale(float prevScale, IEnergyContainer container) {
@@ -256,9 +263,9 @@ public final class MekanismUtils {
             //If something went wrong just treat it as zero for the scale
             targetScale = 0;
         } else {
-            targetScale = (float) ((double) stored / capacity);
+            targetScale = (float) MathUtils.divideToLevel(stored, capacity);
         }
-        return getScale(prevScale, targetScale, container.isEmpty(), stored == capacity);
+        return getScale(prevScale, targetScale, container.isEmpty(), stored >= capacity);
     }
 
     public static float getScale(float prevScale, float targetScale, boolean empty, boolean full) {
@@ -300,10 +307,6 @@ public final class MekanismUtils {
     public static boolean isLiquidBlock(Block block) {
         //Treat bubble columns as liquids
         return block instanceof LiquidBlock || block instanceof BubbleColumnBlock;
-    }
-
-    public static int calculateUsage(long capacity) {
-        return Math.max(1, MathUtils.clampToInt(0.005 * capacity));
     }
 
     /// Gets a rounded energy display of a defined amount of energy.
@@ -475,7 +478,7 @@ public final class MekanismUtils {
     ///
     /// @return A redstone level based on the percentage of the amount stored.
     public static int redstoneLevelFromContents(long amount, long capacity) {
-        double fractionFull = capacity <= 0 ? 0 : ((double) amount / capacity);
+        double fractionFull = capacity <= 0 ? 0 : MathUtils.divideToLevel(amount, capacity);
         return Mth.lerpDiscrete((float) fractionFull, Redstone.SIGNAL_NONE, Redstone.SIGNAL_MAX);
     }
 
@@ -579,7 +582,7 @@ public final class MekanismUtils {
         return fluidsIn;
     }
 
-    public static void veinMineArea(EnergyHandler energyHandler, int baseBlastEnergy, int baseVeinEnergy, ServerLevel world, BlockPos pos, ServerPlayer player,
+    public static void veinMineArea(EnergyHandler energyHandler, int baseEnergy, int silkEnergy, double energyUsageChance, ServerLevel world, BlockPos pos, ServerPlayer player,
           ItemStack stack, Item usedTool, Object2IntMap<BlockPos> found, TransactionContext transaction, BlastEnergyFunction blastEnergy, VeinEnergyFunction veinEnergy) {
         Stat<Item> itemStat = Stats.ITEM_USED.get(usedTool);
         for (ObjectIterator<Object2IntMap.Entry<BlockPos>> iterator = Object2IntMaps.fastIterator(found); iterator.hasNext(); ) {
@@ -596,17 +599,24 @@ public final class MekanismUtils {
             if (hardness == Block.INDESTRUCTIBLE) {
                 continue;
             }
-            int distance = foundEntry.getIntValue();
-            int destroyEnergy = distance == 0 ? blastEnergy.calc(baseBlastEnergy, hardness) : veinEnergy.calc(baseVeinEnergy, hardness, distance, targetState);
             try (Transaction subTransaction = Transaction.open(transaction)) {
-                if (energyHandler.extract(destroyEnergy, subTransaction) < destroyEnergy) {
-                    //If we don't have energy to break the block continue
-                    //Note: We do not break as given the energy scales with hardness, so it is possible we still have energy to break another block
-                    // Given we validate the blocks are the same but their block states may be different thus making them have different
-                    // block hardness values in a modded context
-                    continue;
+                if (energyHandler.extract(silkEnergy, subTransaction) < silkEnergy) {
+                    //We don't have enough energy to mine with silk touch, that means we never will so just break
+                    break;
                 }
-                //Note: This only gets fired on the server, so technically it may redundantly sync the cancellation to the client
+                if (energyUsageChance >= 1 || energyUsageChance > 0 && world.getRandom().nextDouble() < energyUsageChance) {
+                    int distance = foundEntry.getIntValue();
+                    int destroyEnergy = distance == 0 ? blastEnergy.calc(baseEnergy, hardness) : veinEnergy.calc(baseEnergy, hardness, distance, targetState);
+                    //Only use energy if we always use it, or if our chance passes
+                    if (energyHandler.extract(destroyEnergy, subTransaction) < destroyEnergy) {
+                        //If we don't have energy to break the block continue
+                        //Note: We do not break as given the energy scales with hardness, so it is possible we still have energy to break another block
+                        // Given we validate the blocks are the same but their block states may be different thus making them have different
+                        // block hardness values in a modded context
+                        continue;
+                    }
+                }
+                //Note: This only gets fired on the server, so technically it may redundantly sync the cancellation to the client,
                 // but it doesn't really matter if the client just thinks the block is what it already was
                 BreakBlockEvent event = CommonHooks.fireBlockBreak(world, player.gameMode(), player, foundPos, targetState);
                 if (event.isCanceled()) {
