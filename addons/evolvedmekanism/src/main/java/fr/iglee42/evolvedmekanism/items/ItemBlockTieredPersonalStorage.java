@@ -13,7 +13,7 @@ import net.neoforged.neoforge.transfer.access.ItemAccess;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 import net.neoforged.neoforge.transfer.transaction.TransactionContext;
 import java.util.ArrayList;
-import mekanism.common.item.block.ItemBlockTooltip;
+import mekanism.common.item.block.MekanismBlockItem;
 import mekanism.common.item.interfaces.IDroppableContents;
 import mekanism.common.item.interfaces.IGuiItem;
 import mekanism.common.lib.security.ItemSecurityUtils;
@@ -34,7 +34,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import java.util.Collections;
 import java.util.List;
 
-public class ItemBlockTieredPersonalStorage extends ItemBlockTooltip implements IDroppableContents, IGuiItem {
+public class ItemBlockTieredPersonalStorage extends MekanismBlockItem implements IDroppableContents, IGuiItem {
 
     private final Identifier openStat;
     private final PersonalStorageTier tier;

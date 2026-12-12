@@ -27,7 +27,7 @@ import mekanism.common.block.prefab.BlockFactoryMachine;
 import mekanism.common.capabilities.Capabilities;
 import mekanism.common.content.blocktype.FactoryType;
 import mekanism.common.integration.computer.ComputerCapabilityHelper;
-import mekanism.common.item.block.ItemBlockChemicalTank;
+import mekanism.common.item.block.MekanismBlockItem;
 import mekanism.common.registration.impl.BlockRegistryObject;
 import mekanism.common.registration.impl.TileEntityTypeDeferredRegister;
 import mekanism.common.registration.impl.TileEntityTypeRegistryObject;
@@ -157,7 +157,7 @@ public class EMTileEntityTypes {
     public static final TileEntityTypeRegistryObject<TileEntityChemicalTank> DENSE_CHEMICAL_TANK = registerChemicalTank(EMBlocks.DENSE_CHEMICAL_TANK);
     public static final TileEntityTypeRegistryObject<TileEntityChemicalTank> MULTIVERSAL_CHEMICAL_TANK = registerChemicalTank(EMBlocks.MULTIVERSAL_CHEMICAL_TANK);
 
-    private static TileEntityTypeRegistryObject<TileEntityChemicalTank> registerChemicalTank(BlockRegistryObject<?, ItemBlockChemicalTank> block) {
+    private static TileEntityTypeRegistryObject<TileEntityChemicalTank> registerChemicalTank(BlockRegistryObject<?, MekanismBlockItem> block) {
         return TILE_ENTITY_TYPES.mekBuilder(block, (pos, state) -> new TileEntityChemicalTank(block, pos, state))
                 .serverTicker(TileEntityMekanism::tickServer)
                 .withSimple(Capabilities.CONFIG_CARD)

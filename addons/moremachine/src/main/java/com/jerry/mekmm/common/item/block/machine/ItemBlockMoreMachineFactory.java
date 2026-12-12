@@ -14,7 +14,7 @@ import mekanism.common.block.attribute.Attribute;
 import mekanism.common.block.prefab.BlockTile;
 import mekanism.common.component.component.AttachedEjector;
 import mekanism.common.component.component.AttachedSideConfig;
-import mekanism.common.item.block.ItemBlockTooltip;
+import mekanism.common.item.block.MekanismBlockItem;
 import mekanism.common.registries.MekanismDataComponents;
 import mekanism.common.tier.FactoryTier;
 
@@ -28,7 +28,7 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.function.Consumer;
 
-public class ItemBlockMoreMachineFactory extends ItemBlockTooltip {
+public class ItemBlockMoreMachineFactory extends MekanismBlockItem {
 
     private static AttachedSideConfig getSideConfig(BlockMoreFactoryMachine.BlockMoreMachineFactory<?> block) {
         return switch (Attribute.getOrThrow(block.builtInRegistryHolder(), MoreMachineAttributeFactoryType.class).getMoreMachineFactoryType()) {

@@ -1,5 +1,11 @@
 package fr.iglee42.evolvedmekanism.registries;
 
+import mekanism.common.item.block.MekanismBlockItem;
+import mekanism.common.tile.TileEntityChemicalTank.GasMode;
+import mekanism.common.tier.ChemicalTankTier;
+import mekanism.common.tier.InductionCellTier;
+import mekanism.common.block.attribute.Attribute;
+import mekanism.common.component.containers.energy.EnergyContainerBuilder;
 import com.google.common.collect.HashBasedTable;
 import com.google.common.collect.Table;
 import fr.iglee42.evolvedmekanism.EvolvedMekanism;
@@ -62,8 +68,7 @@ import mekanism.common.block.prefab.BlockTile.BlockTileModel;
 import mekanism.common.block.transmitter.*;
 import mekanism.common.content.blocktype.*;
 import mekanism.common.item.block.*;
-import mekanism.common.item.block.machine.ItemBlockFluidTank;
-import mekanism.common.item.block.machine.ItemBlockLaserTractorBeam;
+import mekanism.common.item.block.ItemBlockFluidTank;
 import mekanism.common.lib.transmitter.TransmissionType;
 import mekanism.common.recipe.MekanismRecipeType;
 import mekanism.common.recipe.lookup.cache.InputRecipeCache;
@@ -111,7 +116,7 @@ public class EMBlocks {
     public static final BlockDeferredRegister BLOCKS = new BlockDeferredRegister(EvolvedMekanism.MODID);
     public static final DeferredRegister.Blocks BLOCKS_NO_ITEMS = DeferredRegister.createBlocks(EvolvedMekanism.MODID);
 
-    private static final Table<FactoryTier, FactoryType, BlockRegistryObject<BlockFactory<?>, ItemBlockTooltip>> FACTORIES = HashBasedTable.create();
+    private static final Table<FactoryTier, FactoryType, BlockRegistryObject<BlockFactory<?>, MekanismBlockItem>> FACTORIES = HashBasedTable.create();
     public static final Map<EMOreType, EMOreBlockType> ORES = new LinkedHashMap<>();
 
     static {
@@ -133,10 +138,10 @@ public class EMBlocks {
 
         EMOreType ore = EMOreType.NOCTIS_ROZULI;
         String name = ore.getResource().getRegistrySuffix() + "_ore";
-        BlockRegistryObject<EMBlockOre, ItemBlockTooltip> stoneOre = registerBlock(name, properties -> new EMBlockOre(ore, EMBlockOre.defaultProperties(properties)));
-        BlockRegistryObject<EMBlockOre, ItemBlockTooltip> deepslateOre = BLOCKS.register("deepslate_" + name, () -> BlockBehaviour.Properties.ofLegacyCopy(stoneOre.value()),
+        BlockRegistryObject<EMBlockOre, MekanismBlockItem> stoneOre = registerBlock(name, properties -> new EMBlockOre(ore, EMBlockOre.defaultProperties(properties)));
+        BlockRegistryObject<EMBlockOre, MekanismBlockItem> deepslateOre = BLOCKS.register("deepslate_" + name, () -> BlockBehaviour.Properties.ofLegacyCopy(stoneOre.value()),
                 properties -> new EMBlockOre(ore, properties.mapColor(MapColor.DEEPSLATE)
-                        .strength(4.5F, 3).sound(SoundType.DEEPSLATE)), ItemBlockTooltip::new);
+                        .strength(4.5F, 3).sound(SoundType.DEEPSLATE)), MekanismBlockItem::new);
         BLOCKS_NO_ITEMS.registerBlock(name+"_natural", props -> new BlockNoctisRozuliOre(ore, EMBlockOre.defaultProperties(props)));
         BLOCKS_NO_ITEMS.register("deepslate_" + name + "_natural",
                 id -> new BlockNoctisRozuliOre(ore, BlockBehaviour.Properties.ofLegacyCopy(stoneOre.value()).setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BLOCK, id)).mapColor(MapColor.DEEPSLATE)
@@ -145,13 +150,13 @@ public class EMBlocks {
 
         ORES.put(ore,new EMOreBlockType(stoneOre, deepslateOre));
     }
-    public static final BlockRegistryObject<BlockBasicMultiblock<TileEntityAPTCasing>, ItemBlockTooltip> APT_CASING = registerBlock("apt_casing", properties -> new BlockBasicMultiblock<>(EMBlockTypes.APT_CASING, BlockBasicMultiblock.defaultProperties(properties).mapColor(MapColor.COLOR_MAGENTA)), Rarity.EPIC);
-    public static final BlockRegistryObject<BlockBasicMultiblock<TileEntityAPTPort>, ItemBlockTooltip> APT_PORT = registerBlock("apt_port", properties -> new BlockBasicMultiblock<>(EMBlockTypes.APT_PORT, BlockBasicMultiblock.defaultProperties(properties).mapColor(MapColor.COLOR_MAGENTA)), Rarity.EPIC);
-    public static final BlockRegistryObject<BlockTile<TileEntitySuperchargingElement, BlockTypeTile<TileEntitySuperchargingElement>>, ItemBlockTooltip> SUPERCHARGING_ELEMENT = registerBlock("supercharging_element", properties -> new BlockTile<>(EMBlockTypes.SUPERCHARGING_ELEMENT, BlockTile.defaultProperties(properties).mapColor(MapColor.COLOR_MAGENTA)));
+    public static final BlockRegistryObject<BlockBasicMultiblock<TileEntityAPTCasing>, MekanismBlockItem> APT_CASING = registerBlock("apt_casing", properties -> new BlockBasicMultiblock<>(EMBlockTypes.APT_CASING, BlockBasicMultiblock.defaultProperties(properties).mapColor(MapColor.COLOR_MAGENTA)), Rarity.EPIC);
+    public static final BlockRegistryObject<BlockBasicMultiblock<TileEntityAPTPort>, MekanismBlockItem> APT_PORT = registerBlock("apt_port", properties -> new BlockBasicMultiblock<>(EMBlockTypes.APT_PORT, BlockBasicMultiblock.defaultProperties(properties).mapColor(MapColor.COLOR_MAGENTA)), Rarity.EPIC);
+    public static final BlockRegistryObject<BlockTile<TileEntitySuperchargingElement, BlockTypeTile<TileEntitySuperchargingElement>>, MekanismBlockItem> SUPERCHARGING_ELEMENT = registerBlock("supercharging_element", properties -> new BlockTile<>(EMBlockTypes.SUPERCHARGING_ELEMENT, BlockTile.defaultProperties(properties).mapColor(MapColor.COLOR_MAGENTA)));
 
 
-    public static final BlockRegistryObject<BlockFactoryMachine<TileEntityAlloyer, Machine.FactoryMachine<TileEntityAlloyer>>, ItemBlockTooltip> ALLOYER = BLOCKS.register("alloyer", properties -> new BlockFactoryMachine<>(EMBlockTypes.ALLOYER, BlockTile.defaultProperties(properties).mapColor(BlockResourceInfo.STEEL.getMapColor())),
-            (block, properties) -> new ItemBlockTooltip(block, properties
+    public static final BlockRegistryObject<BlockFactoryMachine<TileEntityAlloyer, Machine.FactoryMachine<TileEntityAlloyer>>, MekanismBlockItem> ALLOYER = BLOCKS.register("alloyer", properties -> new BlockFactoryMachine<>(EMBlockTypes.ALLOYER, BlockTile.defaultProperties(properties).mapColor(BlockResourceInfo.STEEL.getMapColor())),
+            (block, properties) -> new MekanismBlockItem(block, properties
                     .component(MekanismDataComponents.DETAILS, Unit.INSTANCE)
                     .component(MekanismDataComponents.EJECTOR, AttachedEjector.DEFAULT)
                     .component(MekanismDataComponents.SIDE_CONFIG, AttachedSideConfig.EXTRA_MACHINE)
@@ -165,8 +170,8 @@ public class EMBlocks {
             .build()
     ));
 
-    public static final BlockRegistryObject<BlockFactoryMachine<TileEntityFluidCombiner, Machine.FactoryMachine<TileEntityFluidCombiner>>, ItemBlockTooltip> FLUID_COMBINER = BLOCKS.register("fluid_combiner", properties -> new BlockFactoryMachine<>(EMBlockTypes.FLUID_COMBINER, BlockTile.defaultProperties(properties).mapColor(BlockResourceInfo.STEEL.getMapColor())),
-            (block, properties) -> new ItemBlockTooltip(block, properties
+    public static final BlockRegistryObject<BlockFactoryMachine<TileEntityFluidCombiner, Machine.FactoryMachine<TileEntityFluidCombiner>>, MekanismBlockItem> FLUID_COMBINER = BLOCKS.register("fluid_combiner", properties -> new BlockFactoryMachine<>(EMBlockTypes.FLUID_COMBINER, BlockTile.defaultProperties(properties).mapColor(BlockResourceInfo.STEEL.getMapColor())),
+            (block, properties) -> new MekanismBlockItem(block, properties
                     .component(MekanismDataComponents.DETAILS, Unit.INSTANCE)
                     .component(MekanismDataComponents.EJECTOR, AttachedEjector.DEFAULT)
                     .component(MekanismDataComponents.SIDE_CONFIG, EMAttachedSideConfig.FLUID_COMBINER_MACHINE)
@@ -185,8 +190,8 @@ public class EMBlocks {
                     .addEnergy()
                     .build()));
 
-    public static final BlockRegistryObject<BlockFactoryMachine<TileEntityFluidAlloyer, Machine.FactoryMachine<TileEntityFluidAlloyer>>, ItemBlockTooltip> FLUID_ALLOYER = BLOCKS.register("fluid_alloyer", properties -> new BlockFactoryMachine<>(EMBlockTypes.FLUID_ALLOYER, BlockTile.defaultProperties(properties).mapColor(BlockResourceInfo.STEEL.getMapColor())),
-            (block, properties) -> new ItemBlockTooltip(block, properties
+    public static final BlockRegistryObject<BlockFactoryMachine<TileEntityFluidAlloyer, Machine.FactoryMachine<TileEntityFluidAlloyer>>, MekanismBlockItem> FLUID_ALLOYER = BLOCKS.register("fluid_alloyer", properties -> new BlockFactoryMachine<>(EMBlockTypes.FLUID_ALLOYER, BlockTile.defaultProperties(properties).mapColor(BlockResourceInfo.STEEL.getMapColor())),
+            (block, properties) -> new MekanismBlockItem(block, properties
                     .component(MekanismDataComponents.DETAILS, Unit.INSTANCE)
                     .component(MekanismDataComponents.EJECTOR, AttachedEjector.DEFAULT)
                     .component(MekanismDataComponents.SIDE_CONFIG, EMAttachedSideConfig.FLUID_ALLOYER_MACHINE)
@@ -207,9 +212,9 @@ public class EMBlocks {
                     .addEnergy()
                     .build()));
 
-    public static final BlockRegistryObject<BlockTileModel<TileEntityChemixer, Machine<TileEntityChemixer>>, ItemBlockTooltip> CHEMIXER =
+    public static final BlockRegistryObject<BlockTileModel<TileEntityChemixer, Machine<TileEntityChemixer>>, MekanismBlockItem> CHEMIXER =
             BLOCKS.register("chemixer", properties -> new BlockTileModel<>(EMBlockTypes.CHEMIXER, BlockTile.defaultProperties(properties).mapColor(BlockResourceInfo.STEEL.getMapColor())),
-                    (block, properties) -> new ItemBlockTooltip(block, properties
+                    (block, properties) -> new MekanismBlockItem(block, properties
                     .component(MekanismDataComponents.DETAILS, Unit.INSTANCE)
                             .component(MekanismDataComponents.EJECTOR, AttachedEjector.DEFAULT)
                             .component(MekanismDataComponents.SIDE_CONFIG, EMAttachedSideConfig.CHEMIXER_MACHINE)
@@ -225,9 +230,9 @@ public class EMBlocks {
                             .build()
                     )
             );
-    public static final BlockRegistryObject<BlockTileModel<TileEntityMelter, Machine<TileEntityMelter>>,  ItemBlockTooltip> MELTER =
+    public static final BlockRegistryObject<BlockTileModel<TileEntityMelter, Machine<TileEntityMelter>>,  MekanismBlockItem> MELTER =
             BLOCKS.register("thermalizer", properties -> new BlockTileModel<>(EMBlockTypes.MELTER, BlockTile.defaultProperties(properties).mapColor(BlockResourceInfo.STEEL.getMapColor())),
-                    (block, properties) -> new ItemBlockTooltip(block, properties
+                    (block, properties) -> new MekanismBlockItem(block, properties
                     .component(MekanismDataComponents.DETAILS, Unit.INSTANCE)
                             .component(MekanismDataComponents.EJECTOR, AttachedEjector.DEFAULT)
                             .component(MekanismDataComponents.SIDE_CONFIG, EMAttachedSideConfig.MELTER_MACHINE)
@@ -242,9 +247,9 @@ public class EMBlocks {
                             .build()
                     )
             );
-    public static final BlockRegistryObject<BlockTileModel<TileEntitySolidifier, Machine<TileEntitySolidifier>>,   ItemBlockTooltip> SOLIDIFIER =
+    public static final BlockRegistryObject<BlockTileModel<TileEntitySolidifier, Machine<TileEntitySolidifier>>,   MekanismBlockItem> SOLIDIFIER =
             BLOCKS.register("solidification_chamber", properties -> new BlockTileModel<>(EMBlockTypes.SOLIDIFIER, BlockTile.defaultProperties(properties).mapColor(BlockResourceInfo.STEEL.getMapColor())),
-                    (block, properties) -> new ItemBlockTooltip(block, properties
+                    (block, properties) -> new MekanismBlockItem(block, properties
                     .component(MekanismDataComponents.DETAILS, Unit.INSTANCE)
                             .component(MekanismDataComponents.EJECTOR, AttachedEjector.DEFAULT)
                             .component(MekanismDataComponents.SIDE_CONFIG, EMAttachedSideConfig.SOLIDIFICATION_MACHINE)
@@ -260,9 +265,9 @@ public class EMBlocks {
                             .build()
                     ));
 
-    public static final BlockRegistryObject<BlockTileModel<TileEntityLunarNeutronActivator, Machine<TileEntityLunarNeutronActivator>>, ItemBlockTooltip> LUNAR_NEUTRON_ACTIVATOR =
+    public static final BlockRegistryObject<BlockTileModel<TileEntityLunarNeutronActivator, Machine<TileEntityLunarNeutronActivator>>, MekanismBlockItem> LUNAR_NEUTRON_ACTIVATOR =
             BLOCKS.register("lunar_neutron_activator", properties -> new BlockTileModel<>(EMBlockTypes.LUNAR_NEUTRON_ACTIVATOR, BlockTile.defaultProperties(properties).mapColor(MapColor.COLOR_PINK)),
-                    (block, properties) -> new ItemBlockTooltip(block, properties
+                    (block, properties) -> new MekanismBlockItem(block, properties
                     .component(MekanismDataComponents.DETAILS, Unit.INSTANCE)
                             .component(MekanismDataComponents.EJECTOR, AttachedEjector.DEFAULT)
                             .component(MekanismDataComponents.SIDE_CONFIG, AttachedSideConfig.SNA)
@@ -280,9 +285,9 @@ public class EMBlocks {
             );
 
 
-    public static final BlockRegistryObject<BlockTileModel<TileEntityLaserDisenchanter, BlockTypeTile<TileEntityLaserDisenchanter>>, ItemBlockLaserTractorBeam> LASER_DISENCHANTER =
-            BLOCKS.register("laser_disenchanter", properties -> new BlockTileModel<>(EMBlockTypes.LASER_DISENCHANTER, BlockTile.defaultProperties(properties).mapColor(MapColor.COLOR_GRAY)), ItemBlockLaserTractorBeam::new
-            ).forItemHolder(holder -> holder.addAttachmentOnlyContainers(ContainerType.ITEM,() ->
+    public static final BlockRegistryObject<BlockTileModel<TileEntityLaserDisenchanter, BlockTypeTile<TileEntityLaserDisenchanter>>, MekanismBlockItem> LASER_DISENCHANTER =
+            BLOCKS.registerMekItem("laser_disenchanter", properties -> new BlockTileModel<>(EMBlockTypes.LASER_DISENCHANTER, BlockTile.defaultProperties(properties).mapColor(MapColor.COLOR_GRAY))
+            ).forItemHolder(holder -> holder.addAttachmentOnlyContainers(ContainerType.ENERGY, () -> EnergyContainerBuilder.manualStorageCreator(EMBlockTypes.LASER_DISENCHANTER)).addAttachmentOnlyContainers(ContainerType.ITEM,() ->
                     ItemSlotsBuilder.builder()
                             .addOutput(2 * 6)
                             .addChemicalDrainSlot(0)
@@ -292,8 +297,8 @@ public class EMBlocks {
                             .addBasic(TileEntityLaserDisenchanter.MAX_GAS,stack->stack.is(EMChemicals.CRYONOCTIS))
                             .build()));
 
-    public static final BlockRegistryObject<BlockTileModel<TileEntityEnchantingStation, BlockTypeTile<TileEntityEnchantingStation>>, ItemBlockTooltip> ENCHANTING_STATION =
-            BLOCKS.registerDetails("enchanting_station", properties -> new BlockTileModel<>(EMBlockTypes.ENCHANTING_STATION, BlockTile.defaultProperties(properties).mapColor(BlockResourceInfo.STEEL.getMapColor())))
+    public static final BlockRegistryObject<BlockTileModel<TileEntityEnchantingStation, BlockTypeTile<TileEntityEnchantingStation>>, MekanismBlockItem> ENCHANTING_STATION =
+            BLOCKS.registerMekItem("enchanting_station", properties -> new BlockTileModel<>(EMBlockTypes.ENCHANTING_STATION, BlockTile.defaultProperties(properties).mapColor(BlockResourceInfo.STEEL.getMapColor())))
                     .forItemHolder(holder ->
                             holder.addAttachmentOnlyContainers(ContainerType.ITEM,
                                     () -> ItemSlotsBuilder.builder()
@@ -306,9 +311,9 @@ public class EMBlocks {
                                             .addBasic(TileEntityEnchantingStation.MAX_GAS, stack -> stack.is(EMChemicals.CRYONOCTIS))
                                             .build()));
 
-    public static final BlockRegistryObject<BlockTile<TileEntityEnchantmentSorter, BlockTypeTile<TileEntityEnchantmentSorter>>, ItemBlockTooltip> SORTIFICHANTOR =
+    public static final BlockRegistryObject<BlockTile<TileEntityEnchantmentSorter, BlockTypeTile<TileEntityEnchantmentSorter>>, MekanismBlockItem> SORTIFICHANTOR =
             BLOCKS.register("sortifichantor", properties -> new BlockTile<>(EMBlockTypes.SORTIFICHANTOR, BlockTile.defaultProperties(properties).mapColor(BlockResourceInfo.STEEL.getMapColor())),
-                    (block, properties) -> new ItemBlockTooltip(block, properties
+                    (block, properties) -> new MekanismBlockItem(block, properties
                     .component(MekanismDataComponents.DETAILS, Unit.INSTANCE)
                             .component(MekanismDataComponents.FILTER_AWARE, FilterAware.EMPTY)
                             .component(MekanismDataComponents.EJECTOR, AttachedEjector.DEFAULT)
@@ -339,11 +344,11 @@ public class EMBlocks {
     public static final BlockRegistryObject<BlockBin, ItemBlockBin> DENSE_BIN = registerBin(EMBlockTypes.DENSE_BIN);
     public static final BlockRegistryObject<BlockBin, ItemBlockBin> MULTIVERSAL_BIN = registerBin(EMBlockTypes.MULTIVERSAL_BIN);
 
-    public static final BlockRegistryObject<BlockTile<TileEntityInductionCell, BlockTypeTile<TileEntityInductionCell>>, ItemBlockInductionCell> OVERCLOCKED_INDUCTION_CELL = registerInductionCell(EMBlockTypes.OVERCLOCKED_INDUCTION_CELL);
-    public static final BlockRegistryObject<BlockTile<TileEntityInductionCell, BlockTypeTile<TileEntityInductionCell>>, ItemBlockInductionCell> QUANTUM_INDUCTION_CELL = registerInductionCell(EMBlockTypes.QUANTUM_INDUCTION_CELL);
-    public static final BlockRegistryObject<BlockTile<TileEntityInductionCell, BlockTypeTile<TileEntityInductionCell>>, ItemBlockInductionCell> DENSE_INDUCTION_CELL = registerInductionCell(EMBlockTypes.DENSE_INDUCTION_CELL);
-    public static final BlockRegistryObject<BlockTile<TileEntityInductionCell, BlockTypeTile<TileEntityInductionCell>>, ItemBlockInductionCell> MULTIVERSAL_INDUCTION_CELL = registerInductionCell(EMBlockTypes.MULTIVERSAL_INDUCTION_CELL);
-    public static final BlockRegistryObject<BlockTile<TileEntityInductionCell, BlockTypeTile<TileEntityInductionCell>>, ItemBlockInductionCell> CREATIVE_INDUCTION_CELL = registerInductionCell(EMBlockTypes.CREATIVE_INDUCTION_CELL);
+    public static final BlockRegistryObject<BlockTile<TileEntityInductionCell, BlockTypeTile<TileEntityInductionCell>>, BlockItem> OVERCLOCKED_INDUCTION_CELL = registerInductionCell(EMBlockTypes.OVERCLOCKED_INDUCTION_CELL);
+    public static final BlockRegistryObject<BlockTile<TileEntityInductionCell, BlockTypeTile<TileEntityInductionCell>>, BlockItem> QUANTUM_INDUCTION_CELL = registerInductionCell(EMBlockTypes.QUANTUM_INDUCTION_CELL);
+    public static final BlockRegistryObject<BlockTile<TileEntityInductionCell, BlockTypeTile<TileEntityInductionCell>>, BlockItem> DENSE_INDUCTION_CELL = registerInductionCell(EMBlockTypes.DENSE_INDUCTION_CELL);
+    public static final BlockRegistryObject<BlockTile<TileEntityInductionCell, BlockTypeTile<TileEntityInductionCell>>, BlockItem> MULTIVERSAL_INDUCTION_CELL = registerInductionCell(EMBlockTypes.MULTIVERSAL_INDUCTION_CELL);
+    public static final BlockRegistryObject<BlockTile<TileEntityInductionCell, BlockTypeTile<TileEntityInductionCell>>, BlockItem> CREATIVE_INDUCTION_CELL = registerInductionCell(EMBlockTypes.CREATIVE_INDUCTION_CELL);
 
     public static final BlockRegistryObject<BlockTile<TileEntityInductionProvider, BlockTypeTile<TileEntityInductionProvider>>, BlockItem> OVERCLOCKED_INDUCTION_PROVIDER = registerInductionProvider(EMBlockTypes.OVERCLOCKED_INDUCTION_PROVIDER);
     public static final BlockRegistryObject<BlockTile<TileEntityInductionProvider, BlockTypeTile<TileEntityInductionProvider>>, BlockItem> QUANTUM_INDUCTION_PROVIDER = registerInductionProvider(EMBlockTypes.QUANTUM_INDUCTION_PROVIDER);
@@ -391,10 +396,10 @@ public class EMBlocks {
     public static final BlockRegistryObject<BlockSmallTransmitter<TileEntityThermodynamicConductor>, BlockItem> MULTIVERSAL_THERMODYNAMIC_CONDUCTOR = registerThermodynamicConductor(EMBlockTypes.MULTIVERSAL_THERMODYNAMIC_CONDUCTOR);
     public static final BlockRegistryObject<BlockSmallTransmitter<TileEntityThermodynamicConductor>, BlockItem> CREATIVE_THERMODYNAMIC_CONDUCTOR = registerThermodynamicConductor(EMBlockTypes.CREATIVE_THERMODYNAMIC_CONDUCTOR);
 
-    public static final BlockRegistryObject<BlockTileModel<TileEntityChemicalTank, Machine<TileEntityChemicalTank>>, ItemBlockChemicalTank> OVERCLOCKED_CHEMICAL_TANK = registerChemicalTank(EMBlockTypes.OVERCLOCKED_CHEMICAL_TANK);
-    public static final BlockRegistryObject<BlockTileModel<TileEntityChemicalTank, Machine<TileEntityChemicalTank>>, ItemBlockChemicalTank> QUANTUM_CHEMICAL_TANK = registerChemicalTank(EMBlockTypes.QUANTUM_CHEMICAL_TANK);
-    public static final BlockRegistryObject<BlockTileModel<TileEntityChemicalTank, Machine<TileEntityChemicalTank>>, ItemBlockChemicalTank> DENSE_CHEMICAL_TANK = registerChemicalTank(EMBlockTypes.DENSE_CHEMICAL_TANK);
-    public static final BlockRegistryObject<BlockTileModel<TileEntityChemicalTank, Machine<TileEntityChemicalTank>>, ItemBlockChemicalTank> MULTIVERSAL_CHEMICAL_TANK = registerChemicalTank(EMBlockTypes.MULTIVERSAL_CHEMICAL_TANK);
+    public static final BlockRegistryObject<BlockTileModel<TileEntityChemicalTank, Machine<TileEntityChemicalTank>>, MekanismBlockItem> OVERCLOCKED_CHEMICAL_TANK = registerChemicalTank(EMBlockTypes.OVERCLOCKED_CHEMICAL_TANK);
+    public static final BlockRegistryObject<BlockTileModel<TileEntityChemicalTank, Machine<TileEntityChemicalTank>>, MekanismBlockItem> QUANTUM_CHEMICAL_TANK = registerChemicalTank(EMBlockTypes.QUANTUM_CHEMICAL_TANK);
+    public static final BlockRegistryObject<BlockTileModel<TileEntityChemicalTank, Machine<TileEntityChemicalTank>>, MekanismBlockItem> DENSE_CHEMICAL_TANK = registerChemicalTank(EMBlockTypes.DENSE_CHEMICAL_TANK);
+    public static final BlockRegistryObject<BlockTileModel<TileEntityChemicalTank, Machine<TileEntityChemicalTank>>, MekanismBlockItem> MULTIVERSAL_CHEMICAL_TANK = registerChemicalTank(EMBlockTypes.MULTIVERSAL_CHEMICAL_TANK);
 
     public static final BlockRegistryObject<BlockTieredPersonnalBarrel, ItemBlockTieredPersonalStorage> ADVANCED_PERSONAL_BARREL =registerPersonalBarrel(EMBlockTypes.ADVANCED_PERSONAL_BARREL, PersonalStorageTier.ADVANCED);
     public static final BlockRegistryObject<BlockTieredPersonnalBarrel, ItemBlockTieredPersonalStorage> ELITE_PERSONAL_BARREL =registerPersonalBarrel(EMBlockTypes.ELITE_PERSONAL_BARREL, PersonalStorageTier.ELITE);
@@ -417,30 +422,30 @@ public class EMBlocks {
 
     private static void registerOre(OreType ore) {
         String name = ore.getResource().getRegistrySuffix() + "_ore";
-        BlockRegistryObject<BlockOre, ItemBlockTooltip> nether = BLOCKS.register("netherrack_"+name, () -> BlockBehaviour.Properties.ofFullCopy(Blocks.NETHERRACK), properties -> new BlockOre(ore, properties), ItemBlockTooltip::new);
-        BlockRegistryObject<BlockOre, ItemBlockTooltip> endStone = BLOCKS.register("end_stone_" + name, () -> BlockBehaviour.Properties.ofFullCopy(Blocks.END_STONE), properties -> new BlockOre(ore, properties), ItemBlockTooltip::new);
-        BlockRegistryObject<BlockOre, ItemBlockTooltip> aether = BLOCKS.register("holystone_" + name, () -> BlockBehaviour.Properties.ofFullCopy(Blocks.STONE), properties -> new BlockOre(ore, properties.mapColor(MapColor.WOOL).instrument(NoteBlockInstrument.BASEDRUM).strength(3.0F).requiresCorrectToolForDrops()), ItemBlockTooltip::new);
-        BlockRegistryObject<BlockOre, ItemBlockTooltip> undergarden = BLOCKS.register("depthrock_" + name, () -> BlockBehaviour.Properties.ofFullCopy(Blocks.STONE), properties -> new BlockOre(ore, properties.instrument(NoteBlockInstrument.BASEDRUM).mapColor(MapColor.TERRACOTTA_LIGHT_GREEN).strength(1.5F, 6.0F).sound(SoundType.BASALT).requiresCorrectToolForDrops()), ItemBlockTooltip::new);
-        BlockRegistryObject<BlockOre, ItemBlockTooltip> undergarden2 = BLOCKS.register("shiverstone_" + name, () -> BlockBehaviour.Properties.ofFullCopy(Blocks.STONE), properties -> new BlockOre(ore, properties.instrument(NoteBlockInstrument.BASEDRUM).mapColor(MapColor.GLOW_LICHEN).strength(3.5F, 12F).sound(SoundType.NETHER_BRICKS).requiresCorrectToolForDrops().friction(0.98F)), ItemBlockTooltip::new);
+        BlockRegistryObject<BlockOre, MekanismBlockItem> nether = BLOCKS.register("netherrack_"+name, () -> BlockBehaviour.Properties.ofFullCopy(Blocks.NETHERRACK), properties -> new BlockOre(ore, properties), MekanismBlockItem::new);
+        BlockRegistryObject<BlockOre, MekanismBlockItem> endStone = BLOCKS.register("end_stone_" + name, () -> BlockBehaviour.Properties.ofFullCopy(Blocks.END_STONE), properties -> new BlockOre(ore, properties), MekanismBlockItem::new);
+        BlockRegistryObject<BlockOre, MekanismBlockItem> aether = BLOCKS.register("holystone_" + name, () -> BlockBehaviour.Properties.ofFullCopy(Blocks.STONE), properties -> new BlockOre(ore, properties.mapColor(MapColor.WOOL).instrument(NoteBlockInstrument.BASEDRUM).strength(3.0F).requiresCorrectToolForDrops()), MekanismBlockItem::new);
+        BlockRegistryObject<BlockOre, MekanismBlockItem> undergarden = BLOCKS.register("depthrock_" + name, () -> BlockBehaviour.Properties.ofFullCopy(Blocks.STONE), properties -> new BlockOre(ore, properties.instrument(NoteBlockInstrument.BASEDRUM).mapColor(MapColor.TERRACOTTA_LIGHT_GREEN).strength(1.5F, 6.0F).sound(SoundType.BASALT).requiresCorrectToolForDrops()), MekanismBlockItem::new);
+        BlockRegistryObject<BlockOre, MekanismBlockItem> undergarden2 = BLOCKS.register("shiverstone_" + name, () -> BlockBehaviour.Properties.ofFullCopy(Blocks.STONE), properties -> new BlockOre(ore, properties.instrument(NoteBlockInstrument.BASEDRUM).mapColor(MapColor.GLOW_LICHEN).strength(3.5F, 12F).sound(SoundType.NETHER_BRICKS).requiresCorrectToolForDrops().friction(0.98F)), MekanismBlockItem::new);
     }
 
     private static EMOreBlockType registerOre(EMOreType ore) {
         String name = ore.getResource().getRegistrySuffix() + "_ore";
-        BlockRegistryObject<EMBlockOre, ItemBlockTooltip> stoneOre = registerBlock(name, properties -> new EMBlockOre(ore, EMBlockOre.defaultProperties(properties)));
-        BlockRegistryObject<EMBlockOre, ItemBlockTooltip> deepslateOre = BLOCKS.register("deepslate_" + name, () -> BlockBehaviour.Properties.ofLegacyCopy(stoneOre.value()),
+        BlockRegistryObject<EMBlockOre, MekanismBlockItem> stoneOre = registerBlock(name, properties -> new EMBlockOre(ore, EMBlockOre.defaultProperties(properties)));
+        BlockRegistryObject<EMBlockOre, MekanismBlockItem> deepslateOre = BLOCKS.register("deepslate_" + name, () -> BlockBehaviour.Properties.ofLegacyCopy(stoneOre.value()),
                 properties -> new EMBlockOre(ore, properties.mapColor(MapColor.DEEPSLATE)
-                        .strength(4.5F, 3).sound(SoundType.DEEPSLATE)), ItemBlockTooltip::new);
+                        .strength(4.5F, 3).sound(SoundType.DEEPSLATE)), MekanismBlockItem::new);
         return new EMOreBlockType(stoneOre, deepslateOre);
     }
 
-    private static <BLOCK extends Block & IHasDescription> BlockRegistryObject<BLOCK, ItemBlockTooltip> registerBlock(String name,
+    private static <BLOCK extends Block & IHasDescription> BlockRegistryObject<BLOCK, MekanismBlockItem> registerBlock(String name,
                                                                                                                              Function<BlockBehaviour.Properties, ? extends BLOCK> blockSupplier) {
-        return BLOCKS.register(name, blockSupplier, ItemBlockTooltip::new);
+        return BLOCKS.register(name, blockSupplier, MekanismBlockItem::new);
     }
 
-    private static <BLOCK extends Block & IHasDescription> BlockRegistryObject<BLOCK, ItemBlockTooltip> registerBlock(String name,
+    private static <BLOCK extends Block & IHasDescription> BlockRegistryObject<BLOCK, MekanismBlockItem> registerBlock(String name,
                                                                                                                              Function<BlockBehaviour.Properties, ? extends BLOCK> blockSupplier, Rarity rarity) {
-        return BLOCKS.register(name, blockSupplier, (block, props) -> new ItemBlockTooltip(block, props.rarity(rarity)));
+        return BLOCKS.register(name, blockSupplier, (block, props) -> new MekanismBlockItem(block, props.rarity(rarity)));
     }
 
 
@@ -459,8 +464,12 @@ public class EMBlocks {
                 ));
     }
 
-    private static BlockRegistryObject<BlockTile<TileEntityInductionCell, BlockTypeTile<TileEntityInductionCell>>, ItemBlockInductionCell> registerInductionCell(BlockTypeTile<TileEntityInductionCell> type) {
-        return registerTieredBlock(type, "_induction_cell", (properties, color) -> new BlockTile<>(type, BlockTile.defaultProperties(properties).mapColor(color)), ItemBlockInductionCell::new);
+    private static BlockRegistryObject<BlockTile<TileEntityInductionCell, BlockTypeTile<TileEntityInductionCell>>, BlockItem> registerInductionCell(BlockTypeTile<TileEntityInductionCell> type) {
+        return registerTieredBlock(type, "_induction_cell", (properties, color) -> new BlockTile<>(type, BlockTile.defaultProperties(properties).mapColor(color)),
+                (block, properties) -> new BlockItem(block, properties
+                        .component(MekanismDataComponents.INDUCTION_CELL_TIER, Attribute.getTierNN(block, InductionCellTier.class))
+                )).forItemHolder(holder -> holder
+                .addAttachmentOnlyContainers(ContainerType.ENERGY, () -> EnergyContainerBuilder.basicCreator(((InductionCellTier) type.getOrThrow(AttributeTier.class).tier())::getMaxEnergy)));
     }
 
     private static BlockRegistryObject<BlockTile<TileEntityInductionProvider, BlockTypeTile<TileEntityInductionProvider>>, BlockItem> registerInductionProvider(BlockTypeTile<TileEntityInductionProvider> type) {
@@ -515,9 +524,13 @@ public class EMBlocks {
         return registerTieredBlock(type, "_thermodynamic_conductor", properties -> new BlockSmallTransmitter<>(type, properties), BlockItem::new);
     }
 
-    private static BlockRegistryObject<BlockTileModel<TileEntityChemicalTank, Machine<TileEntityChemicalTank>>, ItemBlockChemicalTank> registerChemicalTank(
+    private static BlockRegistryObject<BlockTileModel<TileEntityChemicalTank, Machine<TileEntityChemicalTank>>, MekanismBlockItem> registerChemicalTank(
             Machine<TileEntityChemicalTank> type) {
-        return registerTieredBlock(type, "_chemical_tank", (properties, color) -> new BlockTileModel<>(type, BlockTileModel.defaultProperties(properties).mapColor(color)), ItemBlockChemicalTank::new)
+        return registerTieredBlock(type, "_chemical_tank", (properties, color) -> new BlockTileModel<>(type, BlockTileModel.defaultProperties(properties).mapColor(color)), (block, properties) -> new MekanismBlockItem(block, properties
+                        .component(MekanismDataComponents.CHEMICAL_TANK_TIER, Attribute.getTierNN(block, ChemicalTankTier.class))
+                        .component(MekanismDataComponents.DUMP_MODE, GasMode.IDLE)
+                        .component(MekanismDataComponents.EJECTOR, AttachedEjector.DEFAULT)
+                        .component(MekanismDataComponents.SIDE_CONFIG, AttachedSideConfig.CHEMICAL_TANK)))
                 .forItemHolder(holder -> holder
                         .addAttachedContainerCapabilities(ContainerType.CHEMICAL, () -> ChemicalTanksBuilder.builder()
                                 .addContainer(ComponentBackedChemicalTankTank::create).build()
@@ -529,7 +542,7 @@ public class EMBlocks {
                 );
     }
 
-    private static <TILE extends TileEntityFactory<?>> BlockRegistryObject<BlockFactory<?>, ItemBlockTooltip> registerFactory(Factory<TILE> type) {
+    private static <TILE extends TileEntityFactory<?>> BlockRegistryObject<BlockFactory<?>, MekanismBlockItem> registerFactory(Factory<TILE> type) {
         FactoryTier tier = (FactoryTier) type.getOrThrow(AttributeTier.class).tier();
         FactoryType factoryType = type.getOrThrow(AttributeFactoryType.class).getFactoryType();
         AttachedSideConfig sideConfig;
@@ -548,8 +561,8 @@ public class EMBlocks {
                 default -> AttachedSideConfig.ELECTRIC_MACHINE;
             };
         }
-        BlockRegistryObject<BlockFactory<?>, ItemBlockTooltip> factory = registerTieredBlock(tier, "_" + factoryType.getSerializedName() + "_factory", properties -> new BlockFactory<>(type, properties),
-                (block, properties) -> new ItemBlockTooltip(block, properties
+        BlockRegistryObject<BlockFactory<?>, MekanismBlockItem> factory = registerTieredBlock(tier, "_" + factoryType.getSerializedName() + "_factory", properties -> new BlockFactory<>(type, properties),
+                (block, properties) -> new MekanismBlockItem(block, properties
                         .component(MekanismDataComponents.FACTORY_TIER, tier)
                         .component(MekanismDataComponents.FACTORY_TYPE, factoryType)
                         .component(MekanismDataComponents.SORTING, false)
@@ -667,8 +680,8 @@ public class EMBlocks {
             return new EMItemBlockResource(block, properties);
         });
     }
-    public static BlockRegistryObject<BlockFactory<?>, ItemBlockTooltip> getFactory(@NotNull FactoryTier tier, @NotNull FactoryType type) {
-        BlockRegistryObject<BlockFactory<?>, ItemBlockTooltip> factory = getRegisteredFactory(tier, type);
+    public static BlockRegistryObject<BlockFactory<?>, MekanismBlockItem> getFactory(@NotNull FactoryTier tier, @NotNull FactoryType type) {
+        BlockRegistryObject<BlockFactory<?>, MekanismBlockItem> factory = getRegisteredFactory(tier, type);
         if (factory == null) {
             factory = MekanismBlocks.getFactory(tier, type);
         }
@@ -678,7 +691,7 @@ public class EMBlocks {
         return factory;
     }
 
-    public static BlockRegistryObject<BlockFactory<?>, ItemBlockTooltip> getRegisteredFactory(@NotNull FactoryTier tier, @NotNull FactoryType type) {
+    public static BlockRegistryObject<BlockFactory<?>, MekanismBlockItem> getRegisteredFactory(@NotNull FactoryTier tier, @NotNull FactoryType type) {
         return FACTORIES.get(tier, type);
     }
 

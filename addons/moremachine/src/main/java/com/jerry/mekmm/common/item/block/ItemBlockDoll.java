@@ -6,9 +6,9 @@ import net.minecraft.world.item.Item.Properties;
 
 import com.jerry.mekmm.common.block.prefab.BlockDoll;
 
-import mekanism.common.item.block.ItemBlockTooltip;
+import mekanism.common.item.block.MekanismBlockItem;
 
-public class ItemBlockDoll extends ItemBlockTooltip {
+public class ItemBlockDoll extends MekanismBlockItem {
 
     public ItemBlockDoll(Block block, Properties properties) {
         super(block, properties);

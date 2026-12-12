@@ -14,7 +14,7 @@ import mekanism.common.block.attribute.Attribute;
 import mekanism.common.block.prefab.BlockTile;
 import mekanism.common.component.component.AttachedEjector;
 import mekanism.common.component.component.AttachedSideConfig;
-import mekanism.common.item.block.ItemBlockTooltip;
+import mekanism.common.item.block.MekanismBlockItem;
 import mekanism.common.registries.MekanismDataComponents;
 import mekanism.common.tier.FactoryTier;
 
@@ -28,7 +28,7 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.function.Consumer;
 
-public class ItemBlockAdvancedFactory extends ItemBlockTooltip {
+public class ItemBlockAdvancedFactory extends MekanismBlockItem {
 
     // 这里只是预设，真正控制侧面配置应当在方块实体中处理
     // 预设可以不遵守方块实体中设置的配置，但人为调控后可能无法恢复到预设状态

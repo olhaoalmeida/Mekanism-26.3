@@ -15,7 +15,7 @@ import mekanism.common.component.containers.item.ItemSlotsBuilder;
 import mekanism.common.block.prefab.BlockTile;
 import mekanism.common.block.prefab.BlockTile.BlockTileModel;
 import mekanism.common.inventory.container.tile.MekanismTileContainer;
-import mekanism.common.item.block.ItemBlockTooltip;
+import mekanism.common.item.block.MekanismBlockItem;
 import mekanism.common.registration.impl.BlockDeferredRegister;
 import mekanism.common.registration.impl.BlockRegistryObject;
 import mekanism.common.registration.impl.ContainerTypeRegistryObject;
@@ -42,7 +42,7 @@ public class EMGenBlocks {
             CREATIVE_SOLAR_GENERATOR = registerTieredSolarGenerator("creative_solar_generator", EMGenBlockTypes.CREATIVE_SOLAR_GENERATOR);
 
 
-    public static final BlockRegistryObject<BlockTileModel<TileEntityLunarGenerator, Generator<TileEntityLunarGenerator>>, ItemBlockTooltip> LUNAR_GENERATOR =
+    public static final BlockRegistryObject<BlockTileModel<TileEntityLunarGenerator, Generator<TileEntityLunarGenerator>>, MekanismBlockItem> LUNAR_GENERATOR =
             BLOCKS.registerDetails("lunar_generator", properties -> new BlockTileModel<>(EMGenBlockTypes.LUNAR_GENERATOR, BlockTile.defaultProperties(properties).mapColor(MapColor.COLOR_PINK)))
                     .forItemHolder(holder -> holder.addAttachmentOnlyContainers(ContainerType.ITEM, () -> ItemSlotsBuilder.builder().addEnergy().build()));
 

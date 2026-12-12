@@ -13,7 +13,7 @@ import mekanism.common.component.component.AttachedSideConfig;
 import mekanism.common.component.component.AttachedSideConfig.LightConfigInfo;
 import mekanism.common.component.containers.type.ContainerType;
 import mekanism.common.content.blocktype.Machine;
-import mekanism.common.item.block.ItemBlockTooltip;
+import mekanism.common.item.block.MekanismBlockItem;
 import mekanism.common.lib.transmitter.TransmissionType;
 import mekanism.common.registries.MekanismDataComponents;
 import mekanism.common.tile.TileEntityChemicalTank;
@@ -28,7 +28,7 @@ import org.jetbrains.annotations.NotNull;
 import java.util.EnumMap;
 import java.util.Map;
 
-public abstract class ItemBlockLargeChemicalTank<TILE extends TileEntityLargeChemicalTank<?>> extends ItemBlockTooltip {
+public abstract class ItemBlockLargeChemicalTank<TILE extends TileEntityLargeChemicalTank<?>> extends MekanismBlockItem {
 
     public static final LightConfigInfo ITEM = Util.make(() -> {
         Map<RelativeSide, DataType> sideConfig = new EnumMap<>(RelativeSide.class);

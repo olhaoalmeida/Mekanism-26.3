@@ -13,7 +13,7 @@ import mekanism.common.component.component.AttachedEjector;
 import mekanism.common.component.component.AttachedSideConfig;
 import mekanism.common.component.component.AttachedSideConfig.LightConfigInfo;
 import mekanism.common.content.blocktype.Machine;
-import mekanism.common.item.block.ItemBlockTooltip;
+import mekanism.common.item.block.MekanismBlockItem;
 import mekanism.common.lib.transmitter.TransmissionType;
 import mekanism.common.registries.MekanismDataComponents;
 import mekanism.common.tile.component.config.DataType;
@@ -24,7 +24,7 @@ import net.minecraft.util.Util;
 import java.util.EnumMap;
 import java.util.Map;
 
-public class ItemBlockWirelessTransmissionStation extends ItemBlockTooltip {
+public class ItemBlockWirelessTransmissionStation extends MekanismBlockItem {
 
     public static final LightConfigInfo HEAT = Util.make(() -> {
         Map<RelativeSide, DataType> sideConfig = new EnumMap<>(RelativeSide.class);
