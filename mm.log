@@ -1,0 +1,96 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.6.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Configure project :
+Creating Minecraft artifacts without recompilation.
+
+> Task :createMinecraftArtifacts
+Loaded 135 artifacts from /home/runner/work/Mekanism-26.3/Mekanism-26.3/addons/moremachine/build/tmp/createMinecraftArtifacts/nfrt_artifact_manifest.properties
+[1m*** Started working on [4mdownloadManifest[23;0m[23;0m
+  ↓ https://piston-meta.mojang.com/mc/game/version_manifest_v2.json
+ [1m[92m✓[23;0m Completed [4mdownloadManifest[23;0m in 0.23s
+[1m*** Started working on [4mdownloadJson[23;0m[23;0m
+ [1m[92m✓[23;0m Completed [4mdownloadJson[23;0m in 0.00s
+[1m*** Started working on [4mdownloadClient[23;0m[23;0m
+[1m*** Started working on [4mdownloadServer[23;0m[23;0m
+ [1m[92m✓[23;0m Completed [4mdownloadServer[23;0m in 0.03s
+ [1m[92m✓[23;0m Completed [4mdownloadClient[23;0m in 0.03s
+[1m*** Started working on [4mpreProcessJar[23;0m[23;0m
+ [1m[92m♻[23;0m Used cache of [4mpreProcessJar[23;0m in 0.00s
+[1m*** Started working on [4mbinaryPatch[23;0m[23;0m
+ [1m[92m♻[23;0m Used cache of [4mbinaryPatch[23;0m in 0.00s
+[1m*** Started working on [4mcopyUnpatchedClasses[23;0m[23;0m
+ [1m[92m♻[23;0m Used cache of [4mcopyUnpatchedClasses[23;0m in 0.00s
+[1m*** Started working on [4mapplyDevTransforms[23;0m[23;0m
+ [1m[92m♻[23;0m Used cache of [4mapplyDevTransforms[23;0m in 0.00s
+Total runtime: 0.78s
+
+
+> Task :generateEffectiveLombokConfig FROM-CACHE
+
+> Task :compileJava
+/home/runner/work/Mekanism-26.3/Mekanism-26.3/addons/moremachine/src/main/java/com/jerry/meklm/common/tier/MaxChemicalTankTier.java:23: warning: Not generating getBaseStorage(): A method with that name already exists
+    @Getter
+    ^
+/home/runner/work/Mekanism-26.3/Mekanism-26.3/addons/moremachine/src/main/java/com/jerry/meklm/common/tier/MaxChemicalTankTier.java:25: warning: Not generating getBaseOutput(): A method with that name already exists
+    @Getter
+    ^
+/home/runner/work/Mekanism-26.3/Mekanism-26.3/addons/moremachine/src/main/java/com/jerry/mekmm/common/content/blocktype/MoreMachineFactoryType.java:29: warning: Not generating getRegistryNameComponent(): A method with that name already exists
+    @Getter
+    ^
+/home/runner/work/Mekanism-26.3/Mekanism-26.3/addons/moremachine/src/main/java/com/jerry/meklg/common/tile/generator/TileEntitySolarHeatGenerator.java:118: warning: Not generating getAngle(): A method with that name already exists
+    @Getter
+    ^
+/home/runner/work/Mekanism-26.3/Mekanism-26.3/addons/moremachine/src/main/java/com/jerry/meklg/common/tile/generator/TileEntitySolarHeatGenerator.java:143: warning: Not generating getCoolantConversionEfficiency(): A method with that name already exists
+    @Getter
+    ^
+/home/runner/work/Mekanism-26.3/Mekanism-26.3/addons/moremachine/src/main/java/com/jerry/meklg/common/tile/generator/TileEntitySolarHeatGenerator.java:145: warning: Not generating getLastTransferLoss(): A method with that name already exists
+    @Getter
+    ^
+/home/runner/work/Mekanism-26.3/Mekanism-26.3/addons/moremachine/src/main/java/com/jerry/meklg/common/tile/generator/TileEntitySolarHeatGenerator.java:147: warning: Not generating getLastEnvironmentLoss(): A method with that name already exists
+    @Getter
+    ^
+/home/runner/work/Mekanism-26.3/Mekanism-26.3/addons/moremachine/src/main/java/com/jerry/meklm/common/tile/prefab/TileEntityLargeChemicalTank.java:82: warning: Not generating getChemicalTank(): A method with that name already exists
+    @Getter
+    ^
+/home/runner/work/Mekanism-26.3/Mekanism-26.3/addons/moremachine/src/main/java/com/jerry/meklm/common/tile/prefab/TileEntityLargeChemicalTank.java:84: warning: Not generating getTier(): A method with that name already exists
+    @Getter
+    ^
+/home/runner/work/Mekanism-26.3/Mekanism-26.3/addons/moremachine/src/main/java/com/jerry/meklm/common/tier/MidChemicalTankTier.java:23: warning: Not generating getBaseStorage(): A method with that name already exists
+    @Getter
+    ^
+/home/runner/work/Mekanism-26.3/Mekanism-26.3/addons/moremachine/src/main/java/com/jerry/meklm/common/tier/MidChemicalTankTier.java:25: warning: Not generating getBaseOutput(): A method with that name already exists
+    @Getter
+    ^
+/home/runner/work/Mekanism-26.3/Mekanism-26.3/addons/moremachine/src/main/java/com/jerry/meklg/common/tile/generator/TileEntityLargeWindGenerator.java:63: warning: Not generating getAngle(): A method with that name already exists
+    @Getter
+    ^
+/home/runner/work/Mekanism-26.3/Mekanism-26.3/addons/moremachine/src/main/java/com/jerry/meklg/common/tile/generator/TileEntityLargeWindGenerator.java:65: warning: Not generating getCurrentMultiplier(): A method with that name already exists
+    @Getter
+    ^
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: /home/runner/work/Mekanism-26.3/Mekanism-26.3/addons/moremachine/src/main/java/com/jerry/mekmm/client/recipe_viewer/MMRecipeViewerUtils.java uses or overrides a deprecated API that is marked for removal.
+Note: Recompile with -Xlint:removal for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+13 warnings
+
+> Task :generateModMetadata
+> Task :processResources
+> Task :classes
+> Task :jarJar NO-SOURCE
+> Task :jar
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1797042217471.json
+
+[Incubating] Problems report is available at: file:///home/runner/work/Mekanism-26.3/Mekanism-26.3/addons/moremachine/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.6.1/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 19s
+6 actionable tasks: 5 executed, 1 from cache
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.6.1/userguide/configuration_cache_enabling.html
