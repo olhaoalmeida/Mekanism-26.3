@@ -455,16 +455,15 @@ public class TileEntityLargeElectrolyticSeparator extends TileEntityRecipeMachin
     private static class LargeSeparatorEnergyContainer extends MachineEnergyContainer<TileEntityLargeElectrolyticSeparator> {
 
         static LargeSeparatorEnergyContainer input(TileEntityLargeElectrolyticSeparator tile, @Nullable IContentsListener listener) {
-            AttributeEnergy electricBlock = validateBlock(tile);
-            return new LargeSeparatorEnergyContainer(electricBlock.getStorage(), electricBlock.getUsage(), tile, listener);
+            return new LargeSeparatorEnergyContainer(tile, listener);
         }
 
-        private LargeSeparatorEnergyContainer(long maxEnergy, int energyPerTick, TileEntityLargeElectrolyticSeparator tile, @Nullable IContentsListener listener) {
-            super(maxEnergy, energyPerTick, notExternal, ConstantPredicates.alwaysTrue(), tile, BASE_ENERGY_CALCULATOR, listener);
+        private LargeSeparatorEnergyContainer(TileEntityLargeElectrolyticSeparator tile, @Nullable IContentsListener listener) {
+            super(tile, BASE_ENERGY_CALCULATOR, listener);
         }
 
         @Override
-        public long calculateBufferMultiplier() {
+        protected long calculateBufferMultiplier() {
             return super.calculateBufferMultiplier() * Math.max(1, (long) tile.baseOperations * tile.baselineMaxOperations);
         }
 

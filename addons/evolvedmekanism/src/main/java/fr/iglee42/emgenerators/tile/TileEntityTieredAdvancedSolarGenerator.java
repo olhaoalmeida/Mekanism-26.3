@@ -52,7 +52,6 @@ public class TileEntityTieredAdvancedSolarGenerator extends TileEntitySolarGener
         }
         BlockPos topPos = worldPosition.above(2);
         solarCheck = new AdvancedSolarCheck(level, topPos);
-        float totalPeak = solarCheck.getPeakMultiplier();
         for (int i = 0; i < solarChecks.length; i++) {
             if (i < 3) {
                 solarChecks[i] = new AdvancedSolarCheck(level, topPos.offset(-1, 0, i - 1));
@@ -63,7 +62,6 @@ public class TileEntityTieredAdvancedSolarGenerator extends TileEntitySolarGener
             } else {
                 solarChecks[i] = new AdvancedSolarCheck(level, topPos.offset(1, 0, i - 6));
             }
-            totalPeak += solarChecks[i].getPeakMultiplier();
         }
     }
 
@@ -124,16 +122,16 @@ public class TileEntityTieredAdvancedSolarGenerator extends TileEntitySolarGener
         private final int recheckFrequency;
         private long lastCheckedSun;
 
-        public AdvancedSolarCheck(Level world, BlockPos pos) {
-            super(world, pos);
+        public AdvancedSolarCheck(Level level, BlockPos pos) {
+            super(level, pos);
             // Recheck between every 10-30 ticks, to not end up checking each position each
             // tick
-            recheckFrequency = Mth.nextInt(world.getRandom(), 10, 30);
+            recheckFrequency = Mth.nextInt(level.getRandom(), 10, 30);
         }
 
         @Override
         public void recheckCanSeeSun() {
-            if (!world.dimensionType().hasSkyLight() || world.getSkyDarken() >= 4) {
+            if (!level.dimensionType().hasSkyLight() || level.getSkyDarken() >= 4) {
                 // Inline of most of WorldUtils#canSeeSun so that we can exit early if it is not
                 // day or there is no skylight
                 // We start with the basic dimension checks and always run those, as they are
@@ -142,7 +140,7 @@ public class TileEntityTieredAdvancedSolarGenerator extends TileEntitySolarGener
                 canSeeSun = false;
                 return;
             }
-            long time = world.getGameTime();
+            long time = level.getGameTime();
             if (time < lastCheckedSun + recheckFrequency) {
                 // If we have checked for blocks above the solar panel in the past
                 // recheckFrequency
@@ -151,16 +149,16 @@ public class TileEntityTieredAdvancedSolarGenerator extends TileEntitySolarGener
             }
             // otherwise, mark that we checked and actually check
             lastCheckedSun = time;
-            if (world.getFluidState(pos).isEmpty()) {
+            if (level.getFluidState(pos).isEmpty()) {
                 // If the top isn't fluid logged we can just quickly check if the top can see
                 // the sun
-                canSeeSun = world.canSeeSky(pos);
+                canSeeSun = level.canSeeSky(pos);
             } else {
                 BlockPos above = pos.above();
-                if (world.canSeeSky(above)) {
+                if (level.canSeeSky(above)) {
                     // If the spot above can see the sun, check to make sure we can see through the
                     // block there
-                    BlockState state = world.getBlockState(above);
+                    BlockState state = level.getBlockState(above);
                     canSeeSun = !state.liquid() && state.getLightDampening() <= 0;
                 } else {
                     canSeeSun = false;

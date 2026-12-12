@@ -157,7 +157,6 @@ public class EMBlocks {
 
     public static final BlockRegistryObject<BlockFactoryMachine<TileEntityAlloyer, Machine.FactoryMachine<TileEntityAlloyer>>, MekanismBlockItem> ALLOYER = BLOCKS.register("alloyer", properties -> new BlockFactoryMachine<>(EMBlockTypes.ALLOYER, BlockTile.defaultProperties(properties).mapColor(BlockResourceInfo.STEEL.getMapColor())),
             (block, properties) -> new MekanismBlockItem(block, properties
-                    .component(MekanismDataComponents.DETAILS, Unit.INSTANCE)
                     .component(MekanismDataComponents.EJECTOR, AttachedEjector.DEFAULT)
                     .component(MekanismDataComponents.SIDE_CONFIG, AttachedSideConfig.EXTRA_MACHINE)
             )
@@ -172,7 +171,6 @@ public class EMBlocks {
 
     public static final BlockRegistryObject<BlockFactoryMachine<TileEntityFluidCombiner, Machine.FactoryMachine<TileEntityFluidCombiner>>, MekanismBlockItem> FLUID_COMBINER = BLOCKS.register("fluid_combiner", properties -> new BlockFactoryMachine<>(EMBlockTypes.FLUID_COMBINER, BlockTile.defaultProperties(properties).mapColor(BlockResourceInfo.STEEL.getMapColor())),
             (block, properties) -> new MekanismBlockItem(block, properties
-                    .component(MekanismDataComponents.DETAILS, Unit.INSTANCE)
                     .component(MekanismDataComponents.EJECTOR, AttachedEjector.DEFAULT)
                     .component(MekanismDataComponents.SIDE_CONFIG, EMAttachedSideConfig.FLUID_COMBINER_MACHINE)
             )
@@ -192,7 +190,6 @@ public class EMBlocks {
 
     public static final BlockRegistryObject<BlockFactoryMachine<TileEntityFluidAlloyer, Machine.FactoryMachine<TileEntityFluidAlloyer>>, MekanismBlockItem> FLUID_ALLOYER = BLOCKS.register("fluid_alloyer", properties -> new BlockFactoryMachine<>(EMBlockTypes.FLUID_ALLOYER, BlockTile.defaultProperties(properties).mapColor(BlockResourceInfo.STEEL.getMapColor())),
             (block, properties) -> new MekanismBlockItem(block, properties
-                    .component(MekanismDataComponents.DETAILS, Unit.INSTANCE)
                     .component(MekanismDataComponents.EJECTOR, AttachedEjector.DEFAULT)
                     .component(MekanismDataComponents.SIDE_CONFIG, EMAttachedSideConfig.FLUID_ALLOYER_MACHINE)
             )
@@ -215,7 +212,6 @@ public class EMBlocks {
     public static final BlockRegistryObject<BlockTileModel<TileEntityChemixer, Machine<TileEntityChemixer>>, MekanismBlockItem> CHEMIXER =
             BLOCKS.register("chemixer", properties -> new BlockTileModel<>(EMBlockTypes.CHEMIXER, BlockTile.defaultProperties(properties).mapColor(BlockResourceInfo.STEEL.getMapColor())),
                     (block, properties) -> new MekanismBlockItem(block, properties
-                    .component(MekanismDataComponents.DETAILS, Unit.INSTANCE)
                             .component(MekanismDataComponents.EJECTOR, AttachedEjector.DEFAULT)
                             .component(MekanismDataComponents.SIDE_CONFIG, EMAttachedSideConfig.CHEMIXER_MACHINE)
                     )).forItemHolder(holder -> holder
@@ -233,7 +229,6 @@ public class EMBlocks {
     public static final BlockRegistryObject<BlockTileModel<TileEntityMelter, Machine<TileEntityMelter>>,  MekanismBlockItem> MELTER =
             BLOCKS.register("thermalizer", properties -> new BlockTileModel<>(EMBlockTypes.MELTER, BlockTile.defaultProperties(properties).mapColor(BlockResourceInfo.STEEL.getMapColor())),
                     (block, properties) -> new MekanismBlockItem(block, properties
-                    .component(MekanismDataComponents.DETAILS, Unit.INSTANCE)
                             .component(MekanismDataComponents.EJECTOR, AttachedEjector.DEFAULT)
                             .component(MekanismDataComponents.SIDE_CONFIG, EMAttachedSideConfig.MELTER_MACHINE)
                     )).forItemHolder(holder -> holder
@@ -250,7 +245,6 @@ public class EMBlocks {
     public static final BlockRegistryObject<BlockTileModel<TileEntitySolidifier, Machine<TileEntitySolidifier>>,   MekanismBlockItem> SOLIDIFIER =
             BLOCKS.register("solidification_chamber", properties -> new BlockTileModel<>(EMBlockTypes.SOLIDIFIER, BlockTile.defaultProperties(properties).mapColor(BlockResourceInfo.STEEL.getMapColor())),
                     (block, properties) -> new MekanismBlockItem(block, properties
-                    .component(MekanismDataComponents.DETAILS, Unit.INSTANCE)
                             .component(MekanismDataComponents.EJECTOR, AttachedEjector.DEFAULT)
                             .component(MekanismDataComponents.SIDE_CONFIG, EMAttachedSideConfig.SOLIDIFICATION_MACHINE)
                     )).forItemHolder(holder -> holder
@@ -268,7 +262,6 @@ public class EMBlocks {
     public static final BlockRegistryObject<BlockTileModel<TileEntityLunarNeutronActivator, Machine<TileEntityLunarNeutronActivator>>, MekanismBlockItem> LUNAR_NEUTRON_ACTIVATOR =
             BLOCKS.register("lunar_neutron_activator", properties -> new BlockTileModel<>(EMBlockTypes.LUNAR_NEUTRON_ACTIVATOR, BlockTile.defaultProperties(properties).mapColor(MapColor.COLOR_PINK)),
                     (block, properties) -> new MekanismBlockItem(block, properties
-                    .component(MekanismDataComponents.DETAILS, Unit.INSTANCE)
                             .component(MekanismDataComponents.EJECTOR, AttachedEjector.DEFAULT)
                             .component(MekanismDataComponents.SIDE_CONFIG, AttachedSideConfig.SNA)
                     )
@@ -314,7 +307,6 @@ public class EMBlocks {
     public static final BlockRegistryObject<BlockTile<TileEntityEnchantmentSorter, BlockTypeTile<TileEntityEnchantmentSorter>>, MekanismBlockItem> SORTIFICHANTOR =
             BLOCKS.register("sortifichantor", properties -> new BlockTile<>(EMBlockTypes.SORTIFICHANTOR, BlockTile.defaultProperties(properties).mapColor(BlockResourceInfo.STEEL.getMapColor())),
                     (block, properties) -> new MekanismBlockItem(block, properties
-                    .component(MekanismDataComponents.DETAILS, Unit.INSTANCE)
                             .component(MekanismDataComponents.FILTER_AWARE, FilterAware.EMPTY)
                             .component(MekanismDataComponents.EJECTOR, AttachedEjector.DEFAULT)
                             .component(MekanismDataComponents.SIDE_CONFIG, new AttachedSideConfig(Map.of(TransmissionType.ITEM, EMAttachedSideConfig.SORTER_MACHINE)))
@@ -568,7 +560,6 @@ public class EMBlocks {
                         .component(MekanismDataComponents.SORTING, false)
                         .component(MekanismDataComponents.EJECTOR, AttachedEjector.DEFAULT)
                         .component(MekanismDataComponents.SIDE_CONFIG, sideConfig)
-                        .component(MekanismDataComponents.DETAILS, Unit.INSTANCE)
                 ));
         factory.forItemHolder(holder -> {
             int processes = tier.processes;

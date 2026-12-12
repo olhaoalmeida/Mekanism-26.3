@@ -43,7 +43,7 @@ public class EMGenBlocks {
 
 
     public static final BlockRegistryObject<BlockTileModel<TileEntityLunarGenerator, Generator<TileEntityLunarGenerator>>, MekanismBlockItem> LUNAR_GENERATOR =
-            BLOCKS.registerDetails("lunar_generator", properties -> new BlockTileModel<>(EMGenBlockTypes.LUNAR_GENERATOR, BlockTile.defaultProperties(properties).mapColor(MapColor.COLOR_PINK)))
+            BLOCKS.registerMekItem("lunar_generator", properties -> new BlockTileModel<>(EMGenBlockTypes.LUNAR_GENERATOR, BlockTile.defaultProperties(properties).mapColor(MapColor.COLOR_PINK)))
                     .forItemHolder(holder -> holder.addAttachmentOnlyContainers(ContainerType.ITEM, () -> ItemSlotsBuilder.builder().addEnergy().build()));
 
     public static final BlockRegistryObject<BlockTileModel<TileEntityTieredAdvancedLunarGenerator, Generator<TileEntityTieredAdvancedLunarGenerator>>, ItemBlockTieredLunarGenerator>

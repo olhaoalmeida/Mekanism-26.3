@@ -16,12 +16,10 @@ import java.util.function.Predicate;
 public class AdvancedFactoryEnergyContainer extends MachineEnergyContainer<TileEntityAdvancedFactoryBase<?>> {
 
     public static AdvancedFactoryEnergyContainer input(TileEntityAdvancedFactoryBase<?> tile, @Nullable IContentsListener listener) {
-        AttributeEnergy electricBlock = validateBlock(tile);
-        return new AdvancedFactoryEnergyContainer(electricBlock.getStorage(), electricBlock.getUsage(), notExternal, ConstantPredicates.alwaysTrue(), tile, listener);
+        return new AdvancedFactoryEnergyContainer(tile, listener);
     }
 
-    private AdvancedFactoryEnergyContainer(long maxEnergy, int energyPerTick, Predicate<@NotNull AutomationType> canExtract,
-                                           Predicate<@NotNull AutomationType> canInsert, TileEntityAdvancedFactoryBase<?> tile, @Nullable IContentsListener listener) {
-        super(maxEnergy, energyPerTick, canExtract, canInsert, tile, (base, t) -> base + Math.toIntExact(t.getRecipeEnergyRequired()), listener);
+    private AdvancedFactoryEnergyContainer(TileEntityAdvancedFactoryBase<?> tile, @Nullable IContentsListener listener) {
+        super(tile, (base, t) -> base + Math.toIntExact(t.getRecipeEnergyRequired()), listener);
     }
 }

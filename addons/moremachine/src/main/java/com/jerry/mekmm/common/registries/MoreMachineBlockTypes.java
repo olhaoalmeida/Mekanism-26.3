@@ -46,7 +46,7 @@ public class MoreMachineBlockTypes {
             .createMoreMachineFactoryMachine(() -> MoreMachineTileEntityTypes.RECYCLER, MoreMachineLang.DESCRIPTION_RECYCLER, MoreMachineFactoryType.RECYCLING)
             .withGui(() -> MoreMachineContainerTypes.RECYCLER)
             .withSound(MekanismSounds.PRECISION_SAWMILL)
-            .withEnergyConfig(MoreMachineConfig.usage.recycler::get, MoreMachineConfig.storage.recycler::get)
+            .withEnergyUsage(() -> MathUtils.clampToInt(MoreMachineConfig.usage.recycler.get())).withEnergyStorage(MoreMachineConfig.storage.recycler::get)
             .with(AttributeSideConfig.ELECTRIC_MACHINE)
             .withComputerSupport("recycler")
             .build();
@@ -56,7 +56,7 @@ public class MoreMachineBlockTypes {
             .createMoreMachineFactoryMachine(() -> MoreMachineTileEntityTypes.PLANTING_STATION, MoreMachineLang.DESCRIPTION_PLANTING_STATION, MoreMachineFactoryType.PLANTING_STATION)
             .withGui(() -> MoreMachineContainerTypes.PLANTING_STATION)
             .withSound(MekanismSounds.ENRICHMENT_CHAMBER)
-            .withEnergyConfig(() -> MathUtils.clampToInt(MoreMachineConfig.usage.plantingStation.get()), MoreMachineConfig.storage.plantingStation::get)
+            .withEnergyUsage(() -> MathUtils.clampToInt(MoreMachineConfig.usage.plantingStation.get())).withEnergyStorage(MoreMachineConfig.storage.plantingStation::get)
             .with(AttributeUpgradeSupport.DEFAULT_ADVANCED_MACHINE_UPGRADES)
             .with(AttributeSideConfig.ADVANCED_ELECTRIC_MACHINE)
             .withCustomShape(MoreMachineBlockShapes.PLANTING_STATION)
@@ -69,7 +69,7 @@ public class MoreMachineBlockTypes {
             .createMoreMachineFactoryMachine(() -> MoreMachineTileEntityTypes.CNC_STAMPER, MoreMachineLang.DESCRIPTION_CNC_STAMPER, MoreMachineFactoryType.CNC_STAMPING)
             .withGui(() -> MoreMachineContainerTypes.CNC_STAMPER)
             .withSound(MekanismSounds.CRUSHER)
-            .withEnergyConfig(() -> MathUtils.clampToInt(MoreMachineConfig.usage.cnc_stamper.get()), MoreMachineConfig.storage.cnc_stamper::get)
+            .withEnergyUsage(() -> MathUtils.clampToInt(MoreMachineConfig.usage.cnc_stamper.get())).withEnergyStorage(MoreMachineConfig.storage.cnc_stamper::get)
             .with(AttributeSideConfig.ELECTRIC_MACHINE)
             .withComputerSupport("cnc_stamper")
             .build();
@@ -79,7 +79,7 @@ public class MoreMachineBlockTypes {
             .createMoreMachineFactoryMachine(() -> MoreMachineTileEntityTypes.CNC_LATHE, MoreMachineLang.DESCRIPTION_CNC_LATHE, MoreMachineFactoryType.CNC_LATHING)
             .withGui(() -> MoreMachineContainerTypes.CNC_LATHE)
             .withSound(MekanismSounds.OSMIUM_COMPRESSOR)
-            .withEnergyConfig(() -> MathUtils.clampToInt(MoreMachineConfig.usage.cnc_lathe.get()), MoreMachineConfig.storage.cnc_lathe::get)
+            .withEnergyUsage(() -> MathUtils.clampToInt(MoreMachineConfig.usage.cnc_lathe.get())).withEnergyStorage(MoreMachineConfig.storage.cnc_lathe::get)
             .with(AttributeSideConfig.ELECTRIC_MACHINE)
             .withComputerSupport("cnc_lathe")
             .build();
@@ -89,7 +89,7 @@ public class MoreMachineBlockTypes {
             .createMoreMachineFactoryMachine(() -> MoreMachineTileEntityTypes.CNC_ROLLING_MILL, MoreMachineLang.DESCRIPTION_CNC_ROLLING_MILL, MoreMachineFactoryType.CNC_ROLLING_MILL)
             .withGui(() -> MoreMachineContainerTypes.CNC_ROLLING_MILL)
             .withSound(MekanismSounds.COMBINER)
-            .withEnergyConfig(() -> MathUtils.clampToInt(MoreMachineConfig.usage.cnc_rollingMill.get()), MoreMachineConfig.storage.cnc_rollingMill::get)
+            .withEnergyUsage(() -> MathUtils.clampToInt(MoreMachineConfig.usage.cnc_rollingMill.get())).withEnergyStorage(MoreMachineConfig.storage.cnc_rollingMill::get)
             .with(AttributeSideConfig.ELECTRIC_MACHINE)
             .withComputerSupport("cnc_rolling_mill")
             .build();
@@ -99,7 +99,7 @@ public class MoreMachineBlockTypes {
             .createMoreMachineFactoryMachine(() -> MoreMachineTileEntityTypes.PRESSER, MoreMachineLang.DESCRIPTION_PRESSER, MoreMachineFactoryType.PRESSING)
             .withGui(() -> MoreMachineContainerTypes.PRESSER)
             .withSound(MekanismSounds.COMBINER)
-            .withEnergyConfig(() -> MathUtils.clampToInt(MoreMachineConfig.usage.presser.get()), MoreMachineConfig.storage.presser::get)
+            .withEnergyUsage(() -> MathUtils.clampToInt(MoreMachineConfig.usage.presser.get())).withEnergyStorage(MoreMachineConfig.storage.presser::get)
             .with(AttributeSideConfig.ELECTRIC_MACHINE)
             .withComputerSupport("presser")
             .build();
@@ -108,7 +108,7 @@ public class MoreMachineBlockTypes {
     public static final MoreMachineFactoryMachine<TileEntityReplicator> REPLICATOR = MoreMachineMachineBuilder
             .createMoreMachineFactoryMachine(() -> MoreMachineTileEntityTypes.REPLICATOR, MoreMachineLang.DESCRIPTION_REPLICATOR, MoreMachineFactoryType.REPLICATING)
             .withGui(() -> MoreMachineContainerTypes.REPLICATOR)
-            .withEnergyConfig(() -> MathUtils.clampToInt(MoreMachineConfig.usage.itemReplicator.get()), MoreMachineConfig.storage.itemReplicator::get)
+            .withEnergyUsage(() -> MathUtils.clampToInt(MoreMachineConfig.usage.itemReplicator.get())).withEnergyStorage(MoreMachineConfig.storage.itemReplicator::get)
             .withSound(MekanismSounds.PURIFICATION_CHAMBER)
             .with(AttributeSideConfig.ADVANCED_ELECTRIC_MACHINE)
             .withCustomShape(MoreMachineBlockShapes.REPLICATOR)
@@ -118,7 +118,7 @@ public class MoreMachineBlockTypes {
     public static final MoreMachineFactoryMachine<TileEntityFluidReplicator> FLUID_REPLICATOR = MoreMachineMachineBuilder
             .createMoreMachineFactoryMachine(() -> MoreMachineTileEntityTypes.FLUID_REPLICATOR, MoreMachineLang.DESCRIPTION_FLUID_REPLICATOR, MoreMachineFactoryType.REPLICATING)
             .withGui(() -> MoreMachineContainerTypes.FLUID_REPLICATOR)
-            .withEnergyConfig(() -> MathUtils.clampToInt(MoreMachineConfig.usage.fluidReplicator.get()), MoreMachineConfig.storage.fluidReplicator::get)
+            .withEnergyUsage(() -> MathUtils.clampToInt(MoreMachineConfig.usage.fluidReplicator.get())).withEnergyStorage(MoreMachineConfig.storage.fluidReplicator::get)
             .withSound(MekanismSounds.PURIFICATION_CHAMBER)
             .withSideConfig(TransmissionType.FLUID, TransmissionType.CHEMICAL, TransmissionType.ITEM, TransmissionType.ENERGY)
             .withCustomShape(MoreMachineBlockShapes.REPLICATOR)
@@ -128,7 +128,7 @@ public class MoreMachineBlockTypes {
     public static final MoreMachineFactoryMachine<TileEntityChemicalReplicator> CHEMICAL_REPLICATOR = MoreMachineMachineBuilder
             .createMoreMachineFactoryMachine(() -> MoreMachineTileEntityTypes.CHEMICAL_REPLICATOR, MoreMachineLang.DESCRIPTION_CHEMicAL_REPLICATOR, MoreMachineFactoryType.REPLICATING)
             .withGui(() -> MoreMachineContainerTypes.CHEMIcAL_REPLICATOR)
-            .withEnergyConfig(() -> MathUtils.clampToInt(MoreMachineConfig.usage.chemicalReplicator.get()), MoreMachineConfig.storage.chemicalReplicator::get)
+            .withEnergyUsage(() -> MathUtils.clampToInt(MoreMachineConfig.usage.chemicalReplicator.get())).withEnergyStorage(MoreMachineConfig.storage.chemicalReplicator::get)
             .withSound(MekanismSounds.PURIFICATION_CHAMBER)
             .withSideConfig(TransmissionType.CHEMICAL, TransmissionType.ITEM, TransmissionType.ENERGY)
             .withCustomShape(MoreMachineBlockShapes.REPLICATOR)
@@ -147,7 +147,7 @@ public class MoreMachineBlockTypes {
     public static final Machine<TileEntityAmbientGasCollector> AMBIENT_GAS_COLLECTOR = MachineBuilder
             .createMachine(() -> MoreMachineTileEntityTypes.AMBIENT_GAS_COLLECTOR, MoreMachineLang.DESCRIPTION_AMBIENT_GAS_COLLECTOR)
             .withGui(() -> MoreMachineContainerTypes.AMBIENT_GAS_COLLECTOR)
-            .withEnergyConfig(() -> MathUtils.clampToInt(MoreMachineConfig.usage.ambientGasCollector.get()), MoreMachineConfig.storage.ambientGasCollector::get)
+            .withEnergyUsage(() -> MathUtils.clampToInt(MoreMachineConfig.usage.ambientGasCollector.get())).withEnergyStorage(MoreMachineConfig.storage.ambientGasCollector::get)
             .with(AttributeUpgradeSupport.SIMPLE_MACHINE_UPGRADES)
             .withCustomShape(MoreMachineBlockShapes.AMBIENT_GAS_COLLECTOR)
             .withComputerSupport("ambientGasCollector")

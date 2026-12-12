@@ -1,5 +1,7 @@
 package com.jerry.mekmm.common.tile.prefab;
 
+import mekanism.common.block.attribute.AttributeEnergyStorage;
+import mekanism.common.capabilities.energy.VariableCapacityEnergyContainer;
 import mekanism.api.IContentsListener;
 import mekanism.api.RelativeSide;
 import mekanism.api.energy.IEnergyContainer;
@@ -57,7 +59,7 @@ public abstract class TileEntityMoreMachineGenerator extends TileEntityMekanism 
     @NotNull
     @Override
     protected ISingleContainerHolder<IEnergyContainer> getInitialEnergyContainer(IContentsListener listener) {
-        energyContainer = BasicEnergyContainer.output(MachineEnergyContainer.validateBlock(this).getStorage(), listener);
+        energyContainer = VariableCapacityEnergyContainer.output(AttributeEnergyStorage.validateBlock(this), listener);
         return new BasicSingleHolder<>(energyContainer, facingSupplier, getEnergySideSet());
     }
 

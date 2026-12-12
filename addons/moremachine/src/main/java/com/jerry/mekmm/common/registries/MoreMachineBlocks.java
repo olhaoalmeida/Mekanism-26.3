@@ -112,7 +112,7 @@ public class MoreMachineBlocks {
     }
 
     public static final BlockRegistryObject<@NotNull BlockMoreFactoryMachine<TileEntityRecycler, MoreMachineFactoryMachine<TileEntityRecycler>>, @NotNull MekanismBlockItem> RECYCLER = MM_BLOCKS.register("recycler", properties -> new BlockMoreFactoryMachine<>(MoreMachineBlockTypes.RECYCLER, BlockTile.defaultProperties(properties).mapColor(BlockResourceInfo.STEEL.getMapColor())),
-            (block, properties) -> new MekanismBlockItem(block, properties.component(MekanismDataComponents.DETAILS, Unit.INSTANCE)
+            (block, properties) -> new MekanismBlockItem(block, properties
                     .component(MekanismDataComponents.EJECTOR, AttachedEjector.DEFAULT)
                     .component(MekanismDataComponents.SIDE_CONFIG, AttachedSideConfig.ELECTRIC_MACHINE)))
             .forItemHolder(holder -> holder.addAttachmentOnlyContainers(ContainerType.ITEM, () -> ItemSlotsBuilder.builder()
@@ -122,7 +122,7 @@ public class MoreMachineBlocks {
                     .build()));
 
     public static final BlockRegistryObject<@NotNull BlockMoreFactoryMachine<TileEntityPlantingStation, MoreMachineFactoryMachine<TileEntityPlantingStation>>, @NotNull MekanismBlockItem> PLANTING_STATION = MM_BLOCKS.register("planting_station", properties -> new BlockMoreFactoryMachine<>(MoreMachineBlockTypes.PLANTING_STATION, BlockTile.defaultProperties(properties).mapColor(BlockResourceInfo.STEEL.getMapColor())),
-            (block, properties) -> new MekanismBlockItem(block, properties.component(MekanismDataComponents.DETAILS, Unit.INSTANCE)
+            (block, properties) -> new MekanismBlockItem(block, properties
                     .component(MekanismDataComponents.EJECTOR, AttachedEjector.DEFAULT)
                     .component(MekanismDataComponents.SIDE_CONFIG, AttachedSideConfig.ADVANCED_MACHINE_INPUT_ONLY)))
             .forItemHolder(holder -> holder.addAttachmentOnlyContainers(ContainerType.CHEMICAL, () -> ChemicalTanksBuilder.builder()
@@ -136,7 +136,7 @@ public class MoreMachineBlocks {
                             .build()));
 
     public static final BlockRegistryObject<@NotNull BlockMoreFactoryMachine<TileEntityStamper, MoreMachineFactoryMachine<TileEntityStamper>>, @NotNull MekanismBlockItem> CNC_STAMPER = MM_BLOCKS.register("cnc_stamper", properties -> new BlockMoreFactoryMachine<>(MoreMachineBlockTypes.CNC_STAMPER, BlockTile.defaultProperties(properties).mapColor(BlockResourceInfo.STEEL.getMapColor())),
-            (block, properties) -> new MekanismBlockItem(block, properties.component(MekanismDataComponents.DETAILS, Unit.INSTANCE)
+            (block, properties) -> new MekanismBlockItem(block, properties
                     .component(MekanismDataComponents.EJECTOR, AttachedEjector.DEFAULT)
                     .component(MekanismDataComponents.SIDE_CONFIG, AttachedSideConfig.EXTRA_MACHINE)))
             .forItemHolder(holder -> holder.addAttachmentOnlyContainers(ContainerType.ITEM, () -> ItemSlotsBuilder.builder()
@@ -147,7 +147,7 @@ public class MoreMachineBlocks {
                     .build()));
 
     public static final BlockRegistryObject<@NotNull BlockMoreFactoryMachine<TileEntityLathe, MoreMachineFactoryMachine<TileEntityLathe>>, @NotNull MekanismBlockItem> CNC_LATHE = MM_BLOCKS.register("cnc_lathe", properties -> new BlockMoreFactoryMachine<>(MoreMachineBlockTypes.CNC_LATHE, BlockTile.defaultProperties(properties).mapColor(BlockResourceInfo.STEEL.getMapColor())),
-            (block, properties) -> new MekanismBlockItem(block, properties.component(MekanismDataComponents.DETAILS, Unit.INSTANCE)
+            (block, properties) -> new MekanismBlockItem(block, properties
                     .component(MekanismDataComponents.EJECTOR, AttachedEjector.DEFAULT)
                     .component(MekanismDataComponents.SIDE_CONFIG, AttachedSideConfig.ELECTRIC_MACHINE)))
             .forItemHolder(holder -> holder.addAttachmentOnlyContainers(ContainerType.ITEM, () -> ItemSlotsBuilder.builder()
@@ -157,7 +157,7 @@ public class MoreMachineBlocks {
                     .build()));
 
     public static final BlockRegistryObject<@NotNull BlockMoreFactoryMachine<TileEntityRollingMill, MoreMachineFactoryMachine<TileEntityRollingMill>>, @NotNull MekanismBlockItem> CNC_ROLLING_MILL = MM_BLOCKS.register("cnc_rolling_mill", properties -> new BlockMoreFactoryMachine<>(MoreMachineBlockTypes.CNC_ROLLING_MILL, BlockTile.defaultProperties(properties).mapColor(BlockResourceInfo.STEEL.getMapColor())),
-            (block, properties) -> new MekanismBlockItem(block, properties.component(MekanismDataComponents.DETAILS, Unit.INSTANCE)
+            (block, properties) -> new MekanismBlockItem(block, properties
                     .component(MekanismDataComponents.EJECTOR, AttachedEjector.DEFAULT)
                     .component(MekanismDataComponents.SIDE_CONFIG, AttachedSideConfig.ELECTRIC_MACHINE)))
             .forItemHolder(holder -> holder.addAttachmentOnlyContainers(ContainerType.ITEM, () -> ItemSlotsBuilder.builder()
@@ -167,7 +167,7 @@ public class MoreMachineBlocks {
                     .build()));
 
     public static final BlockRegistryObject<@NotNull BlockMoreFactoryMachine<TileEntityPresser, MoreMachineFactoryMachine<TileEntityPresser>>, @NotNull MekanismBlockItem> PRESSER = MM_BLOCKS.register("presser", properties -> new BlockMoreFactoryMachine<>(MoreMachineBlockTypes.PRESSER, BlockTile.defaultProperties(properties).mapColor(BlockResourceInfo.STEEL.getMapColor())),
-            (block, properties) -> new MekanismBlockItem(block, properties.component(MekanismDataComponents.DETAILS, Unit.INSTANCE)
+            (block, properties) -> new MekanismBlockItem(block, properties
                     .component(MekanismDataComponents.EJECTOR, AttachedEjector.DEFAULT)
                     .component(MekanismDataComponents.SIDE_CONFIG, MoreMachineAttachedSideConfig.PRESSER)))
             .forItemHolder(holder -> holder.addAttachmentOnlyContainers(ContainerType.ITEM, () -> ItemSlotsBuilder.builder()
@@ -179,7 +179,7 @@ public class MoreMachineBlocks {
                     .build()));
 
     public static final BlockRegistryObject<@NotNull BlockMoreFactoryMachine<TileEntityReplicator, MoreMachineFactoryMachine<TileEntityReplicator>>, @NotNull MekanismBlockItem> REPLICATOR = MM_BLOCKS.register("replicator", properties -> new BlockMoreFactoryMachine<>(MoreMachineBlockTypes.REPLICATOR, BlockTile.defaultProperties(properties).mapColor(BlockResourceInfo.STEEL.getMapColor())),
-            (block, properties) -> new MekanismBlockItem(block, properties.component(MekanismDataComponents.DETAILS, Unit.INSTANCE)
+            (block, properties) -> new MekanismBlockItem(block, properties
                     .component(MekanismDataComponents.EJECTOR, AttachedEjector.DEFAULT)
                     .component(MekanismDataComponents.SIDE_CONFIG, AttachedSideConfig.ADVANCED_MACHINE_INPUT_ONLY)))
             .forItemHolder(holder -> holder
@@ -194,7 +194,7 @@ public class MoreMachineBlocks {
                             .build()));
 
     public static final BlockRegistryObject<@NotNull BlockMoreFactoryMachine<TileEntityFluidReplicator, MoreMachineFactoryMachine<TileEntityFluidReplicator>>, @NotNull MekanismBlockItem> FLUID_REPLICATOR = MM_BLOCKS.register("fluid_replicator", properties -> new BlockMoreFactoryMachine<>(MoreMachineBlockTypes.FLUID_REPLICATOR, BlockTile.defaultProperties(properties).mapColor(BlockResourceInfo.STEEL.getMapColor())),
-            (block, properties) -> new MekanismBlockItem(block, properties.component(MekanismDataComponents.DETAILS, Unit.INSTANCE)
+            (block, properties) -> new MekanismBlockItem(block, properties
                     .component(MekanismDataComponents.EJECTOR, AttachedEjector.DEFAULT)
                     .component(MekanismDataComponents.SIDE_CONFIG, MoreMachineAttachedSideConfig.FLUID_REPLICATOR)))
             .forItemHolder(holder -> holder
@@ -215,7 +215,7 @@ public class MoreMachineBlocks {
                             .build()));
 
     public static final BlockRegistryObject<@NotNull BlockMoreFactoryMachine<TileEntityChemicalReplicator, MoreMachineFactoryMachine<TileEntityChemicalReplicator>>, @NotNull MekanismBlockItem> CHEMICAL_REPLICATOR = MM_BLOCKS.register("chemical_replicator", properties -> new BlockMoreFactoryMachine<>(MoreMachineBlockTypes.CHEMICAL_REPLICATOR, BlockTile.defaultProperties(properties).mapColor(BlockResourceInfo.STEEL.getMapColor())),
-            (block, properties) -> new MekanismBlockItem(block, properties.component(MekanismDataComponents.DETAILS, Unit.INSTANCE)
+            (block, properties) -> new MekanismBlockItem(block, properties
                     .component(MekanismDataComponents.EJECTOR, AttachedEjector.DEFAULT)
                     .component(MekanismDataComponents.SIDE_CONFIG, MoreMachineAttachedSideConfig.CHEMICAL_REPLICATOR)))
             .forItemHolder(holder -> holder
@@ -285,7 +285,7 @@ public class MoreMachineBlocks {
         return factory;
     }
 
-    public static final BlockRegistryObject<@NotNull BlockTileModel<TileEntityAmbientGasCollector, Machine<TileEntityAmbientGasCollector>>, @NotNull MekanismBlockItem> AMBIENT_GAS_COLLECTOR = MM_BLOCKS.registerDetails("ambient_gas_collector", properties -> new BlockTileModel<>(MoreMachineBlockTypes.AMBIENT_GAS_COLLECTOR, BlockTile.defaultProperties(properties).mapColor(BlockResourceInfo.STEEL.getMapColor())))
+    public static final BlockRegistryObject<@NotNull BlockTileModel<TileEntityAmbientGasCollector, Machine<TileEntityAmbientGasCollector>>, @NotNull MekanismBlockItem> AMBIENT_GAS_COLLECTOR = MM_BLOCKS.registerMekItem("ambient_gas_collector", properties -> new BlockTileModel<>(MoreMachineBlockTypes.AMBIENT_GAS_COLLECTOR, BlockTile.defaultProperties(properties).mapColor(BlockResourceInfo.STEEL.getMapColor())))
             .forItemHolder(holder -> holder
                     .addAttachmentOnlyContainers(ContainerType.CHEMICAL, () -> ChemicalTanksBuilder.builder()
                             .addBasic(TileEntityAmbientGasCollector.MAX_CHEMICAL)

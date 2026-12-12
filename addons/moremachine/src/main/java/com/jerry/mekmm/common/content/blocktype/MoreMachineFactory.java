@@ -38,8 +38,7 @@ public class MoreMachineFactory<TILE extends TileEntityMoreMachineFactory<?>> ex
 
     private void setMachineData(FactoryTier tier) {
         setFrom(origMachine, AttributeSound.class, MoreMachineAttributeFactoryType.class, AttributeUpgradeSupport.class);
-        AttributeEnergy origEnergy = origMachine.get(AttributeEnergy.class);
-        add(new AttributeEnergy(origEnergy::getUsage, () -> MathUtils.clampToLong(Math.max(origEnergy.getConfigStorage() * 0.5, origEnergy.getUsage()) * tier.processes)));
+        add(origMachine.getOrThrow(AttributeEnergy.class).scaleForFactory(tier));
     }
 
     public static class MoreMachineFactoryBuilder<FACTORY extends MoreMachineFactory<TILE>, TILE extends TileEntityMoreMachineFactory<?>, T extends MoreMachineMachineBuilder<FACTORY, TILE, T>>
