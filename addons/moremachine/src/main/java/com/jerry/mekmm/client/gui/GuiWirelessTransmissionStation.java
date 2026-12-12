@@ -1,5 +1,6 @@
 package com.jerry.mekmm.client.gui;
 
+import mekanism.client.gui.IGuiWrapper;
 import com.jerry.mekmm.client.gui.element.bar.GuiFlexibleHorizontalRateBar;
 import com.jerry.mekmm.common.MoreMachineLang;
 import com.jerry.mekmm.common.network.to_server.button.MoreMachinePacketTileButtonPress;
@@ -56,13 +57,13 @@ public class GuiWirelessTransmissionStation extends GuiConfigurableTile<TileEnti
                 return tile.energyContainer().getCapacityAsLong();
             }
         }, GaugeType.MEDIUM, this, 53, 14, 68, 60));
-        addRenderableWidget(new GuiEnergyTab(this, () -> List.of(MekanismLang.MATRIX_INPUT_RATE.translate(EnergyDisplay.of(tile.getInputRate())),
-                MekanismLang.MAX_OUTPUT.translate(EnergyDisplay.of(tile.getEnergyRate())))));
+        addRenderableWidget(new GuiEnergyTab(this, _ -> List.of(MekanismLang.MATRIX_INPUT_RATE.translate(energyDisplayOf(tile.getInputRate())),
+                MekanismLang.MAX_OUTPUT.translate(energyDisplayOf(tile.getEnergyRate())))));
         // 热量条
         addRenderableWidget(new GuiFlexibleHorizontalRateBar(this, new IBarInfoHandler() {
 
             @Override
-            public Component getTooltip() {
+            public Component getTooltip(IGuiWrapper gui) {
                 return MekanismUtils.getTemperatureDisplay(tile.getTemperature(), UnitDisplayUtils.TemperatureUnit.KELVIN, true);
             }
 

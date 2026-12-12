@@ -40,7 +40,7 @@ public class GuiAmbientGasCollector extends GuiMekanismTile<TileEntityAmbientGas
         super.addGuiElements();
         addRenderableWidget(new GuiInnerScreen(this, 54, 23, 80, 42, () -> {
             List<Component> list = new ArrayList<>();
-            list.add(EnergyDisplay.of(tile.getEnergyContainer()).getTextComponent());
+            list.add(energyDisplayOf(tile.getEnergyContainer()).getTextComponent());
             if (tile.getNotBlocking()) {
                 list.add(MoreMachineLang.NO_BLOCKING.translate());
             } else {

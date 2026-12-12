@@ -34,12 +34,12 @@ public class GuiLargeGasGenerator extends GuiMekanismTile<TileEntityLargeGasGene
         // Add the side holder before the slots, as it holds a couple of the slots
         addRenderableWidget(GuiSideHolder.create(this, -26, 6, 98, true, true, SpecialColors.TAB_ARMOR_SLOTS));
         super.addGuiElements();
-        addRenderableWidget(new GuiEnergyTab(this, () -> {
+        addRenderableWidget(new GuiEnergyTab(this, _ -> {
             // 燃料消耗和发电量都受效率乘数影响
             long productionAmount = MathUtils.clampToLong(tile.getUsed());
             return List.of(
-                    GeneratorsLang.PRODUCING_AMOUNT.translate(EnergyDisplay.of(productionAmount)),
-                    MekanismLang.MAX_OUTPUT.translate(EnergyDisplay.of(tile.getMaxOutput())));
+                    GeneratorsLang.PRODUCING_AMOUNT.translate(energyDisplayOf(productionAmount)),
+                    MekanismLang.MAX_OUTPUT.translate(energyDisplayOf(tile.getMaxOutput())));
         }));
         addRenderableWidget(new GuiChemicalGauge(() -> tile.fuelTank, tile::getChemicalTanks, GaugeType.WIDE, this, 55, 18));
         addRenderableWidget(new GuiVerticalPowerBar(this, tile.getEnergyContainer(), 164, 15));

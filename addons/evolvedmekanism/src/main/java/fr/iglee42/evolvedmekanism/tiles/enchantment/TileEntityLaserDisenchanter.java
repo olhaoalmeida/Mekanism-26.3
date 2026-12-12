@@ -1,5 +1,6 @@
 package fr.iglee42.evolvedmekanism.tiles.enchantment;
 
+import mekanism.common.block.attribute.AttributeEnergyStorage;
 import fr.iglee42.evolvedmekanism.registries.EMBlocks;
 import fr.iglee42.evolvedmekanism.registries.EMChemicals;
 import it.unimi.dsi.fastutil.objects.Object2IntMap;
@@ -87,7 +88,7 @@ public class TileEntityLaserDisenchanter extends TileEntityLaserReceptor impleme
 
     @Override
     protected ISingleContainerHolder<IEnergyContainer> getInitialEnergyContainer(IContentsListener listener) {
-        energyContainer = VariableCapacityEnergyContainer.create(MachineEnergyContainer.validateBlock(this)::getStorage, BasicEnergyContainer.notExternal,
+        energyContainer = VariableCapacityEnergyContainer.create(AttributeEnergyStorage.validateBlock(this), BasicEnergyContainer.notExternal,
               ConstantPredicates.alwaysTrue(), listener);
         return _ -> energyContainer;
     }

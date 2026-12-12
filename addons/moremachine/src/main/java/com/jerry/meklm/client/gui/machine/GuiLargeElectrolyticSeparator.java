@@ -36,8 +36,8 @@ public class GuiLargeElectrolyticSeparator extends GuiMekanismTile<TileEntityLar
     @Override
     protected void addGuiElements() {
         super.addGuiElements();
-        addRenderableWidget(new GuiEnergyTab(this, () -> java.util.List.of(MekanismLang.USING.translate(EnergyDisplay.of(tile.getEnergyUsed())),
-                MekanismLang.NEEDED.translate(EnergyDisplay.of(tile.getEnergyContainer().getNeededAsLong())))));
+        addRenderableWidget(new GuiEnergyTab(this, _ -> java.util.List.of(MekanismLang.USING.translate(energyDisplayOf(tile.getEnergyUsed())),
+                MekanismLang.NEEDED.translate(energyDisplayOf(tile.getEnergyContainer().getNeededAsLong())))));
         fluidGauge = addRenderableWidget(new GuiFluidGauge(() -> tile.fluidTank, tile::getFluidTanks, GaugeType.STANDARD, this, 5, 10))
                 .warning(WarningTracker.WarningType.NO_MATCHING_RECIPE, tile.getWarningCheck(CachedRecipe.OperationTracker.RecipeError.NOT_ENOUGH_INPUT));
         addRenderableWidget(new GuiChemicalGauge(() -> tile.leftTank, tile::getChemicalTanks, GaugeType.SMALL, this, 58, 18))

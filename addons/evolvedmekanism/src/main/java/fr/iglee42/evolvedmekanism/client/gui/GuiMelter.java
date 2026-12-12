@@ -1,5 +1,6 @@
 package fr.iglee42.evolvedmekanism.client.gui;
 
+import mekanism.client.gui.IGuiWrapper;
 import fr.iglee42.evolvedmekanism.tiles.machine.TileEntityMelter;
 import mekanism.api.recipes.cache.CachedRecipe.OperationTracker.RecipeError;
 import mekanism.client.gui.GuiConfigurableTile;
@@ -35,7 +36,7 @@ public class GuiMelter extends GuiConfigurableTile<TileEntityMelter, MekanismTil
         super.addGuiElements();
         addRenderableWidget(new GuiVerticalRateBar(this, new GuiBar.IBarInfoHandler() {
             @Override
-            public Component getTooltip() {
+            public Component getTooltip(IGuiWrapper gui) {
                 return MekanismUtils.getTemperatureDisplay(tile.getHeatCapacitor().getTemperature(), UnitDisplayUtils.TemperatureUnit.KELVIN, true);
             }
 

@@ -52,8 +52,8 @@ public class GuiWirelessChargingStation extends GuiConfigurableTile<TileEntityWi
         addRenderableWidget(GuiSideHolder.create(this, imageWidth, 36, 85, false, true, SpecialColors.TAB_ARMOR_SLOTS));
         super.addGuiElements();
         addRenderableWidget(new GuiEnergyGauge(tile.getEnergyContainerTyped(), GaugeType.WIDE, this, 55, 18));
-        addRenderableWidget(new GuiEnergyTab(this, () -> List.of(MekanismLang.MATRIX_INPUT_RATE.translate(EnergyDisplay.of(tile.getInputRate())),
-                MekanismLang.MAX_OUTPUT.translate(EnergyDisplay.of(tile.getOutput())))));
+        addRenderableWidget(new GuiEnergyTab(this, _ -> List.of(MekanismLang.MATRIX_INPUT_RATE.translate(energyDisplayOf(tile.getInputRate())),
+                MekanismLang.MAX_OUTPUT.translate(energyDisplayOf(tile.getOutput())))));
 
         addRenderableWidget(new GuiWirelessChargingStationSwitch(this, imageWidth + 4, 42, EQUIPS, tile::getChargeEquipment, (element, mouseX, mouseY) -> PacketUtils.sendToServer(new MoreMachinePacketGuiInteract(MoreMachineGuiInteraction.CHARGING_EQUIPS, ((GuiWirelessChargingStation) element.gui()).tile)), SwitchType.LOWER_ICON))
                 .setTooltip(MoreMachineLang.CHARGING_EQUIPS);

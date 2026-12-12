@@ -49,9 +49,9 @@ public class GuiSolarHeatGenerator extends GuiMekanismTile<TileEntitySolarHeatGe
         addRenderableWidget(new GuiChemicalGauge(() -> tile.cooledCoolantTank, tile::getChemicalTanks, GaugeType.STANDARD, this, 27, 14));
         addRenderableWidget(new GuiChemicalGauge(() -> tile.superheatedCoolantTank, tile::getChemicalTanks, GaugeType.STANDARD, this, 159, 14));
         addRenderableWidget(new GuiFluidGauge(() -> tile.fluidTank, tile::getFluidTanks, GaugeType.STANDARD, this, 7, 14));
-        addRenderableWidget(new GuiEnergyTab(this, () -> List.of(
-                GeneratorsLang.PRODUCING_AMOUNT.translate(EnergyDisplay.of(tile.getProductionRate())),
-                MekanismLang.MAX_OUTPUT.translate(EnergyDisplay.of(tile.getMaxOutput())))));
+        addRenderableWidget(new GuiEnergyTab(this, _ -> List.of(
+                GeneratorsLang.PRODUCING_AMOUNT.translate(energyDisplayOf(tile.getProductionRate())),
+                MekanismLang.MAX_OUTPUT.translate(energyDisplayOf(tile.getMaxOutput())))));
         addRenderableWidget(new GuiEnergyGauge(new IEnergyInfoHandler() {
 
             @Override

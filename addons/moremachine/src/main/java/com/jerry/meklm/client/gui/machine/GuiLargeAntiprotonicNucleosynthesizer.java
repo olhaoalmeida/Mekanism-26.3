@@ -1,5 +1,6 @@
 package com.jerry.meklm.client.gui.machine;
 
+import mekanism.client.gui.IGuiWrapper;
 import com.jerry.meklm.common.tile.machine.TileEntityLargeAntiprotonicNucleosynthesizer;
 
 import mekanism.api.recipes.cache.CachedRecipe;
@@ -56,8 +57,8 @@ public class GuiLargeAntiprotonicNucleosynthesizer extends GuiConfigurableTile<T
         super.addGuiElements();
         screen = addRenderableWidget(new GuiInnerScreen(this, 45, 18, 104, 68));
         screen.recipeViewerCategory(tile);
-        addRenderableWidget(new GuiEnergyTab(this, () -> java.util.List.of(MekanismLang.USING.translate(EnergyDisplay.of(tile.getEnergyUsed())),
-                MekanismLang.NEEDED.translate(EnergyDisplay.of(tile.getEnergyContainer().getNeededAsLong())))));
+        addRenderableWidget(new GuiEnergyTab(this, _ -> java.util.List.of(MekanismLang.USING.translate(energyDisplayOf(tile.getEnergyUsed())),
+                MekanismLang.NEEDED.translate(energyDisplayOf(tile.getEnergyContainer().getNeededAsLong())))));
         addRenderableWidget(new GuiChemicalGauge(() -> tile.gasTank, tile::getChemicalTanks, GaugeType.SMALL_MED, this, 5, 18))
                 .warning(WarningTracker.WarningType.NO_MATCHING_RECIPE, tile.getWarningCheck(CachedRecipe.OperationTracker.RecipeError.NOT_ENOUGH_SECONDARY_INPUT));
         addRenderableWidget(new GuiEnergyGauge(tile.getEnergyContainer(), GaugeType.SMALL_MED, this, 172, 18))
@@ -65,7 +66,7 @@ public class GuiLargeAntiprotonicNucleosynthesizer extends GuiConfigurableTile<T
         addRenderableWidget(new GuiDynamicHorizontalRateBar(this, new GuiBar.IBarInfoHandler() {
 
             @Override
-            public Component getTooltip() {
+            public Component getTooltip(IGuiWrapper gui) {
                 return MekanismLang.PROGRESS.translate(TextUtils.getPercent(tile.getScaledProgress()));
             }
 

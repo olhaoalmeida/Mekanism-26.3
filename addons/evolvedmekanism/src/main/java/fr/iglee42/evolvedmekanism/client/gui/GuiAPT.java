@@ -1,5 +1,6 @@
 package fr.iglee42.evolvedmekanism.client.gui;
 
+import mekanism.client.gui.IGuiWrapper;
 import fr.iglee42.evolvedmekanism.client.bars.GuiCustomDynamicHorizontalRateBar;
 import fr.iglee42.evolvedmekanism.config.EMConfig;
 import fr.iglee42.evolvedmekanism.multiblock.apt.APTMultiblockData;
@@ -34,14 +35,14 @@ public class GuiAPT extends GuiMekanismTile<TileEntityAPTCasing, MekanismTileCon
     @Override
     protected void addGuiElements() {
         super.addGuiElements();
-        addRenderableWidget(new GuiEnergyTab(this, ()->{
+        addRenderableWidget(new GuiEnergyTab(this, _ ->{
             long using = tile.getMultiblock().progress > 0 ? EMConfig.general.aptEnergyConsumption.getOrDefault() : 0;
-            return List.of(MekanismLang.USING.translate(EnergyDisplay.of(using)));
+            return List.of(MekanismLang.USING.translate(energyDisplayOf(using)));
         }));
         addRenderableWidget(new GuiChemicalGauge(() -> tile.getMultiblock().inputTank, () -> tile.getMultiblock().getChemicalTanks(), GaugeType.STANDARD, this, 7, 17));
         addRenderableWidget(new GuiCustomDynamicHorizontalRateBar(this, new IBarInfoHandler() {
             @Override
-            public Component getTooltip() {
+            public Component getTooltip(IGuiWrapper gui) {
                 return MekanismLang.PROGRESS.translate(TextUtils.getPercent(Math.max(0, tile.getMultiblock().getScaledProgress())));
             }
 
@@ -58,7 +59,7 @@ public class GuiAPT extends GuiMekanismTile<TileEntityAPTCasing, MekanismTileCon
             boolean active = multiblock.progress > 0;
             list.add(MekanismLang.STATUS.translate(active ? MekanismLang.ACTIVE : MekanismLang.IDLE));
             if (active) {
-                list.add(MekanismLang.USING.translate(EnergyDisplay.of(EMConfig.general.aptEnergyConsumption.getOrDefault())));
+                list.add(MekanismLang.USING.translate(energyDisplayOf(EMConfig.general.aptEnergyConsumption.getOrDefault())));
             }
             return list;
         })/* TODO(26.3 port): .recipeViewerCategories(EMRecipeViewersTypes.APT) once recipeviewers is ported */);

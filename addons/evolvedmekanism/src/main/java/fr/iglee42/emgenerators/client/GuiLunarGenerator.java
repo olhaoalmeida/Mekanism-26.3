@@ -32,10 +32,10 @@ public class GuiLunarGenerator<TILE extends TileEntityLunarGenerator> extends Gu
         addRenderableWidget(GuiSideHolder.create(this, -26, 6, 98, true, true, SpecialColors.TAB_ARMOR_SLOTS));
         super.addGuiElements();
         addRenderableWidget(new GuiInnerScreen(this, 40, 23, 96, 40, () -> List.of(
-              EnergyDisplay.of(tile.energyContainer()).getTextComponent(),
-              GeneratorsLang.PRODUCING_AMOUNT.translate(EnergyDisplay.of(tile.getProductionRate()))
+              energyDisplayOf(tile.energyContainer()).getTextComponent(),
+              GeneratorsLang.PRODUCING_AMOUNT.translate(energyDisplayOf(tile.getProductionRate()))
         )));
-        addRenderableWidget(new GuiEnergyTab(this, () -> List.of(GeneratorsLang.PRODUCING_AMOUNT.translate(EnergyDisplay.of(tile.getProductionRate())))));
+        addRenderableWidget(new GuiEnergyTab(this, _ -> List.of(GeneratorsLang.PRODUCING_AMOUNT.translate(energyDisplayOf(tile.getProductionRate())))));
         addRenderableWidget(new GuiVerticalPowerBar(this, tile.energyContainer(), 164, 15));
         addRenderableWidget(new GuiStateTexture(this, 18, 35, tile::canSeeSun, MekanismGenerators.rl("state/sees_sun"),
               MekanismGenerators.rl("state/no_sun")));
