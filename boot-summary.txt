@@ -1,0 +1,9 @@
+92:[02:31:33] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.17.5+mixin.0.8.7/cef8519a91129d0c21fa03bb9378f0e8ca810e5/sponge-mixin-0.17.5+mixin.0.8.7.jar Service=FML Env=SERVER
+102: - mixinextras.neoforge (jar(/home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged/neoforge/26.3.0.119/cf486f9b1110cd26e841a9c94743212017c74fb4/neoforge-26.3.0.119-universal.jar > mixinextras-neoforge-0.5.5.jar))
+106:[02:31:34] [main/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+127:[02:31:42] [main/ERROR] [minecraft/Settings]: Failed to load properties from file: server.properties
+128:java.nio.file.NoSuchFileException: server.properties
+129:	at java.base/sun.nio.fs.UnixException.translateToIOException(UnixException.java:92) ~[?:?] {}
+130:	at java.base/sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:106) ~[?:?] {}
+131:	at java.base/sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:111) ~[?:?] {}
+200:[02:31:52] [Server thread/INFO] [minecraft/DedicatedServer]: Done (3.209s)! For help, type "help"
