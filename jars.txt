@@ -1,0 +1,2 @@
+addons/evolvedmekanism/build/moddev/artifacts/minecraft-patched-26.3.0.110.jar
+addons/evolvedmekanism/build/libs/evolvedmekanism-26.3-0.1.jar
